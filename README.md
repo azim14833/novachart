@@ -1,62 +1,94 @@
-# LİNA — Aydın Efeler kapı, dolap ve tesisat portföy sitesi
+# NovaChart — Grafik Terminali
 
-Tek başına çalışan statik site + şifreli yönetim paneli. Sunucu, Python veya veritabanı gerekmez; **GitHub Pages** üzerinde ücretsiz çalışır.
+**Canlı adres:** https://azim14833.github.io/novachart/ · **Android uygulaması:** [NovaChart.apk](https://github.com/azim14833/novachart/raw/main/NovaChart.apk) (sürüm 4.2)
 
-## 1. GitHub'a yükleme (bir kez)
 
-1. github.com → **New repository** → ad: `lina-yapi` → **Public** → Create.
-2. **Add file → Upload files** → bu klasörün **içindeki her şeyi** sürükleyin (`index.html` deponun en üstünde olmalı, alt klasörde değil). Gizli dosyalar (`.nojekyll`) görünmüyorsa sorun değil.
-3. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
-4. 1–2 dakika sonra site açılır: `https://KULLANICI-ADI.github.io/lina-yapi/`
+Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
-## 2. Panel kurulumu (her cihazda bir kez)
+## Sürüm 4.2 (Aralık 2026)
 
-Panel 6 haneli sabit şifreyle açılır (şifre bu depoda yazmaz; değiştirmek için `assets/js/panel.js` içindeki `PIN_HASH` güncellenir).
+- **Yalnızca gerçek veri modu (varsayılan açık):** Grafik açılınca gerçek geçmiş otomatik yüklenir. Kripto: Binance. Altın, EUR, GBP, AUD, USD/TRY: Binance vekil pariteleri (PAXG, EURUSDT…). ABD hisse/ETF/forex: Twelve Data anahtarı varsa. Gerçek kaynağı olmayan piyasada (BIST, endeksler, Brent, gümüş…) simüle mum yerine nedeni ve çözümü yazılır. Simüle geçmişten sinyal üretilmez; izleme listesinde "simüle" işareti. ⚙ Veri'den kapatılabilir.
+- **Gerçek veride ölçüm (20.12.2026, Binance, 15 sembol, 1000 mum):** Sinyal skoru günlükte %46–52, 4 saatlikte %41–47 isabet verdi; "hep yükselir" kıyası %46,8 / %45,6. Yani skor şu hâliyle yazı-turadan anlamlı ölçüde iyi değildir.
 
-1. Sitenin en altındaki **Yönetim** bağlantısına ya da `…/lina-yapi/panel.html` adresine gidin, şifreyi girin.
-2. İlk girişte GitHub bağlantısı istenir. Kullanıcı adı ve depo adı GitHub Pages adresinden otomatik dolar.
-3. **Erişim anahtarı (token):** <https://github.com/settings/personal-access-tokens/new>
-   - *Repository access* → **Only select repositories** → `lina-yapi`
-   - *Permissions → Repository* → **Contents: Read and write** (isteğe bağlı **Pages: Read**: yayın durumunu gösterir)
-   - **Generate token** → kopyalayıp panele yapıştırın.
-4. Anahtar bu cihazda panel şifresiyle şifrelenir (AES-256). Sonraki girişlerde sadece şifre sorulur.
+## Sürüm 4.1 (Aralık 2026)
 
-Telefonda da aynı adımları bir kez yapın. Asıl koruma GitHub anahtarıdır: anahtar kurulmamış bir cihazda şifreyi bilen biri bile siteyi değiştiremez.
+- **Veri hemen gelir:** Binance, Finnhub, kur ve Twelve Data artık aynı anda sorgulanır; ilk gelen kaynak anında ekrana basılır. Her istekte zaman aşımı var (engellenen kaynak sayfayı bekletmez). Fiyatlar 30 sn'de bir, sekmeye dönünce hemen yenilenir. Üstte "Canlı akış / x sn önce" tazelik göstergesi ve yükleme çubuğu.
+- **Tahmin merkezi:** Sinyaller sayfasında her fırsat için ölçülmüş isabet olasılığı (geçmişte aynı güçteki sinyallerin 10 mum sonra doğru yönde kapanma oranı, sembolün kendi geçmişiyle harmanlanır) ve güven düzeyi. "Yüksek" güven yalnızca gerçek geçmiş + zaman dilimi uyumu + %60 üzeri isabet birlikteyse verilir. Kalibrasyon tablosu kartta görünür. Yan panelde "Tahmini isabet" satırı.
+- Kesin tahmin mümkün değildir; oranlar olasılıktır, garanti değildir.
 
-## 3. Kullanım
+## Sürüm 4.0 (Aralık 2026)
 
-| Sekme | Ne yapılır |
+- **Yeni arayüz:** ikonlu yan menü (dar ekranda yalnız ikon, telefonda kaydırılabilir alt menü), arama kutusu üst çubukta, kayan fiyat şeridi, alt durum çubuğunda borsa seansları (Kripto/BIST/ABD/Forex) ve İstanbul saati.
+- **Grafik:** iki satırlı araç çubuğu, gruplu göstergeler (fiyat üstü · hacim/sinyal · alt paneller) ve "Sıfırla", yuvarlak adımlı fiyat ekseni, sembol filigranı, imleçteki gösterge değerleri lejantı, son fiyat etiketinde mum kapanış geri sayımı, kısaltılmış hacim.
+- **Yan panel:** açılıp kapanan bölümler (durum hatırlanır), mini grafikli ve değişim haplı izleme listesi.
+- **Piyasalar:** piyasa nabzı kartları (genişlik, ortalama değişim, duyarlılık, sinyal dağılımı, RSI uçları, günün lideri) ve mini grafikli kutular.
+- **Düzeltmeler:** sekme değişiminde çift çalışan setView (haber listesi iki kez çiziliyordu), her alarmda yeni ses bağlamı açılması, çok küçük fiyatların 0.0000 görünmesi, "Desek/Diren" yazım hatası, tarayıcıda NaN sütun sıralaması, sabit seride korelasyonun NaN çıkması, açılışta gereksiz "simüle veri" uyarısı, kenarda kırpılan eksen/imleç etiketleri, bozuk izleme listesi düzeni, Türkçe arayüzde kalan İngilizce cümle.
+- Varsayılan tema koyu; servis çalışanı önbelleği `novachart-v4`.
+
+## Çalıştırma
+
+1. `novachart.html` dosyasını çift tıklayıp tarayıcıda açın — kurulum gerekmez.
+2. İnternet bağlıyken kripto fiyatları Binance'ten **anlık** gelir (WebSocket akışı dahil).
+3. ABD hisseleri için ücretsiz [Finnhub](https://finnhub.io/register) anahtarını ⚙ Veri penceresine girin.
+4. Hisse/forex geçmişi için ücretsiz [Twelve Data](https://twelvedata.com/register) anahtarı girin ya da kendi sunucunuzu kurun (aşağıda).
+5. Telefonda: dosyayı bir https adresine yükleyin (ör. GitHub Pages, Cloudflare Pages); tarayıcı "Uygulamayı yükle" sunar. `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` dosyaları aynı klasörde olmalı.
+
+## Telefon uygulaması
+
+Uygulama tam bir PWA'dır. Telefona kurmak için üç yol (adım adım rehber: **TELEFON-UYGULAMASI.md**):
+
+1. **Tarayıcıdan yükle:** dosyaları ücretsiz bir https adresine yükleyin (Netlify Drop, Cloudflare Pages, GitHub Pages), telefondan açıp "Uygulamayı yükle" deyin.
+2. **Android APK:** pwabuilder.com üzerinden yayınladığınız adresten APK üretin.
+3. **Capacitor:** `capacitor.config.json` hazırdır; Android Studio ile yerel proje derleyin.
+
+Telefonda: alt gezinme çubuğu, ikona basılı tutunca kısayollar (Grafik / Portföy / Alarmlar / Tarayıcı), Android geri düğmesiyle sekme geçmişi, çevrimdışı açılış.
+
+## Push bildirimleri (sayfa kapalıyken alarmlar)
+
+Alarmlar artık uygulama kapalıyken de cihaza bildirim olarak gelir (Web Push + VAPID):
+
+1. `node make-vapid.js` → çıkan iki değeri `wrangler secret put VAPID_PUBLIC` / `VAPID_PRIVATE` ile sunucuya girin.
+2. Uygulamada Alarmlar → "Push bildirimlerini aç".
+3. Sunucudaki zamanlanmış görev alarmı bulunca tüm abone cihazlara şifreli bildirim gönderir (Telegram/ntfy ile birlikte).
+
+Ayrıntılı rehber: TELEFON-UYGULAMASI.md.
+
+## Dosyalar
+
+| Dosya | İşlev |
 |---|---|
-| **İşler** | Fotoğraf/video ekle, düzenle, sırala, sil. Fotoğraflar otomatik küçültülür (2000 px + küçük önizleme). Videoya kapak otomatik üretilir. İsteğe bağlı “önce” fotoğrafı → sitede kaydırmalı önce/sonra. |
-| **Site metinleri** | Başlık, açıklama, kapak fotoğrafı, söz bandı, Google başlığı/açıklaması. |
-| **Hizmet & süreç** | Hizmet kartları, adımlar, hizmet bölgesi (Efeler mahalleleri, yakın ilçeler, il geneli — sitedeki Aydın haritası ve arama bunları kullanır). |
-| **Yorum & S.S.S.** | Müşteri yorumları (yoksa bölüm gizlenir), sık sorulanlar. |
-| **İletişim** | Telefon, WhatsApp, Instagram, saatler. |
-| **Ayarlar** | Yedek indir/yükle, cihaz bağlantısını sil. |
+| `novachart.html` | Uygulamanın tamamı (grafik, göstergeler, portföy, günlük, alarmlar, haber, takvim, tarayıcı) |
+| `worker.js` | İsteğe bağlı Cloudflare Worker: Twelve Data vekili, önbellek, sayfa kapalıyken Telegram/ntfy alarmları |
+| `manifest.webmanifest`, `sw.js`, `icon-*.png`, `screenshot-*.png` | PWA kurulumu, mağaza görüntüleri ve çevrimdışı açılış |
+| `capacitor.config.json`, `TELEFON-UYGULAMASI.md` | Android APK üretimi için yapılandırma ve rehber |
+| `test/` | Playwright test paketleri (13 paket, 410+ denetim) |
+| `make-icons.js` | Uygulama ikonlarını yeniden üretir |
 
-Değişiklikler önce panelde birikir; **Yayınla** deyince tek seferde GitHub'a kaydedilir ve site 1–2 dakika içinde güncellenir.
+## Testleri çalıştırma
 
-**Video:** MP4 önerilir, en fazla 70 MB (GitHub sınırı). Uzun videoları telefonda kırpın ya da 1080p çekin.
-
-## 4. Yayına almadan önce
-
-- [ ] İletişim sekmesinde **gerçek telefon/WhatsApp numarası** (şu an 0555 000 00 00 örnek)
-- [ ] Hero’daki “2 yıl işçilik garantisi”, S.S.S. cevapları gibi taahhütleri kendi koşullarınıza göre düzeltin
-- [ ] Kendi işlerinizi ekleyip **örnek çizimleri kaldırın** (panel uyarır)
-- [ ] Müşteri yorumlarını yalnızca gerçek müşterilerin izniyle ekleyin
-- [ ] Site metinleri → **Site adresi** alanına GitHub Pages adresini yazın
-
-## Dosya yapısı
-
-```
-index.html            Site
-panel.html            Yönetim paneli (arama motorlarına kapalı)
-404.html              Bulunamadı sayfası
-assets/data/content.json   Tüm içerik (panel yazar)
-assets/data/content.js     Aynı içerik; site dosyadan (çift tıkla) açılınca kullanılır
-assets/media/         Panelden yüklenen fotoğraf/videolar
-assets/img/           Örnek çizimler, ikonlar, paylaşım görseli
-assets/fonts/         Yerel yazı tipleri (Türkçe karakterli)
+```bash
+npm install playwright
+node test/run-all.js          # tüm paketler
+node test/04-gelistirme.js    # yalnızca geliştirme denetimleri
 ```
 
-Not: WhatsApp/Facebook önizlemesi için `index.html` içindeki `og:image` değerini tam adresle değiştirebilirsiniz: `https://KULLANICI-ADI.github.io/lina-yapi/assets/img/og-kapak.jpg`
+Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mock) kaynaklardan gelir.
+
+## Cloudflare Worker kurulumu (isteğe bağlı)
+
+1. `worker.js` dosyasını Cloudflare'e dağıtın (`wrangler deploy`).
+2. KV bağlaması ekleyin: adı `NC`.
+3. Gizli değerleri tanımlayın: `APP_TOKEN` (zorunlu), `TD_KEY`, `FH_KEY`, `TG_TOKEN`+`TG_CHAT` (Telegram) veya `NTFY_TOPIC` (telefon bildirimi).
+4. Uygulamada ⚙ Veri → sunucu adresini (`https://....workers.dev`) ve `APP_TOKEN` değerini girin.
+
+## Veri kaynakları ve doğruluk
+
+- **Kripto:** Binance REST + WebSocket, gerçek geçmiş mumlar. Gelen mumlar doğrulanır: tekrarlar, bozuk OHLC satırları atılır, boşluklar raporlanır (⚙ Veri kapsamı penceresi).
+- **ABD hisseleri:** Finnhub (anahtar gerekli) + gerçek zamanlı trade akışı.
+- **Kur ve emtia vekilleri:** Binance stablecoin pariteleri (EURUSDT vb.), PAXG (altın); günlük referans kur ExchangeRate-API.
+- **BIST:** ücretsiz anlık kaynak yok; fiyat yaklaşık, geçmiş simüle. Durum her sembolün yanındaki noktayla gösterilir.
+- Her sembolün fiyat kaynağı ve yaşı izleme listesinde nokta rengiyle görünür: ● anlık, ◑ günlük kur, ◐ piyasa kapalı, ○ yaklaşık.
+
+## Sorumluluk reddi
+
+Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.

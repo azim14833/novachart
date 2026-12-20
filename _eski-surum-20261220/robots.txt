@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-
-# Yönetim tarafı indekslenmesin
-Disallow: /panel.html
-Disallow: /login.html
-Disallow: /api/
-Disallow: /assets/data/
