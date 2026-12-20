@@ -2,6 +2,15 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 4.5 (Aralık 2026)
+
+- **NovaScript kod editörü** (grafiğin altında; ⌘ Kod düğmesi, menüde "Kod" ya da Ctrl+E): JavaScript sözdizimi, Pine'a benzer API (`ta.sma`, `ta.rsi`, `ta.crossover`, `ta.macd`, `ta.bb`, `ta.supertrend`…, `plot`, `hline`, `plotshape`, `bgcolor`, `alert`, `input`, `strategy.*`). Kod her mum için bir kez çalışır.
+- Editör: renklendirme, satır numaraları, otomatik tamamlama, Türkçe açıklamalı ve satır numaralı hata gösterimi, Ctrl+Enter / Ctrl+S / Ctrl+/ / Tab, parantez tamamlama, otomatik girinti.
+- Güvenlik: kod ayrı bir iş parçacığında (Web Worker) çalışır; hata ya da sonsuz döngü uygulamayı dondurmaz, 10 sn sonra durdurulur; sayfaya erişemez.
+- Strateji testi: emirler sinyalden sonraki mumun açılışında, komisyonla gerçekleşir (geleceğe bakma yok); stop/hedef mum içinde; net kâr, kazanma oranı, kâr faktörü, maks. düşüş, al-tut kıyası, sermaye eğrisi, işlem listesi.
+- Girdiler sekmesi (input), alarmlar (son mumda), kayıtlı kodlar, içe/dışa aktarma, 6 örnek, Belgeler sekmesi. Grafikte üst ve alt panel çizimi, mum başına renk.
+- 14-kod test paketi: göstergelerin uygulamanın kendi hesaplarıyla birebir aynı olduğu, hata satırları, zaman aşımı, lookahead yokluğu doğrulanır.
+
 ## Sürüm 4.4 (Aralık 2026)
 
 - **Brent, WTI, doğalgaz, bakır, altın, gümüş, platin ve ~30 ABD hissesi/ETF'si (AAPL, TSLA, NVDA, MSFT, SPY, QQQ…)** artık Binance vadeli (USDⓈ-M TradFi) sözleşmelerinden anahtarsız **gerçek** grafik ve canlı fiyatla açılır. Arama kutusu Binance'teki tüm TradFi sözleşmelerini bulur (ör. PLTR). Vadeli fiyat dayanak varlığa çok yakındır ama birebir aynı değildir.
