@@ -47,6 +47,11 @@ export default {
       if (u.pathname === '/td' && req.method === 'GET') return await tdProxy(u, env, ctx, cors);
       if (u.pathname === '/px' && req.method === 'GET') return await pxProxy(u, env, ctx, cors);
       if (u.pathname === '/fh' && req.method === 'GET') return await fhProxy(u, env, ctx, cors);
+      if (u.pathname === '/cal' && req.method === 'GET') { // ekonomik takvim (kaynak tarayıcıya CORS izni vermiyor)
+        let t = await env.NC.get('cal');
+        if (!t) { const r = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json', { headers: { 'User-Agent': 'NovaChart' } }); if (!r.ok) return J({ error: 'takvim alınamadı' }, 502, cors); t = await r.text(); await env.NC.put('cal', t, { expirationTtl: 1800 }); }
+        return new Response(t, { status: 200, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
+      }
       if (u.pathname === '/alerts' && req.method === 'POST') {
         const b = await readJson(req);
         const old = JSON.parse((await env.NC.get('alerts')) || '[]');

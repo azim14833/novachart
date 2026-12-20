@@ -1,6 +1,6 @@
 # NovaChart — Grafik Terminali
 
-**Canlı adres:** https://azim14833.github.io/novachart/ · **Android uygulaması:** [NovaChart.apk](https://github.com/azim14833/novachart/raw/main/NovaChart.apk) (sürüm 4.2)
+**Canlı adres:** https://azim14833.github.io/novachart/ · **Android uygulaması:** [NovaChart.apk](https://github.com/azim14833/novachart/raw/main/NovaChart.apk) (sürüm 4.3)
 
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
