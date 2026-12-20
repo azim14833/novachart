@@ -1,9 +1,12 @@
 # NovaChart — Grafik Terminali
 
-**Canlı adres:** https://azim14833.github.io/novachart/ · **Android uygulaması:** [NovaChart.apk](https://github.com/azim14833/novachart/raw/main/NovaChart.apk) (sürüm 4.3)
-
-
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
+
+## Sürüm 4.4 (Aralık 2026)
+
+- **Brent, WTI, doğalgaz, bakır, altın, gümüş, platin ve ~30 ABD hissesi/ETF'si (AAPL, TSLA, NVDA, MSFT, SPY, QQQ…)** artık Binance vadeli (USDⓈ-M TradFi) sözleşmelerinden anahtarsız **gerçek** grafik ve canlı fiyatla açılır. Arama kutusu Binance'teki tüm TradFi sözleşmelerini bulur (ör. PLTR). Vadeli fiyat dayanak varlığa çok yakındır ama birebir aynı değildir.
+- BIST, endeksler (SPX, DAX, Nikkei…) için ücretsiz gerçek kaynak hâlâ yok; bunlarda uyarı ve çözüm yolu gösterilir (S&P 500 için SPY, Nasdaq için QQQ).
+- **Yan panel:** sembol özeti kartı (büyük fiyat, değişim, gerçek/simüle rozeti, gün aralığı, açılış, hacim, kaynak), izleme listesinde kategori filtreleri, kart görünümlü paneller.
 
 ## Sürüm 4.2 (Aralık 2026)
 
