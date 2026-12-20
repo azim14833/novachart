@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <defs>
+    <pattern id="g4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#0F1312" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="620" fill="#EDEDE9"/>
+  <rect width="800" height="620" fill="url(#g4)"/>
+
+  <!-- pipe run iso -->
+  <g fill="none" stroke="#0F1312" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 470h150l60-60v-90"/>
+  </g>
+  <g fill="none" stroke="#F5C518" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M290 320v-90l70-70h250"/>
+    <path d="M230 470h240l60-60v-80"/>
+  </g>
+  <g fill="none" stroke="#0F1312" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M530 330v-70l70-70h100"/>
+  </g>
+  <!-- joints -->
+  <g fill="#EDEDE9" stroke="#0F1312" stroke-width="3">
+    <rect x="206" y="382" width="44" height="44" rx="4"/>
+    <rect x="286" y="298" width="44" height="44" rx="4"/>
+    <rect x="508" y="308" width="44" height="44" rx="4"/>
+    <rect x="506" y="428" width="44" height="44" rx="4"/>
+  </g>
+  <!-- valve -->
+  <g stroke="#0F1312" stroke-width="3" fill="#F4F3EE">
+    <rect x="368" y="146" width="34" height="60" rx="4"/>
+    <path d="M385 146v-34"/>
+    <circle cx="385" cy="100" r="22"/>
+    <path d="M363 100h44M385 78v44"/>
+  </g>
+  <!-- gauge -->
+  <circle cx="610" cy="150" r="34" fill="#F4F3EE" stroke="#0F1312" stroke-width="3"/>
+  <path d="M610 150l20-14" stroke="#F5C518" stroke-width="4" stroke-linecap="round"/>
+  <path d="M584 132a30 30 0 0 1 52 0" fill="none" stroke="#0F1312" stroke-opacity=".3" stroke-width="2"/>
+  <!-- wall hatch -->
+  <path d="M60 520h690" stroke="#0F1312" stroke-width="2"/>
+  <g stroke="#0F1312" stroke-opacity=".25">
+    <path d="M80 520l-16 26M120 520l-16 26M160 520l-16 26M200 520l-16 26M240 520l-16 26M280 520l-16 26M320 520l-16 26M360 520l-16 26M400 520l-16 26M440 520l-16 26M480 520l-16 26M520 520l-16 26M560 520l-16 26M600 520l-16 26M640 520l-16 26M680 520l-16 26M720 520l-16 26M750 520l-16 26"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" fill="#0F1312">
+    <text x="40" y="52" font-size="18" letter-spacing="1.5">LİNA / TESİSAT</text>
+    <text x="760" y="52" font-size="15" text-anchor="end" fill-opacity=".5">örnek çizim</text>
+    <text x="700" y="210" font-size="17" text-anchor="middle">8 bar</text>
+    <text x="700" y="232" font-size="13" text-anchor="middle" fill-opacity=".55">basınç testi</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+Video dosyaları bu klasöre konur (ör. banyo-montaj.mp4).
+
+Nasıl eklenir:
+1. Panelde (panel.html) "Yeni iş ekle" düğmesine basın.
+2. Medya türünde "Video" seçin.
+3. Videoyu seçip kaydedin. Dosya bu klasöre yüklenir,
+   kapak görseli otomatik oluşturulur.
+
+Desteklenen biçimler: MP4, WEBM, MOV (en fazla 300 MB).

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>LİNA — Panel girişi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1312">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/login.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+</head>
+<body>
+<main class="gate">
+  <div class="gate__mark">
+    <span class="gate__word">LİNA</span>
+    <span class="gate__sub">Yönetim paneli</span>
+  </div>
+
+  <div class="gate__card" id="gate-card">
+    <p class="gate__eyebrow" id="gate-eyebrow">Giriş</p>
+    <h1 class="gate__title" id="gate-title">Şifrenizi girin</h1>
+    <p class="gate__note" id="gate-note">Panel yalnızca şifreyle açılır. Fotoğraf, video ve metinleri buradan yönetirsiniz.</p>
+
+    <form id="gate-form" novalidate>
+      <div class="field">
+        <label for="password" id="pass-label">Panel şifresi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+
+      <div class="field" id="repeat-field" hidden>
+        <label for="repeat">Şifreyi tekrar yazın</label>
+        <input id="repeat" name="repeat" type="password" autocomplete="new-password" placeholder="••••••••">
+      </div>
+
+      <button class="gate__btn" type="submit" id="gate-submit">Giriş yap</button>
+      <p class="gate__status" id="gate-status" role="status"></p>
+    </form>
+  </div>
+
+  <a class="gate__back" href="index.html">← Siteye dön</a>
+</main>
+
+<script src="assets/js/login.js" defer></script>
+</body>
+</html>

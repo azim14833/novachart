@@ -1,0 +1,26 @@
+{
+  "name": "LİNA — Kapı, dolap ve tesisat",
+  "short_name": "LİNA",
+  "description": "Kapı, dolap ve tesisat işleri. Ölçü, üretim, montaj.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDEDE9",
+  "theme_color": "#0F1312",
+  "lang": "tr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+/* LİNA — panel giriş ekranı */
+:root {
+  --ink: #0F1312;
+  --ink-2: #191F1C;
+  --paper: #EDEDE9;
+  --signal: #F5C518;
+  --display: "Barlow Condensed", "Archivo Narrow", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  background-image:
+    linear-gradient(to right, rgba(237, 237, 233, .04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 237, 233, .04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.gate {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 20px 40px;
+  display: grid;
+  gap: 26px;
+}
+
+.gate__mark { display: flex; align-items: flex-end; gap: 12px; }
+.gate__word {
+  font-family: var(--display); font-weight: 800; font-size: 2.7rem; line-height: .9;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+.gate__sub {
+  font-family: var(--mono); font-size: .68rem; color: rgba(237, 237, 233, .5);
+  border-left: 1px solid rgba(237, 237, 233, .2); padding-left: 12px; padding-bottom: 2px;
+}
+
+.gate__card {
+  background: var(--ink-2);
+  border: 1px solid rgba(237, 237, 233, .12);
+  padding: clamp(22px, 4vw, 32px);
+}
+.gate__eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--signal);
+}
+.gate__title {
+  margin: 0;
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: .95; letter-spacing: -.005em;
+}
+.gate__note { margin: 10px 0 0; font-size: .86rem; color: rgba(237, 237, 233, .58); }
+
+.field { display: grid; gap: 6px; margin-top: 18px; }
+.field label {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em;
+  text-transform: uppercase; color: rgba(237, 237, 233, .6);
+}
+.field input {
+  width: 100%; font-family: var(--body); font-size: 16px;
+  color: #fff; background: #0C100E;
+  border: 1px solid rgba(237, 237, 233, .16);
+  border-radius: 2px; padding: 12px 13px;
+  min-height: 48px;
+  transition: border-color .16s, background .16s;
+}
+.field input::placeholder { color: rgba(237, 237, 233, .25); letter-spacing: .1em; }
+.field input:focus { outline: none; border-color: var(--signal); background: #101513; }
+
+.gate__btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 18px;
+  font-family: var(--body); font-size: .93rem; font-weight: 500;
+  background: var(--signal); color: var(--ink);
+  border: 1px solid var(--signal); border-radius: 2px;
+  cursor: pointer;
+  transition: background .16s, color .16s;
+}
+.gate__btn:hover { background: var(--paper); border-color: var(--paper); }
+.gate__btn:disabled { opacity: .6; cursor: default; }
+
+.gate__status {
+  min-height: 1.2em; margin: 12px 0 0;
+  font-family: var(--mono); font-size: .74rem; color: #F09A6B;
+}
+
+.gate__back {
+  font-family: var(--mono); font-size: .74rem;
+  color: rgba(237, 237, 233, .5); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 44px; width: fit-content;
+}
+.gate__back:hover { color: var(--signal); }
+
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+/* ---------- mobil ---------- */
+@media (max-width: 520px) {
+  body { padding-inline: 14px; }
+  .gate { padding: 20px 0 32px; gap: 20px; max-width: none; }
+  .gate__word { font-size: 2.1rem; }
+  .gate__sub { font-size: .62rem; padding-left: 10px; }
+  .gate__card { padding: 20px 16px; }
+  .gate__title { font-size: 1.6rem; }
+
+  /* iOS yakınlaştırmasını engeller */
+  .field input { font-size: 16px; padding: 14px 13px; min-height: 48px; }
+  .gate__btn { min-height: 50px; font-size: .95rem; }
+}
+
+@media (max-height: 620px) {
+  body { place-items: start center; }
+  .gate { padding-top: 18px; }
+}

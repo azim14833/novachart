@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <defs>
+    <pattern id="g3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#0F1312" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="620" fill="#EDEDE9"/>
+  <rect width="800" height="620" fill="url(#g3)"/>
+
+  <rect x="130" y="60" width="540" height="490" fill="#FBFAF7" stroke="#0F1312" stroke-width="2"/>
+  <!-- sliding panels -->
+  <rect x="150" y="80" width="170" height="450" fill="#F4F3EE" stroke="#0F1312" stroke-width="2"/>
+  <rect x="330" y="80" width="170" height="450" fill="#D9D8D1" stroke="#0F1312" stroke-width="2"/>
+  <rect x="510" y="80" width="140" height="450" fill="#F4F3EE" stroke="#0F1312" stroke-width="2"/>
+  <!-- rails -->
+  <path d="M150 92h500M150 518h500" stroke="#0F1312" stroke-width="3"/>
+  <!-- handles -->
+  <g fill="#F5C518">
+    <rect x="352" y="280" width="7" height="100" rx="3.5"/>
+    <rect x="488" y="280" width="7" height="100" rx="3.5"/>
+    <rect x="532" y="280" width="7" height="100" rx="3.5"/>
+  </g>
+  <!-- section marker -->
+  <path d="M120 40v530M680 40v530" stroke="#0F1312" stroke-opacity=".3" stroke-dasharray="5 7"/>
+  <circle cx="120" cy="305" r="16" fill="#EDEDE9" stroke="#0F1312" stroke-width="1.5"/>
+  <text x="120" y="311" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" fill="#0F1312">A</text>
+  <circle cx="680" cy="305" r="16" fill="#EDEDE9" stroke="#0F1312" stroke-width="1.5"/>
+  <text x="680" y="311" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" fill="#0F1312">A</text>
+  <!-- dims -->
+  <path d="M150 584h500" stroke="#F5C518" stroke-width="1.8"/>
+  <path d="M150 574v20M650 574v20" stroke="#F5C518" stroke-width="1.8"/>
+  <g font-family="IBM Plex Mono, monospace" fill="#0F1312">
+    <text x="400" y="614" font-size="19" text-anchor="middle">3020 mm / 3 kanat</text>
+    <text x="40" y="52" font-size="18" letter-spacing="1.5">LİNA / GARDIROP</text>
+    <text x="760" y="52" font-size="15" text-anchor="end" fill-opacity=".5">örnek çizim</text>
+  </g>
+</svg>

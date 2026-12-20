@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <defs>
+    <pattern id="g6" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#0F1312" stroke-opacity=".06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="620" fill="#EDEDE9"/>
+  <rect width="800" height="620" fill="url(#g6)"/>
+
+  <!-- door edge section -->
+  <rect x="200" y="60" width="120" height="500" fill="#D9D8D1" stroke="#0F1312" stroke-width="2"/>
+  <rect x="320" y="60" width="30" height="500" fill="#F4F3EE" stroke="#0F1312" stroke-width="2"/>
+  <rect x="350" y="60" width="230" height="500" fill="#FBFAF7" stroke="#0F1312" stroke-width="2"/>
+  <!-- grain -->
+  <g stroke="#0F1312" stroke-opacity=".12">
+    <path d="M215 60v500M240 60v500M265 60v500M290 60v500"/>
+  </g>
+  <!-- lock body -->
+  <rect x="296" y="270" width="34" height="120" fill="#0F1312"/>
+  <circle cx="313" cy="300" r="6" fill="#F5C518"/>
+  <circle cx="313" cy="360" r="6" fill="#F5C518"/>
+  <!-- spindle -->
+  <path d="M313 300h87" stroke="#0F1312" stroke-width="5"/>
+  <!-- rose + lever -->
+  <circle cx="400" cy="300" r="46" fill="none" stroke="#0F1312" stroke-width="2.5"/>
+  <circle cx="400" cy="300" r="18" fill="none" stroke="#0F1312" stroke-width="2"/>
+  <path d="M400 300h120a12 12 0 0 1 0 24H440" fill="none" stroke="#0F1312" stroke-width="9" stroke-linecap="round"/>
+  <!-- hinge -->
+  <path d="M380 120h50v40h-50z" fill="none" stroke="#0F1312" stroke-width="2"/>
+  <path d="M380 490h50v40h-50z" fill="none" stroke="#0F1312" stroke-width="2"/>
+  <!-- notes -->
+  <g stroke="#0F1312" stroke-opacity=".4">
+    <path d="M486 300h70" stroke-dasharray="4 6"/>
+    <path d="M556 240v120"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" fill="#0F1312">
+    <text x="40" y="52" font-size="18" letter-spacing="1.5">LİNA / DETAY</text>
+    <text x="760" y="52" font-size="15" text-anchor="end" fill-opacity=".5">örnek çizim</text>
+    <text x="566" y="232" font-size="16">paslanmaz kilit</text>
+    <text x="566" y="256" font-size="13" fill-opacity=".55">3 noktadan</text>
+    <text x="566" y="384" font-size="16">mat siyah kol</text>
+    <text x="573" y="408" font-size="13" fill-opacity=".55">alüminyum</text>
+    <text x="140" y="320" font-size="15" text-anchor="end" fill-opacity=".6">meşe kaplama</text>
+    <text x="140" y="344" font-size="15" text-anchor="end" fill-opacity=".6">18 mm</text>
+  </g>
+</svg>

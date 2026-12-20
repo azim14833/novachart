@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="gv1" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#0F1312" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#EDEDE9"/>
+  <rect width="1280" height="720" fill="url(#gv1)"/>
+
+  <!-- room corner iso -->
+  <path d="M170 560 640 400v-250L170 320z" fill="#FBFAF7" stroke="#0F1312" stroke-width="2.5"/>
+  <path d="M640 400l470-80V90L640 150z" fill="#DEDDD6" stroke="#0F1312" stroke-width="2.5"/>
+  <path d="M170 320 640 150" stroke="#0F1312" stroke-width="2.5"/>
+
+  <!-- wardrobe on right wall -->
+  <path d="M760 358l290-50v-170l-290 52z" fill="#F4F3EE" stroke="#0F1312" stroke-width="2.5"/>
+  <path d="M860 340v-172M965 323v-172M1070 306V136" stroke="#0F1312" stroke-width="1.6"/>
+  <g fill="#F5C518">
+    <path d="M852 300h6v-40h-6z"/>
+    <path d="M957 285h6v-40h-6z"/>
+    <path d="M1062 270h6v-40h-6z"/>
+  </g>
+  <!-- door on left wall -->
+  <path d="M250 520l250-84V180l-250 82z" fill="#D9D8D1" stroke="#0F1312" stroke-width="2.5"/>
+  <path d="M285 507l180-60V212L285 272z" fill="none" stroke="#0F1312" stroke-width="1.6"/>
+  <path d="M285 390l180-60" stroke="#0F1312" stroke-width="1.2" stroke-opacity=".5"/>
+
+  <!-- measure tape -->
+  <path d="M300 600c120-46 250-70 400-72" fill="none" stroke="#F5C518" stroke-width="10" stroke-linecap="round"/>
+  <g stroke="#0F1312" stroke-opacity=".5">
+    <path d="M380 576v-14M460 564v-14M540 556v-14M620 550v-14"/>
+  </g>
+
+  <g font-family="IBM Plex Mono, monospace" fill="#0F1312">
+    <text x="60" y="66" font-size="20" letter-spacing="2">LİNA / MONTAJ</text>
+    <text x="1220" y="66" font-size="17" text-anchor="end" fill-opacity=".5">örnek poster</text>
+    <text x="60" y="686" font-size="17" fill-opacity=".6">44 sn · sesli · Kadıköy</text>
+  </g>
+</svg>

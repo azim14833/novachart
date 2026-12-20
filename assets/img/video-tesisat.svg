@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="gv2" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#0F1312" stroke-opacity=".06"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#E9E9E4"/>
+  <rect width="1280" height="720" fill="url(#gv2)"/>
+
+  <!-- wall with tile grid -->
+  <rect x="120" y="90" width="700" height="500" fill="#FBFAF7" stroke="#0F1312" stroke-width="2.5"/>
+  <g stroke="#0F1312" stroke-opacity=".14">
+    <path d="M120 190h700M120 290h700M120 390h700M120 490h700"/>
+    <path d="M270 90v500M420 90v500M570 90v500M720 90v500"/>
+  </g>
+  <!-- pipe route -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 560v-180h190" stroke="#0F1312" stroke-width="12"/>
+    <path d="M390 380v-120h180" stroke="#F5C518" stroke-width="12"/>
+    <path d="M570 260h180v200" stroke="#0F1312" stroke-width="12"/>
+  </g>
+  <g fill="#FBFAF7" stroke="#0F1312" stroke-width="3">
+    <rect x="374" y="364" width="34" height="34" rx="3"/>
+    <rect x="554" y="244" width="34" height="34" rx="3"/>
+  </g>
+  <!-- faucet -->
+  <path d="M620 460v-120a20 20 0 0 1 20-20h30" fill="none" stroke="#0F1312" stroke-width="6"/>
+  <circle cx="676" cy="332" r="7" fill="#F5C518"/>
+  <!-- water drops -->
+  <g fill="#0F1312" fill-opacity=".25">
+    <circle cx="690" cy="470" r="5"/><circle cx="706" cy="500" r="4"/><circle cx="676" cy="505" r="3"/>
+  </g>
+  <!-- manometer -->
+  <circle cx="900" cy="300" r="62" fill="#FBFAF7" stroke="#0F1312" stroke-width="3"/>
+  <path d="M900 300l30-26" stroke="#F5C518" stroke-width="6" stroke-linecap="round"/>
+  <text x="900" y="396" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" fill="#0F1312">kaçak testi</text>
+
+  <g font-family="IBM Plex Mono, monospace" fill="#0F1312">
+    <text x="60" y="66" font-size="20" letter-spacing="2">LİNA / TESİSAT</text>
+    <text x="1220" y="66" font-size="17" text-anchor="end" fill-opacity=".5">örnek poster</text>
+    <text x="60" y="686" font-size="17" fill-opacity=".6">1 dk 12 sn · sesli · Üsküdar</text>
+  </g>
+</svg>

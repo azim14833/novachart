@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1312">
+<title>LİNA · Yönetim paneli</title>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/panel.css">
+</head>
+<body>
+
+<!-- ============ KURULUM ============ -->
+<section class="gate" id="scrSetup" hidden>
+  <form class="gate__card gate__card--wide" id="setupForm" novalidate autocomplete="off">
+    <p class="gate__brand"><span class="mark"></span>LİNA <small>panel kurulumu</small></p>
+    <h1 class="gate__title">Bu cihazda paneli kuralım</h1>
+    <p class="gate__lead">Panel, değişiklikleri doğrudan GitHub'daki sitenize kaydeder. Bu cihazda bir kez yapılır; sonra sadece panel şifresiyle girersiniz.</p>
+
+    <div class="steps-mini">
+      <div class="fgrid">
+        <label class="f"><span>GitHub kullanıcı adı</span><input name="owner" required autocapitalize="off" spellcheck="false" placeholder="ornek-kullanici"></label>
+        <label class="f"><span>Depo (repo) adı</span><input name="repo" required autocapitalize="off" spellcheck="false" placeholder="lina-yapi"></label>
+      </div>
+      <label class="f"><span>Dal (branch)</span><input name="branch" value="main" autocapitalize="off" spellcheck="false"></label>
+      <label class="f"><span>GitHub erişim anahtarı (token)</span><input name="token" type="password" required autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <details class="help">
+        <summary>Anahtarı nasıl alırım? (2 dakika)</summary>
+        <ol>
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a> sayfasını açın.</li>
+          <li>İsim verin (ör. <i>lina-panel</i>), süreyi seçin (en fazla 1 yıl).</li>
+          <li><b>Repository access → Only select repositories</b> → sitenin deposunu seçin.</li>
+          <li><b>Permissions → Repository → Contents: Read and write</b>. (İsteğe bağlı: <b>Pages: Read</b> — yayın durumunu gösterir.)</li>
+          <li><b>Generate token</b> → çıkan anahtarı kopyalayıp buraya yapıştırın.</li>
+        </ol>
+        <p>Anahtar bu cihazda panel şifresiyle <b>şifrelenerek</b> saklanır. Sunucuya veya siteye gönderilmez.</p>
+      </details>
+    </div>
+    <p class="msg" id="setupMsg" role="alert" hidden></p>
+    <button class="b b--tape b--lg b--block" type="submit" id="setupBtn">Bağlantıyı test et ve kaydet</button>
+    <button class="b b--ghost b--block" type="button" id="offlineBtn">GitHub olmadan dene (çevrimdışı düzenleme)</button>
+    <p class="gate__foot"><a href="index.html">← Siteye dön</a></p>
+  </form>
+</section>
+
+<!-- ============ GİRİŞ ============ -->
+<section class="gate gate--pin" id="scrLogin" hidden>
+  <form class="pin" id="loginForm" novalidate>
+    <p class="pin__brand"><span class="mark"></span>LİNA <small>yönetim</small></p>
+    <div class="pin__lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+    <h1 class="pin__title">Panel şifresi</h1>
+    <p class="pin__sub" id="loginRepo">6 haneli şifreyi girin</p>
+    <input type="text" name="username" autocomplete="username" value="lina-panel" hidden>
+    <label class="pin__field">
+      <span class="sr">Panel şifresi</span>
+      <input name="pass" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" required>
+      <span class="pin__dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </label>
+    <p class="pin__msg" id="loginMsg" role="alert" hidden></p>
+    <div class="pad" id="pad">
+      <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button>
+      <button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button>
+      <button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button>
+      <button type="button" data-n="del" aria-label="Sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 10l4 4M16 10l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      <button type="button" data-n="0">0</button>
+      <button type="submit" class="pad__go" id="loginBtn" aria-label="Giriş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="pin__foot">
+      <button class="linkbtn" type="button" id="resetDevice">GitHub bağlantısını sıfırla</button>
+      <a href="index.html">← Siteye dön</a>
+    </p>
+  </form>
+</section>
+
+<!-- ============ PANEL ============ -->
+<div class="app" id="scrApp" hidden>
+  <header class="bar">
+    <a class="bar__brand" href="index.html" target="_blank" rel="noopener" title="Siteyi yeni sekmede aç"><span class="mark"></span>LİNA <small>panel</small></a>
+    <span class="pill" id="state">Kayıtlı</span>
+    <div class="bar__act">
+      <a class="b b--ghost b--sm hide-sm" id="viewSite" href="index.html" target="_blank" rel="noopener">Siteyi aç ↗</a>
+      <button class="b b--tape b--sm" id="publishBtn" type="button" disabled>Yayınla</button>
+      <button class="iconbtn" id="logoutBtn" type="button" title="Çıkış" aria-label="Çıkış"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Panel bölümleri">
+    <button role="tab" data-tab="works" aria-selected="true">İşler <b id="cntWorks"></b></button>
+    <button role="tab" data-tab="texts" aria-selected="false">Site metinleri</button>
+    <button role="tab" data-tab="services" aria-selected="false">Hizmet & süreç</button>
+    <button role="tab" data-tab="social" aria-selected="false">Yorum & S.S.S.</button>
+    <button role="tab" data-tab="contact" aria-selected="false">İletişim</button>
+    <button role="tab" data-tab="settings" aria-selected="false">Ayarlar</button>
+  </nav>
+
+  <main class="main">
+    <p class="banner" id="offlineBanner" hidden>Çevrimdışı mod: değişiklikler GitHub'a gönderilmez. Bitince <b>Ayarlar → content.json indir</b> ile dosyayı alıp deponuza yükleyin. Fotoğraf/video yükleme bu modda kapalıdır.</p>
+    <p class="banner banner--warn" id="sampleBanner" hidden>Galeride <b>örnek çizimler</b> var. Kendi işlerinizi ekledikten sonra <button class="linkbtn" type="button" id="dropSamples">örnekleri kaldırın</button>.</p>
+
+    <!-- İŞLER -->
+    <section class="tab" data-pane="works">
+      <div class="tab__head">
+        <div><h2>İşler</h2><p>Fotoğraf ve videolar sitede bu sırayla görünür. Fotoğraflar otomatik küçültülür.</p></div>
+        <div class="tab__act">
+          <label class="b b--ghost" id="bulkLbl"><input type="file" id="bulkInput" accept="image/*" multiple hidden>Toplu fotoğraf</label>
+          <button class="b b--ink" type="button" id="addWork">+ Yeni iş</button>
+        </div>
+      </div>
+      <div class="wfilter" id="wfilter"></div>
+      <ul class="wlist" id="wlist"></ul>
+      <p class="empty" id="wEmpty" hidden>Henüz iş yok. <b>+ Yeni iş</b> ile ilkini ekleyin.</p>
+    </section>
+
+    <!-- METİNLER -->
+    <section class="tab" data-pane="texts" hidden>
+      <div class="tab__head"><div><h2>Site metinleri</h2><p>Ana sayfadaki yazılar. Boş bırakılan alanlar sitede gizlenir.</p></div></div>
+      <div class="card">
+        <h3>Marka</h3>
+        <div class="fgrid">
+          <label class="f"><span>Marka adı</span><input data-k="brand.name" maxlength="24"></label>
+          <label class="f"><span>Alt etiket</span><input data-k="brand.tag" maxlength="40"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Giriş bölümü</h3>
+        <label class="f"><span>Üst etiket</span><input data-k="site.eyebrow" maxlength="60"></label>
+        <label class="f"><span>Büyük başlık <i>her satıra bir cümle · son satır sarı vurgulu</i></span><textarea data-lines="site.heroLines" rows="3" maxlength="200"></textarea></label>
+        <label class="f"><span>Açıklama</span><textarea data-k="site.lead" rows="3" maxlength="360"></textarea></label>
+        <label class="f"><span>Güven maddeleri <i>her satıra bir madde</i></span><textarea data-lines="site.assure" rows="4" maxlength="400"></textarea></label>
+        <div class="cover">
+          <div class="cover__img"><img id="coverPrev" alt=""></div>
+          <div class="cover__body">
+            <p class="f__lbl">Kapak fotoğrafı</p>
+            <p class="hint">Boşsa “öne çıkan” iş ya da hazır çizim kullanılır.</p>
+            <div class="row">
+              <label class="b b--ghost b--sm needs-online"><input type="file" id="coverInput" accept="image/*" hidden>Fotoğraf seç</label>
+              <button class="b b--ghost b--sm" type="button" id="coverClear">Kaldır</button>
+            </div>
+            <label class="f"><span>Kapak alt yazısı</span><input data-k="site.heroCaption" maxlength="80"></label>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Söz bandı ve alt bilgi</h3>
+        <label class="f"><span>Söz <i>ilk cümle sarı görünür</i></span><textarea data-k="site.promise.line" rows="2" maxlength="160"></textarea></label>
+        <label class="f"><span>Söz açıklaması</span><textarea data-k="site.promise.sub" rows="2" maxlength="300"></textarea></label>
+        <label class="f"><span>Alt bilgi cümlesi</span><input data-k="site.footerClaim" maxlength="120"></label>
+      </div>
+      <div class="card">
+        <h3>Google ve paylaşım</h3>
+        <label class="f"><span>Sayfa başlığı</span><input data-k="site.seoTitle" maxlength="70"></label>
+        <label class="f"><span>Sayfa açıklaması <i>Google sonuçlarında görünür, 160 karakter</i></span><textarea data-k="site.seoDescription" rows="2" maxlength="170"></textarea></label>
+        <label class="f"><span>Site adresi <i>ör. https://kullanici.github.io/lina-yapi/</i></span><input data-k="site.siteUrl" type="url" maxlength="200" spellcheck="false"></label>
+      </div>
+    </section>
+
+    <!-- HİZMET & SÜREÇ -->
+    <section class="tab" data-pane="services" hidden>
+      <div class="tab__head"><div><h2>Hizmetler</h2><p>Kartlar sitede bu sırayla görünür.</p></div><div class="tab__act"><button class="b b--ink" type="button" data-add="services">+ Hizmet</button></div></div>
+      <div class="list" id="lstServices"></div>
+      <div class="tab__head tab__head--sub"><div><h2>Süreç adımları</h2></div><div class="tab__act"><button class="b b--ink" type="button" data-add="steps">+ Adım</button></div></div>
+      <div class="list" id="lstSteps"></div>
+      <div class="tab__head tab__head--sub"><div><h2>Hizmet bölgesi</h2><p>Sitede Aydın haritası ve “mahallenize geliyor muyuz?” araması bu listeleri kullanır.</p></div></div>
+      <div class="card">
+        <div class="fgrid">
+          <label class="f"><span>Bölüm başlığı</span><input data-k="site.region.title" maxlength="40"></label>
+          <label class="f"><span>Yakın ilçe notu</span><input data-k="site.region.nearNote" maxlength="30" placeholder="Aynı hafta ölçü"></label>
+          <label class="f"><span>İl geneli notu</span><input data-k="site.region.wideNote" maxlength="30" placeholder="Randevuyla"></label>
+        </div>
+        <label class="f"><span>Açıklama</span><textarea data-k="site.region.intro" rows="2" maxlength="300"></textarea></label>
+        <label class="f"><span>Efeler mahalleleri <i>her satıra bir · ilk satır öne çıkar</i></span><textarea data-lines="site.region.neighborhoods" rows="8"></textarea></label>
+        <div class="fgrid">
+          <label class="f"><span>Yakın ilçeler <i>haritada sarı halka</i></span><textarea data-lines="site.region.near" rows="6"></textarea></label>
+          <label class="f"><span>İl geneli ilçeler <i>haritada gri</i></span><textarea data-lines="site.region.wide" rows="6"></textarea></label>
+        </div>
+        <p class="hint">Haritada görünen ilçeler: Efeler, İncirliova, Köşk, Germencik, Koçarlı, Çine, Sultanhisar, Nazilli, Yenipazar, Bozdoğan, Karpuzlu, Kuyucak, Karacasu, Buharkent, Söke, Kuşadası, Didim.</p>
+      </div>
+    </section>
+
+    <!-- YORUM & SSS -->
+    <section class="tab" data-pane="social" hidden>
+      <div class="tab__head"><div><h2>Müşteri yorumları</h2><p>Yalnızca gerçek müşterilerinizin izniyle yazın. Yorum yoksa bu bölüm sitede gizlenir.</p></div><div class="tab__act"><button class="b b--ink" type="button" data-add="testimonials">+ Yorum</button></div></div>
+      <div class="list" id="lstQuotes"></div>
+      <div class="tab__head tab__head--sub"><div><h2>Sık sorulan sorular</h2></div><div class="tab__act"><button class="b b--ink" type="button" data-add="faq">+ Soru</button></div></div>
+      <div class="list" id="lstFaq"></div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="tab" data-pane="contact" hidden>
+      <div class="tab__head"><div><h2>İletişim</h2><p>Arama ve WhatsApp butonları bu bilgileri kullanır.</p></div></div>
+      <div class="card">
+        <div class="fgrid">
+          <label class="f"><span>Telefon <i>+90 ile</i></span><input data-k="contact.phone" type="tel" inputmode="tel" placeholder="+905xxxxxxxxx"></label>
+          <label class="f"><span>Telefon (görünen)</span><input data-k="contact.phoneDisplay" placeholder="0555 000 00 00"></label>
+          <label class="f"><span>WhatsApp numarası</span><input data-k="contact.whatsapp" type="tel" inputmode="tel" placeholder="+905xxxxxxxxx"></label>
+          <label class="f"><span>Instagram adresi</span><input data-k="contact.instagram" type="url" placeholder="https://instagram.com/…" spellcheck="false"></label>
+          <label class="f"><span>Instagram kullanıcı adı</span><input data-k="contact.instagramHandle" spellcheck="false"></label>
+          <label class="f"><span>Bölge</span><input data-k="contact.area"></label>
+        </div>
+        <label class="f"><span>Çalışma saatleri</span><input data-k="contact.hours"></label>
+        <label class="f"><span>WhatsApp hazır mesajı</span><textarea data-k="contact.whatsappText" rows="2" maxlength="300"></textarea></label>
+        <p class="hint" id="phoneCheck"></p>
+      </div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section class="tab" data-pane="settings" hidden>
+      <div class="tab__head"><div><h2>Ayarlar</h2></div></div>
+      <div class="card">
+        <h3>Bağlantı</h3>
+        <p class="kv" id="repoInfo"></p>
+        <p class="hint" id="pagesInfo"></p>
+      </div>
+      <div class="card">
+        <h3>Yedek</h3>
+        <p class="hint">Tüm metin ve iş listesini dosya olarak indirir. Fotoğraf/videolar zaten GitHub'da durur.</p>
+        <div class="row">
+          <button class="b b--ghost" type="button" id="dlJson">content.json indir</button>
+          <label class="b b--ghost"><input type="file" id="upJson" accept="application/json,.json" hidden>Yedekten yükle</label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Bu cihaz</h3>
+        <p class="hint">Kurulumu bu cihazdan siler. Site ve içerik etkilenmez.</p>
+        <button class="b b--danger" type="button" id="forget">Bu cihazdaki kurulumu sil</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- İŞ DÜZENLEYİCİ -->
+<dialog class="sheet" id="wd" aria-labelledby="wdTitle">
+  <form class="sheet__in" id="wf" method="dialog" novalidate>
+    <header class="sheet__head">
+      <h2 id="wdTitle">İş</h2>
+      <button class="iconbtn" type="button" id="wdClose" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="sheet__body">
+      <div class="seg2" role="radiogroup" aria-label="Tür">
+        <label><input type="radio" name="media" value="photo" checked><span>Fotoğraf</span></label>
+        <label><input type="radio" name="media" value="video"><span>Video</span></label>
+      </div>
+
+      <div class="drop needs-online" id="drop">
+        <div class="drop__prev" id="mPrev"></div>
+        <label class="drop__btn"><input type="file" id="mInput" hidden><span id="mLbl">Fotoğraf seç</span></label>
+        <p class="hint" id="mHint">JPG, PNG, WebP. Otomatik küçültülür.</p>
+        <p class="msg" id="mMsg" hidden></p>
+      </div>
+
+      <div class="extra" id="beforeBox">
+        <div class="extra__prev" id="bPrev"></div>
+        <div>
+          <p class="f__lbl">Önce fotoğrafı <i>isteğe bağlı · sitede kaydırmalı karşılaştırma</i></p>
+          <div class="row"><label class="b b--ghost b--sm needs-online"><input type="file" id="bInput" accept="image/*" hidden>Seç</label><button class="b b--ghost b--sm" type="button" id="bClear">Kaldır</button></div>
+        </div>
+      </div>
+      <div class="extra" id="posterBox" hidden>
+        <div class="extra__prev" id="pPrev"></div>
+        <div>
+          <p class="f__lbl">Video kapağı <i>otomatik üretilir, isterseniz değiştirin</i></p>
+          <div class="row"><label class="b b--ghost b--sm needs-online"><input type="file" id="pInput" accept="image/*" hidden>Kapak seç</label></div>
+        </div>
+      </div>
+
+      <fieldset class="f">
+        <legend class="f__lbl">Kategori</legend>
+        <div class="seg3">
+          <label><input type="radio" name="category" value="kapi" checked><span>Kapı</span></label>
+          <label><input type="radio" name="category" value="dolap"><span>Dolap</span></label>
+          <label><input type="radio" name="category" value="tesisat"><span>Tesisat</span></label>
+        </div>
+      </fieldset>
+      <label class="f"><span>Başlık *</span><input name="title" required maxlength="80" placeholder="Örn. Sürgülü gardırop"></label>
+      <div class="fgrid">
+        <label class="f"><span>Semt</span><input name="place" maxlength="40" placeholder="Kadıköy"></label>
+        <label class="f"><span>Tarih</span><input name="date" type="month"></label>
+      </div>
+      <label class="f"><span>Açıklama</span><textarea name="detail" rows="3" maxlength="400" placeholder="Malzeme, ölçü, süre…"></textarea></label>
+      <details class="help">
+        <summary>Gelişmiş</summary>
+        <label class="f"><span>Görsel açıklaması (erişilebilirlik)</span><input name="alt" maxlength="120"></label>
+        <label class="f"><span>Kart oranı</span>
+          <select name="ratio">
+            <option>4 / 3</option><option>3 / 4</option><option>4 / 5</option><option>1 / 1</option><option>3 / 2</option><option>2 / 3</option><option>16 / 9</option><option>9 / 16</option><option>5 / 4</option>
+          </select>
+        </label>
+      </details>
+      <label class="check"><input type="checkbox" name="featured"><span>Öne çıkar <i>kapak fotoğrafı yoksa ana sayfanın en üstünde görünür</i></span></label>
+    </div>
+    <footer class="sheet__foot">
+      <button class="b b--danger b--sm" type="button" id="wdDelete">Sil</button>
+      <span class="sp"></span>
+      <button class="b b--ghost" type="button" id="wdCancel">Vazgeç</button>
+      <button class="b b--ink" type="submit" id="wdSave">Tamam</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- YAYIN -->
+<dialog class="sheet sheet--sm" id="pubDlg" aria-labelledby="pubTitle">
+  <div class="sheet__in">
+    <header class="sheet__head"><h2 id="pubTitle">Yayınlanıyor</h2></header>
+    <div class="sheet__body">
+      <div class="prog"><i id="pubBar"></i></div>
+      <p class="hint" id="pubTxt">Hazırlanıyor…</p>
+    </div>
+    <footer class="sheet__foot"><span class="sp"></span><button class="b b--ink" type="button" id="pubOk" hidden>Tamam</button></footer>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/panel.js" defer></script>
+</body>
+</html>

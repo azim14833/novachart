@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <rect width="800" height="620" fill="#EDEDE9"/>
+  <g stroke="#0F1312" stroke-opacity=".13">
+    <path d="M60 60h680M60 170h680M60 280h680M60 390h680M60 500h680"/>
+    <path d="M60 60v440M200 60v440M340 60v440M480 60v440M620 60v440M740 60v440"/>
+  </g>
+  <rect x="60" y="60" width="680" height="440" fill="none" stroke="#0F1312" stroke-width="2"/>
+
+  <!-- shower glass -->
+  <rect x="430" y="90" width="200" height="410" fill="#FBFAF7" fill-opacity=".65" stroke="#0F1312" stroke-width="2"/>
+  <path d="M430 90l200 410" stroke="#0F1312" stroke-opacity=".18" stroke-width="1.2"/>
+  <!-- shower head -->
+  <path d="M470 150h70" stroke="#0F1312" stroke-width="4" stroke-linecap="round"/>
+  <rect x="465" y="140" width="80" height="10" rx="5" fill="#0F1312"/>
+  <path d="M500 150v-46" stroke="#0F1312" stroke-width="3"/>
+  <g stroke="#0F1312" stroke-opacity=".35" stroke-dasharray="3 6">
+    <path d="M482 176v90M500 176v120M518 176v90"/>
+  </g>
+  <!-- floor drain -->
+  <rect x="520" y="478" width="46" height="10" fill="none" stroke="#0F1312" stroke-width="2"/>
+  <!-- wall-hung toilet -->
+  <rect x="120" y="320" width="150" height="60" rx="16" fill="#F4F3EE" stroke="#0F1312" stroke-width="2.5"/>
+  <rect x="132" y="300" width="126" height="26" rx="8" fill="#F4F3EE" stroke="#0F1312" stroke-width="2"/>
+  <rect x="150" y="380" width="92" height="90" fill="#FBFAF7" stroke="#0F1312" stroke-width="2"/>
+  <!-- vanity -->
+  <rect x="120" y="240" width="180" height="14" fill="#F5C518" stroke="#0F1312" stroke-width="1.6"/>
+  <rect x="130" y="254" width="160" height="70" fill="#F4F3EE" stroke="#0F1312" stroke-width="2"/>
+  <path d="M210 254v70" stroke="#0F1312" stroke-width="1.4"/>
+  <path d="M190 270h40" stroke="#0F1312" stroke-width="4" stroke-linecap="round"/>
+  <rect x="176" y="222" width="68" height="16" rx="8" fill="none" stroke="#0F1312" stroke-width="2"/>
+  <!-- mixer -->
+  <path d="M300 210v-30a16 16 0 0 1 16-16h10" stroke="#0F1312" stroke-width="3" fill="none"/>
+  <circle cx="330" cy="164" r="5" fill="#F5C518"/>
+
+  <g font-family="IBM Plex Mono, monospace" fill="#0F1312">
+    <text x="40" y="42" font-size="18" letter-spacing="1.5">LİNA / BANYO</text>
+    <text x="760" y="42" font-size="15" text-anchor="end" fill-opacity=".5">örnek çizim</text>
+    <text x="80" y="556" font-size="15" fill-opacity=".6">30×60 duvar seramiği · asma klozet · duş kanalı</text>
+  </g>
+</svg>
