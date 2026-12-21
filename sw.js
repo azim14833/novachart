@@ -1,5 +1,5 @@
 // NovaChart service worker: uygulama kabuğu önbelleğe alınır, dış API istekleri her zaman ağa gider
-const CACHE = 'novachart-v7';
+const CACHE = 'novachart-v8';
 const SHELL = ['./', './index.html', './novachart.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './screenshot-telefon.png', './screenshot-masaustu.png'];
 
 self.addEventListener('install', e => {

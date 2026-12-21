@@ -2,6 +2,11 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 4.6 (Aralık 2026)
+
+- **Ana ekran aracı (Android):** uygulamada ★ ile işaretlenen semboller araçta ilk sırada (gerçek Binance kaynağı olan ilk 6 sembol; favori yoksa varsayılan liste). Her satırda 24 saatlik mini grafik. Satıra dokununca o sembolün grafiği açılır; başlığa dokununca uygulama, ⟳ ile anında yenileme.
+- Aracı içeren APK `APK-DERLE.bat` ile derlenir (`NovaChart-ARACLI.apk`).
+
 ## Sürüm 4.5 (Aralık 2026)
 
 - **NovaScript kod editörü** (grafiğin altında; ⌘ Kod düğmesi, menüde "Kod" ya da Ctrl+E): JavaScript sözdizimi, Pine'a benzer API (`ta.sma`, `ta.rsi`, `ta.crossover`, `ta.macd`, `ta.bb`, `ta.supertrend`…, `plot`, `hline`, `plotshape`, `bgcolor`, `alert`, `input`, `strategy.*`). Kod her mum için bir kez çalışır.
