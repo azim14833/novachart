@@ -7,6 +7,7 @@ Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** tele
 - **Kripto sekmesi · fonlama oranları:** Binance'teki tüm USDT vadeli sözleşmeler (24 saat hacmi 5 milyon $ üstü) fonlama oranına göre sıralanır: En yüksek / En düşük / En hacimli. Yıllık karşılık, 24 saat fiyat değişimi ve hacim gösterilir; satıra dokununca grafik açılır (listede olmayan sözleşme vadeli kaynakla eklenir). 60 saniyede bir yenilenir.
 - **Kripto sekmesi · canlı tasfiyeler:** Binance vadelideki zorunlu kapatmalar anlık akar; uzun/kısa toplamları, oran çubuğu, en küçük tutar filtresi (10 bin / 100 bin / 1 milyon $), 100 bin $ üstü vurgulu. Binance her sözleşme için saniyede en fazla bir tasfiye yayınladığından toplamlar alt sınırdır.
 - Bağlantılar yalnız Kripto sekmesi açıkken çalışır; sekmeden çıkınca kapanır.
+- **Düzeltme:** Binance vadeli WebSocket adreslerini `/public`, `/market`, `/private` olarak ayırdı; eski adres anlık vadeli fiyat akışında veri vermiyordu. Brent, altın, gümüş, petrol ve ABD hisselerinin anlık akışı artık `/market` yolundan geliyor.
 
 ## Sürüm 4.8 (Aralık 2026)
 
