@@ -2,6 +2,15 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 5.1 (Aralık 2026)
+
+- **Yeni çizim motoru (Grafik sekmesi):** 23 araç, 6 grupta: çizgiler (trend, ışın, uzatılmış, yatay, yatay ışın, dikey, ok), kanallar (paralel, regresyon, Andrews dirgeni), Fibonacci ve Gann (geri çekilme, uzatma, zaman bölgeleri, Gann yelpazesi), şekiller (dikdörtgen, elips, üçgen, fırça), ölçüm ve pozisyon (fiyat/tarih aralığı, uzun ve kısa pozisyon: hedef/stop, R oranı, büyüklük, "hedefe ulaştı/stop oldu" durumu), metin (not, fiyat etiketi).
+- Çizimler seçilir, gövdeden taşınır, tutamaçtan düzenlenir; stil çubuğunda renk (8 hazır + özel), kalınlık, düz/kesikli/noktalı, dolgu, uzatma, kilit, kopyala, sil. Mıknatıs (zayıf/güçlü), çizim modunda kalma, tümünü gizle, çizim listesi, Ctrl+Z / Ctrl+Y, Delete, Esc, Ctrl+D (kopyala). Seçili çizimin fiyat ve zaman etiketleri eksenlerde görünür.
+- **28 ayarlanabilir gösterge** (ƒx Gösterge düğmesi ya da I tuşu): hareketli ortalama (SMA/EMA/WMA/HMA/RMA/DEMA/TEMA/VWMA, kaynak seçimli), Bollinger, Keltner, zarf, Donchian, Supertrend, Parabolik SAR, ZigZag, RSI, stokastik RSI, MACD, stokastik, CCI, Williams %R, ROC, momentum, TRIX, Awesome, nihai osilatör, ATR, Bollinger %B, tarihsel oynaklık, ADX/DMI, Aroon, MFI, Chaikin para akışı, OBV, hacim. Aynı göstergeden farklı ayarlarla birden çok eklenebilir; periyot, renk ve seviyeler değiştirilebilir ve kaydedilir; alt panel başlığına çift tıklayınca ayarları açılır.
+- **Pro grafik** (yeni sekme): açık kaynak KLineChart motoru (Apache-2.0) ile ikinci, tam özellikli grafik; uygulamanın gerçek verisiyle. 27 hazır gösterge, 14 çizim aracı, mıknatıs, kilit, PNG, mum türleri; çizim ve göstergeler sembol/zaman dilimine göre kaydedilir. Kütüphane yalnız bu sekme açılınca yüklenir (`klinecharts.min.js`, yoksa jsDelivr).
+
+Üçüncü taraf: KLineChart v10.1.1 © 2019 lihu, Apache License 2.0 (https://github.com/klinecharts/KLineChart).
+
 ## Sürüm 5.0 (Aralık 2026)
 
 - **BIST ve dünya endeksleri gerçek (Android uygulaması):** BIST 100 ve tüm BIST hisseleri (THYAO, GARAN, ASELS…) ile S&P 500, Nasdaq 100, Dow Jones, DAX, FTSE 100, Nikkei 225 Yahoo Finance'ten 15 dk gecikmeli gerçek veriyle gelir: 6 zaman dilimi geçmişi + dakikalık fiyat yenileme. Tarayıcılar bu kaynağa CORS nedeniyle erişemez; uygulama yerel bağlantıyla alır (`NovaWidget.yahoo`, yalnızca Yahoo grafik adresi ve doğrulanmış semboller).
