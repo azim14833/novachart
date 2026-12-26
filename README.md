@@ -2,6 +2,15 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 5.0 (Aralık 2026)
+
+- **BIST ve dünya endeksleri gerçek (Android uygulaması):** BIST 100 ve tüm BIST hisseleri (THYAO, GARAN, ASELS…) ile S&P 500, Nasdaq 100, Dow Jones, DAX, FTSE 100, Nikkei 225 Yahoo Finance'ten 15 dk gecikmeli gerçek veriyle gelir: 6 zaman dilimi geçmişi + dakikalık fiyat yenileme. Tarayıcılar bu kaynağa CORS nedeniyle erişemez; uygulama yerel bağlantıyla alır (`NovaWidget.yahoo`, yalnızca Yahoo grafik adresi ve doğrulanmış semboller).
+- **Web'de aynı kaynak:** `worker.js` içine `/yf` yolu eklendi. Kendi Cloudflare Worker'ınızı yeniden yayımlayıp ⚙ Veri'ye adresini girerseniz web'de de BIST ve endeksler gerçek olur.
+- **S&P 500 web'de de gerçek:** Yahoo yoksa SPY fonu vadelisiyle (SPYUSDT) gösterilir; Nasdaq 100 için QQQ. Fiyat fonun fiyatıdır, endeks puanı değildir (etiketinde yazar).
+- **Tüm vadeli piyasalar kataloğu (Piyasalar sekmesi):** Binance'teki tüm geleneksel piyasa sözleşmeleri (ABD hisse ve fonları, Hong Kong, Kore, Tayvan, Çin hisseleri, emtia, döviz, halka arz öncesi) kategori sekmeleri, arama, canlı fiyat ve hacimle; satıra dokununca gerçek grafik.
+- **Simüle kalıntıları temizlendi:** izleme listesi gerçek geçmişi olmayan sembolde simüle sinyal skoru ve eğri göstermez ("gerçek geçmiş yok" yazar); Piyasalar eğrileri ve korelasyon yalnız gerçek geçmişten; Kripto ve Çoklu grafik bağlantı koptuğunda simüle veriye geçmez, yeniden dener; "Kaynak: Simüle" düğmesi gerçek işlevine göre "Liste: Sembollerim / Binance ilk 30" oldu; eskimiş açıklamalar güncellendi.
+- Gerçek kaynaklı tüm sembollerin geçmişi açılışta arka planda (en fazla 3 aynı anda) yüklenir; Twelve Data kredisi kendiliğinden harcanmaz.
+
 ## Sürüm 4.9 (Aralık 2026)
 
 - **Kripto sekmesi · fonlama oranları:** Binance'teki tüm USDT vadeli sözleşmeler (24 saat hacmi 5 milyon $ üstü) fonlama oranına göre sıralanır: En yüksek / En düşük / En hacimli. Yıllık karşılık, 24 saat fiyat değişimi ve hacim gösterilir; satıra dokununca grafik açılır (listede olmayan sözleşme vadeli kaynakla eklenir). 60 saniyede bir yenilenir.

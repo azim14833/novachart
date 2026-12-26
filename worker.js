@@ -42,11 +42,12 @@ export default {
         const used = +((await env.NC.get(day)) || 0);
         return J({ ok: true, alerts: a.length, td_used: used, td_cap: DAILY_CAP, rate_cap: RATE_CAP, time: new Date().toISOString() }, 200, cors);
       }
-      const isData = u.pathname === '/td' || u.pathname === '/px' || u.pathname === '/fh';
+      const isData = u.pathname === '/td' || u.pathname === '/px' || u.pathname === '/fh' || u.pathname === '/yf';
       if (isData && (await rateLimited(env))) return J({ error: 'hız sınırı aşıldı, bir dakika sonra yeniden deneyin' }, 429, cors);
       if (u.pathname === '/td' && req.method === 'GET') return await tdProxy(u, env, ctx, cors);
       if (u.pathname === '/px' && req.method === 'GET') return await pxProxy(u, env, ctx, cors);
       if (u.pathname === '/fh' && req.method === 'GET') return await fhProxy(u, env, ctx, cors);
+      if (u.pathname === '/yf' && req.method === 'GET') return await yfProxy(u, ctx, cors); // BIST ve endeksler (Yahoo Finance, 15 dk gecikmeli)
       if (u.pathname === '/cal' && req.method === 'GET') { // ekonomik takvim (kaynak tarayıcıya CORS izni vermiyor)
         let t = await env.NC.get('cal');
         if (!t) { const r = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json', { headers: { 'User-Agent': 'NovaChart' } }); if (!r.ok) return J({ error: 'takvim alınamadı' }, 502, cors); t = await r.text(); await env.NC.put('cal', t, { expirationTtl: 1800 }); }
@@ -314,4 +315,25 @@ async function telegram(env, text) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: env.TG_CHAT, text }),
   });
+}
+
+// Yahoo Finance grafik verisi: tarayıcı CORS nedeniyle doğrudan alamaz. Yalnızca grafik uç noktası,
+// doğrulanmış sembol/aralık; aralığa göre 30 sn – 30 dk önbellek. Anahtar gerekmez.
+const YF_RANGES = new Set(['1d', '5d', '1mo', '3mo', '6mo', '1y', '2y', '5y', '10y', 'max']);
+const YF_INTERVALS = new Set(['1m', '2m', '5m', '15m', '30m', '60m', '1h', '1d', '1wk', '1mo']);
+const YF_TTL = { '1m': 30, '2m': 60, '5m': 120, '15m': 300, '30m': 300, '60m': 600, '1h': 600, '1d': 1800, '1wk': 1800, '1mo': 1800 };
+async function yfProxy(u, ctx, cors) {
+  const s = (u.searchParams.get('s') || '').toUpperCase(), range = u.searchParams.get('range') || '1d', interval = u.searchParams.get('interval') || '5m';
+  if (!/^\^?[A-Z0-9][A-Z0-9.=-]{0,19}$/.test(s) || !YF_RANGES.has(range) || !YF_INTERVALS.has(interval)) return J({ error: 'geçersiz istek' }, 400, cors);
+  const q = '/v8/finance/chart/' + encodeURIComponent(s) + '?range=' + range + '&interval=' + interval + '&includePrePost=false';
+  const cacheKey = new Request('https://cache.novachart.local/yf' + q);
+  const hit = await caches.default.match(cacheKey);
+  if (hit) return new Response(hit.body, { status: 200, headers: { 'Content-Type': 'application/json', 'X-Cache': 'HIT', ...cors } });
+  let t = '', ok = false;
+  for (const h of ['https://query1.finance.yahoo.com', 'https://query2.finance.yahoo.com']) {
+    try { const r = await fetch(h + q, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'application/json' } }); t = await r.text(); if (r.ok) { ok = true; break; } } catch (e) { t = JSON.stringify({ error: 'Yahoo bağlantısı yok' }); }
+  }
+  if (!ok) return new Response(t || JSON.stringify({ error: 'Yahoo verisi alınamadı' }), { status: 502, headers: { 'Content-Type': 'application/json', ...cors } });
+  ctx.waitUntil(caches.default.put(cacheKey, new Response(t, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=' + (YF_TTL[interval] || 300) } })));
+  return new Response(t, { status: 200, headers: { 'Content-Type': 'application/json', 'X-Cache': 'MISS', ...cors } });
 }
