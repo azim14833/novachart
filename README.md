@@ -2,6 +2,12 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 4.7 (Aralık 2026)
+
+- **Uygulama kapalıyken fiyat alarmı (Android):** "Fiyat" ve "24 saat % değişim" alarmları (Binance spot/vadeli kaynaklı semboller, örn. BTC, ETH, altın, Brent, ABD hisseleri) uygulama kapalıyken de yaklaşık 15 dakikada bir kontrol edilir ve telefon bildirimi gönderir. Bildirime dokununca o sembolün grafiği açılır. Kapalıyken tetiklenenler uygulama açılınca "Tetiklenenler" listesine 📱 ile eklenir.
+- Alarmlar sekmesinde "Uygulama kapalıyken bildir" kutusu (Android 13+ bildirim iznini ister). RSI, sinyal skoru gibi hesaplamalı alarmlar yalnızca uygulama açıkken çalışır.
+- Android pil yönetimi kontrol aralığını uzatabilir; Xiaomi/HyperOS'ta Otomatik başlatma açık ve Pil tasarrufu "Kısıtlama yok" olmalı.
+
 ## Sürüm 4.6 (Aralık 2026)
 
 - **Ana ekran aracı (Android):** uygulamada ★ ile işaretlenen semboller araçta ilk sırada (gerçek Binance kaynağı olan ilk 6 sembol; favori yoksa varsayılan liste). Her satırda 24 saatlik mini grafik. Satıra dokununca o sembolün grafiği açılır; başlığa dokununca uygulama, ⟳ ile anında yenileme.
