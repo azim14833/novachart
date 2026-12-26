@@ -2,6 +2,11 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 4.8 (Aralık 2026)
+
+- **Vadeli piyasa verileri paneli** (grafik sağ paneli): işaret fiyatı, endeks ve baz (contango/iskonto), fonlama oranı ve yıllık karşılığı, sonraki fonlamaya kalan süre, açık pozisyonun dolar değeri + 24 saat değişimi (mini grafikli), uzun/kısa hesap oranı ve alıcı/satıcı baskısı. Kaynak Binance USDⓈ-M, anahtarsız ve gerçek; kripto, altın, gümüş, Brent/WTI, doğalgaz, bakır ve vadelide listelenen ABD hisselerinde çalışır.
+- Fiyat ile açık pozisyonun birlikte hareketine göre kısa yorum (yorumdur, tahmin değildir). Veri yalnızca panel açık ve grafik görünürken, 30 saniyede bir çekilir.
+
 ## Sürüm 4.7 (Aralık 2026)
 
 - **Uygulama kapalıyken fiyat alarmı (Android):** "Fiyat" ve "24 saat % değişim" alarmları (Binance spot/vadeli kaynaklı semboller, örn. BTC, ETH, altın, Brent, ABD hisseleri) uygulama kapalıyken de yaklaşık 15 dakikada bir kontrol edilir ve telefon bildirimi gönderir. Bildirime dokununca o sembolün grafiği açılır. Kapalıyken tetiklenenler uygulama açılınca "Tetiklenenler" listesine 📱 ile eklenir.
