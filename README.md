@@ -2,6 +2,12 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 4.9 (Aralık 2026)
+
+- **Kripto sekmesi · fonlama oranları:** Binance'teki tüm USDT vadeli sözleşmeler (24 saat hacmi 5 milyon $ üstü) fonlama oranına göre sıralanır: En yüksek / En düşük / En hacimli. Yıllık karşılık, 24 saat fiyat değişimi ve hacim gösterilir; satıra dokununca grafik açılır (listede olmayan sözleşme vadeli kaynakla eklenir). 60 saniyede bir yenilenir.
+- **Kripto sekmesi · canlı tasfiyeler:** Binance vadelideki zorunlu kapatmalar anlık akar; uzun/kısa toplamları, oran çubuğu, en küçük tutar filtresi (10 bin / 100 bin / 1 milyon $), 100 bin $ üstü vurgulu. Binance her sözleşme için saniyede en fazla bir tasfiye yayınladığından toplamlar alt sınırdır.
+- Bağlantılar yalnız Kripto sekmesi açıkken çalışır; sekmeden çıkınca kapanır.
+
 ## Sürüm 4.8 (Aralık 2026)
 
 - **Vadeli piyasa verileri paneli** (grafik sağ paneli): işaret fiyatı, endeks ve baz (contango/iskonto), fonlama oranı ve yıllık karşılığı, sonraki fonlamaya kalan süre, açık pozisyonun dolar değeri + 24 saat değişimi (mini grafikli), uzun/kısa hesap oranı ve alıcı/satıcı baskısı. Kaynak Binance USDⓈ-M, anahtarsız ve gerçek; kripto, altın, gümüş, Brent/WTI, doğalgaz, bakır ve vadelide listelenen ABD hisselerinde çalışır.
