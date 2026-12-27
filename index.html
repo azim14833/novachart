@@ -341,6 +341,11 @@ body.ldg .app::before{content:"";position:fixed;left:0;right:0;top:0;height:2px;
 #rov .rovx{position:absolute;right:8px;top:8px;width:32px;height:32px;min-height:0;padding:0;border-radius:10px}
 #rov b{display:block;padding:0 30px}#rov p{font-size:13px}
 #rov .row{flex-wrap:wrap;gap:6px}
+
+/* v5.5 yapay zekâ ikinci görüş */
+.nvai{margin:10px 0 4px;padding:10px;border-radius:10px;border:1px solid color-mix(in srgb,#a78bfa 35%,transparent);background:color-mix(in srgb,#a78bfa 7%,transparent)}
+.nvai .nvah{font-weight:600;font-size:12.5px;color:#a78bfa;margin-bottom:6px}
+.nvai .nvr b{color:#c4b5fd}
 /* NovaScript kod paneli */
 :root{--dock:320px}
 body.dock-open #cv{height:calc(100% - var(--dock))}
@@ -467,7 +472,7 @@ body.dock-open .nav button[data-code]{color:var(--ac)}
 @media(max-width:380px){.top .logo span{display:none}.mgrid{grid-template-columns:repeat(3,1fr)}#type{max-width:92px}}
 </style></head>
 <body>
-<aside class="sidenav"><b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b><nav class="seg nav" id="nav" aria-label="Ana gezinme"></nav><div class="snfoot"><b>NovaChart 5.4</b><br>Kısayollar: <kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>?</kbd><br>Yatırım tavsiyesi değildir.</div></aside>
+<aside class="sidenav"><b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b><nav class="seg nav" id="nav" aria-label="Ana gezinme"></nav><div class="snfoot"><b>NovaChart 5.5</b><br>Kısayollar: <kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>?</kbd><br>Yatırım tavsiyesi değildir.</div></aside>
 <div class="app">
 <header class="top">
 <b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b>
@@ -514,7 +519,7 @@ body.dock-open .nav button[data-code]{color:var(--ac)}
 <h4 style="margin:12px 0 6px">İsteğe bağlı sunucu (Cloudflare Worker)</h4><p class="note">Kuruluysa Twelve Data anahtarı sunucuda kalır, veri önbelleğe alınır ve fiyat alarmları sayfa kapalıyken Telegram'a gider. Kurulum için rehbere bakın.</p><div class="row"><input id="wku" placeholder="https://....workers.dev" style="width:240px"><input id="wkt" type="password" placeholder="Uygulama anahtarı" style="width:150px"></div><div class="row" style="margin-top:6px"><button id="wks" class="on">Sunucuyu kaydet</button><button id="wkc">Bağlantıyı dene</button><button id="wka">Alarmları sunucuya gönder</button></div><div class="row" style="margin-top:6px"><button id="wky">Verileri sunucuya yükle</button><button id="wki">Sunucudan indir</button></div><p class="note">Eşitlenenler: portföy, alarm kuralları, çizimler ve özel haber kaynakları. API anahtarları eşitlenmez.</p>
 <h4 style="margin:12px 0 6px">Veri modu</h4><label class="row"><input type="checkbox" id="roc" style="width:auto"> Yalnızca gerçek veri (simüle grafik ve sinyal gösterme)</label><p class="note">Açıkken gerçek geçmişi olmayan piyasalarda grafik yerine nedeni ve nasıl açılacağı yazılır.</p><h4 style="margin:12px 0 6px">Çizim yedeği</h4><p class="note">Tüm sembollerdeki çizimler tek JSON dosyasına yedeklenir; başka tarayıcı ya da cihaza geri yüklenebilir.</p><div class="row"><button id="drx">Çizimleri yedekle (JSON)</button><button id="dri">Yedekten geri yükle</button><input type="file" id="drf" accept=".json,.txt" hidden></div></dialog>
 <div id="cp" hidden><div class="cpb"><input id="cpi" placeholder="Sembol, sekme ya da komut ara (Esc ile kapat)" autocomplete="off" aria-label="Komut paleti"><div id="cpl"></div></div></div>
-<dialog id="kh"><h4 style="margin:0 0 8px">Klavye kısayolları</h4><table><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Komut paleti: sembol, sekme, komut ara</td></tr><tr><td><kbd>/</kbd></td><td>Üstteki sembol arama kutusuna git</td></tr><tr><td><kbd>1</kbd> … <kbd>6</kbd></td><td>Zaman dilimi (Grafik)</td></tr><tr><td><kbd>T</kbd> <kbd>H</kbd> <kbd>F</kbd> <kbd>M</kbd> <kbd>R</kbd> <kbd>N</kbd></td><td>Trend, yatay çizgi, Fibonacci, ölçüm, dikdörtgen, not aracı</td></tr><tr><td><kbd>Esc</kbd></td><td>Aracı bırak</td></tr><tr><td><kbd>Del</kbd></td><td>Son çizimi sil</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Yakınlaştır, uzaklaştır, kaydır</td></tr><tr><td><kbd>L</kbd></td><td>Logaritmik ölçek</td></tr><tr><td>Çift tıklama</td><td>Grafikte o fiyata alarm kurar</td></tr><tr><td><kbd>?</kbd></td><td>Bu pencere</td></tr><tr><td><kbd>G</kbd> <kbd>J</kbd></td><td>Sinyaller / Günlük sekmesi (her sekmede)</td></tr></table><p class="note">NovaChart v5.4 · Aralık 2026 · Nova Pusula: ölçülmüş olasılık konisi ve sınanmış yön · gerçek veri uyarısı kapatılabilir · Grafik sekmesi görünümü yenilendi · yeni telefon arayüzü (5 sekmeli alt menü, tam ekran grafik, kenar taşması düzeltildi) · yeni çizim motoru (23 araç, seçme, taşıma, stil, mıknatıs, geri al) · 28 ayarlanabilir gösterge · Pro grafik (KLineChart motoru, 26 gösterge, 14 çizim aracı) · BIST ve dünya endeksleri Yahoo Finance’ten (uygulamada) · tüm Binance vadeli piyasaları kataloğu · S&P 500 gerçek · kripto: tüm vadelide fonlama sıralaması ve canlı tasfiye akışı · vadeli piyasa verileri paneli (fonlama, açık pozisyon, uzun/kısa) · uygulama kapalıyken fiyat alarmı bildirimi (Android) · ana ekran aracı favorilerle eşitlenir · NovaScript kod editörü (Ctrl+E) · Brent, petrol, metaller ve ABD hisseleri Binance vadeliden gerçek · sembol özeti paneli · paralel veri çekimi, ölçülmüş tahmin olasılıkları · yeni arayüz (yan menü, fiyat şeridi, seans göstergesi, mum geri sayımı, gösterge lejantı, piyasa nabzı) · tahmin motoru, MTF uyum matrisi, OBV/W%R, sıkışma alarmı, CoinGecko yedeği, ağırlık optimizasyonu, karşılaştırmalı geri test, PDF rapor, riske katkı (379 test). Yatırım tavsiyesi değildir.</p><div class="row" style="margin-top:10px"><button id="khc">Kapat</button></div></dialog>
+<dialog id="kh"><h4 style="margin:0 0 8px">Klavye kısayolları</h4><table><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Komut paleti: sembol, sekme, komut ara</td></tr><tr><td><kbd>/</kbd></td><td>Üstteki sembol arama kutusuna git</td></tr><tr><td><kbd>1</kbd> … <kbd>6</kbd></td><td>Zaman dilimi (Grafik)</td></tr><tr><td><kbd>T</kbd> <kbd>H</kbd> <kbd>F</kbd> <kbd>M</kbd> <kbd>R</kbd> <kbd>N</kbd></td><td>Trend, yatay çizgi, Fibonacci, ölçüm, dikdörtgen, not aracı</td></tr><tr><td><kbd>Esc</kbd></td><td>Aracı bırak</td></tr><tr><td><kbd>Del</kbd></td><td>Son çizimi sil</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Yakınlaştır, uzaklaştır, kaydır</td></tr><tr><td><kbd>L</kbd></td><td>Logaritmik ölçek</td></tr><tr><td>Çift tıklama</td><td>Grafikte o fiyata alarm kurar</td></tr><tr><td><kbd>?</kbd></td><td>Bu pencere</td></tr><tr><td><kbd>G</kbd> <kbd>J</kbd></td><td>Sinyaller / Günlük sekmesi (her sekmede)</td></tr></table><p class="note">NovaChart v5.5 · Aralık 2026 · Yapay zekâ ikinci görüş (Chronos-Bolt) ve uyarlamalı konformal bantlar · Nova Pusula: ölçülmüş olasılık konisi ve sınanmış yön · gerçek veri uyarısı kapatılabilir · Grafik sekmesi görünümü yenilendi · yeni telefon arayüzü (5 sekmeli alt menü, tam ekran grafik, kenar taşması düzeltildi) · yeni çizim motoru (23 araç, seçme, taşıma, stil, mıknatıs, geri al) · 28 ayarlanabilir gösterge · Pro grafik (KLineChart motoru, 26 gösterge, 14 çizim aracı) · BIST ve dünya endeksleri Yahoo Finance’ten (uygulamada) · tüm Binance vadeli piyasaları kataloğu · S&P 500 gerçek · kripto: tüm vadelide fonlama sıralaması ve canlı tasfiye akışı · vadeli piyasa verileri paneli (fonlama, açık pozisyon, uzun/kısa) · uygulama kapalıyken fiyat alarmı bildirimi (Android) · ana ekran aracı favorilerle eşitlenir · NovaScript kod editörü (Ctrl+E) · Brent, petrol, metaller ve ABD hisseleri Binance vadeliden gerçek · sembol özeti paneli · paralel veri çekimi, ölçülmüş tahmin olasılıkları · yeni arayüz (yan menü, fiyat şeridi, seans göstergesi, mum geri sayımı, gösterge lejantı, piyasa nabzı) · tahmin motoru, MTF uyum matrisi, OBV/W%R, sıkışma alarmı, CoinGecko yedeği, ağırlık optimizasyonu, karşılaştırmalı geri test, PDF rapor, riske katkı (379 test). Yatırım tavsiyesi değildir.</p><div class="row" style="margin-top:10px"><button id="khc">Kapat</button></div></dialog>
 <dialog id="alt" style="width:min(920px,96vw);max-width:96vw"><div class="row"><b>Alternatif grafik</b><select id="altt" aria-label="Tür"><option value="renko">Renko</option><option value="pf">Point &amp; Figure (3 kutu dönüş)</option></select><select id="alts" aria-label="Kutu boyutu"><option value="atr">Kutu: ATR(14)</option><option value="0.25">Kutu: %0,25</option><option value="0.5">Kutu: %0,5</option><option value="1" selected>Kutu: %1</option><option value="2">Kutu: %2</option></select><button id="altc">Kapat</button></div><canvas id="altv" style="width:100%;height:420px;margin-top:8px"></canvas><p class="note" id="altn"></p></dialog>
 <dialog id="cov" style="width:min(860px,96vw);max-width:96vw"><h4 style="margin:0 0 8px">Hangi fiyatlar anlık?</h4><div id="covb"></div><div class="row" style="margin-top:10px"><button id="covc">Kapat</button></div></dialog>
 <dialog id="sgr" style="width:min(860px,96vw);max-width:96vw"><div id="sgrc"></div><div class="row" style="margin-top:12px"><button id="sgrP" class="on">Yazdır / PDF olarak kaydet</button><button id="sgrC">Kapat</button></div></dialog>
@@ -2352,7 +2357,7 @@ function fmtP(p){const s=fmt(p);if(Math.abs(p)>=1000&&p===p){const d=(s.split('.
 // ==== v5.4: Nova Pusula — ölçülebilir tahmin: beklenen fiyat aralığı (olasılık konisi), oynaklık rejimi, sınanmış yön ====
 // Gerçek Binance verisinde (8 kripto, 1s/4s/1G, ~6.000 örnek) ölçüldü: %80 aralığı %76–81, %95 aralığı %92–95 isabet;
 // yön modelleri ise %50–51 (yazı-tura). Bu yüzden gösterge aralığı tahmin eder, yönü yalnız o sembolde sınanıp işe yarıyorsa gösterir.
-const NV={c:{},last:''};
+const NV={c:{},last:'',aci:1,gam:.02};
 function nvQ(s,p){if(!s.length)return NaN;const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
 function nvIns(arr,v){let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<v)lo=m+1;else hi=m}arr.splice(lo,0,v)}
 function nvDel(arr,v){let lo=0,hi=arr.length-1;while(lo<=hi){const m=(lo+hi)>>1;if(arr[m]<v)lo=m+1;else if(arr[m]>v)hi=m-1;else{arr.splice(m,1);return}}}
@@ -2363,14 +2368,20 @@ function nvFeat(B){const c=B.map(b=>b.c),n=B.length,lr=c.map((v,i)=>i?Math.log(v
   F.push([lr[i]/v20,Math.log(c[i]/c[i-4])/(v20*2),Math.log(c[i]/c[i-12])/(v20*3.46),Math.log(c[i]/c[i-48])/(v20*6.9),(c[i]-m20)/(c[i]*v20*4.5),(rsi[i]-50)/20,Math.log(v20/v100),hh>ll?((c[i]-ll)/(hh-ll)-.5)*2:0].map(v=>Math.max(-4,Math.min(4,v||0))))}return F}
 function novaCalc(B,H){H=Math.max(1,Math.min(60,H|0));const n=B.length,key=H+'|'+n+'|'+(n?B[0].t+'|'+B[n-1].t+'|'+B[n-1].c:'');if(NV.c[key])return NV.c[key];
  const c=B.map(b=>b.c),lr=c.map((v,i)=>i?Math.log(v/c[i-1]):0),sv=[];let v=null;for(let i=0;i<n;i++){const x=lr[i];v=v==null?(x*x||1e-8):.94*v+.06*x*x;sv.push(Math.sqrt(v))}
- const W=400,win=[],zq=Array(n).fill(null),L=xN(n),U=xN(n),L95=xN(n),U95=xN(n);let inn=0,in95=0,tot=0;
+ const W=400,win=[],zq=Array(n).fill(null),L=xN(n),U=xN(n),L95=xN(n),U95=xN(n),L50=xN(n),U50=xN(n);let inn=0,in95=0,in50=0,tot=0;
+ // uyarlamalı konformal çarpanlar (Gibbs & Candès ACI, çarpımsal biçim): bant kaçırırsa genişler, fazla tutarsa daralır
+ const g=NV.gam/Math.sqrt(H),K=[],ka={a:1,b:1,c:1};
  for(let i=0;i<n;i++){const k=i-H;if(k>=30){const z=Math.log(c[k+H]/c[k])/(sv[k]*Math.sqrt(H)||1e-9);if(isFinite(z))nvIns(win,z)}
-  if(win.length>W){/* en eski z değeri çıkarılır */const kk=i-H-W;if(kk>=30){const zo=Math.log(c[kk+H]/c[kk])/(sv[kk]*Math.sqrt(H)||1e-9);if(isFinite(zo))nvDel(win,zo)}}
+  if(win.length>W){const kk=i-H-W;if(kk>=30){const zo=Math.log(c[kk+H]/c[kk])/(sv[kk]*Math.sqrt(H)||1e-9);if(isFinite(zo))nvDel(win,zo)}}
   if(win.length>=60)zq[i]=[nvQ(win,.025),nvQ(win,.1),nvQ(win,.25),nvQ(win,.5),nvQ(win,.75),nvQ(win,.9),nvQ(win,.975)];
-  // H mum önce yapılmış tahmin bu mum için: geçmiş bant (isabeti grafikte görünsün)
-  const j=i-H;if(j>=0&&zq[j]){const s=sv[j]*Math.sqrt(H);L[i]=c[j]*Math.exp(zq[j][1]*s);U[i]=c[j]*Math.exp(zq[j][5]*s);L95[i]=c[j]*Math.exp(zq[j][0]*s);U95[i]=c[j]*Math.exp(zq[j][6]*s);
-   if(i>=n-500){tot++;if(c[i]>=L[i]&&c[i]<=U[i])inn++;if(c[i]>=L95[i]&&c[i]<=U95[i])in95++}}}
- const q=zq[n-1]||[-1.96,-1.28,-.67,0,.67,1.28,1.96],cone=[];for(let h=1;h<=H;h++){const s=sv[n-1]*Math.sqrt(h),e=k=>c[n-1]*Math.exp(q[k]*s);cone.push({l95:e(0),l80:e(1),l50:e(2),m:e(3),u50:e(4),u80:e(5),u95:e(6)})}
+  // H mum önce yapılmış tahmin bu mumda sonuçlanır: geçmiş bant + çarpan güncellemesi
+  const j=i-H;if(j>=0&&zq[j]){const s=sv[j]*Math.sqrt(H),m=zq[j][3],kj=K[j],e=(a,f)=>c[j]*Math.exp((m+(zq[j][a]-m)*f)*s);
+   L[i]=e(1,kj.a);U[i]=e(5,kj.a);L95[i]=e(0,kj.b);U95[i]=e(6,kj.b);L50[i]=e(2,kj.c);U50[i]=e(4,kj.c);
+   const o80=c[i]>=L[i]&&c[i]<=U[i],o95=c[i]>=L95[i]&&c[i]<=U95[i],o50=c[i]>=L50[i]&&c[i]<=U50[i];
+   if(NV.aci){ka.a=Math.min(4,Math.max(.4,ka.a*Math.exp(g*((o80?0:1)-.2))));ka.b=Math.min(4,Math.max(.4,ka.b*Math.exp(g*((o95?0:1)-.05))));ka.c=Math.min(4,Math.max(.4,ka.c*Math.exp(g*((o50?0:1)-.5))))}
+   if(i>=n-500){tot++;if(o80)inn++;if(o95)in95++;if(o50)in50++}}
+  K.push({a:ka.a,b:ka.b,c:ka.c})}
+ const q=zq[n-1]||[-1.96,-1.28,-.67,0,.67,1.28,1.96],kn=K[n-1]||{a:1,b:1,c:1},cone=[];for(let h=1;h<=H;h++){const s=sv[n-1]*Math.sqrt(h),e=(k,f)=>c[n-1]*Math.exp((q[3]+(q[k]-q[3])*f)*s);cone.push({l95:e(0,kn.b),l80:e(1,kn.a),l50:e(2,kn.c),m:e(3,1),u50:e(4,kn.c),u80:e(5,kn.a),u95:e(6,kn.b)})}
  // oynaklık rejimi: son 500 mumdaki yüzdelik
  const hist=sv.slice(Math.max(0,n-500)),now=sv[n-1];let below=0;hist.forEach(x=>{if(x<now)below++});const pct=Math.round(below/hist.length*100);
  // yön: yürüyen-ileri lojistik model (yalnız geçmişle eğitilir, sonrasında sınanır)
@@ -2378,7 +2389,7 @@ function novaCalc(B,H){H=Math.max(1,Math.min(60,H|0));const n=B.length,key=H+'|'
   let hit=0,tot2=0,bh=0;for(let s=300;s<X.length;s+=50){const tr=Math.max(0,s-H),a0=Math.max(0,tr-600);if(tr-a0<150)continue;const m=nvLogit(X.slice(a0,tr),Y.slice(a0,tr),80),ur=Y.slice(a0,tr).reduce((a,b)=>a+b,0)/(tr-a0);for(let i=s;i<Math.min(s+50,X.length);i++){let z=m.b;for(let j2=0;j2<X[i].length;j2++)z+=m.w[j2]*X[i][j2];const p=1/(1+Math.exp(-z));tot2++;if((p>.5)==(Y[i]==1))hit++;if((ur>.5)==(Y[i]==1))bh++}}
   if(tot2>=100){const acc=hit/tot2,base=bh/tot2,se=Math.sqrt(.25/tot2);const a0=Math.max(0,X.length-600),m=nvLogit(X.slice(a0),Y.slice(a0),80),fl=F[n-1];let z=m.b;if(fl)for(let j2=0;j2<fl.length;j2++)z+=m.w[j2]*fl[j2];
    dir={acc,base,n:tot2,p:1/(1+Math.exp(-z)),ok:acc-Math.max(base,.5)>=Math.max(.03,2*se)}}}catch(e){}
- const r={H,sv,L,U,L95,U95,cone,cov80:tot?inn/tot:NaN,cov95:tot?in95/tot:NaN,n:tot,pct,reg:pct>=80?'yüksek':pct<=20?'düşük':'normal',dir,last:c[n-1],q};
+ const r={H,sv,L,U,L95,U95,cone,cov80:tot?inn/tot:NaN,cov95:tot?in95/tot:NaN,cov50:tot?in50/tot:NaN,kap:kn,key,n:tot,pct,reg:pct>=80?'yüksek':pct<=20?'düşük':'normal',dir,last:c[n-1],q};
  if(Object.keys(NV.c).length>12)NV.c={};NV.c[key]=r;return r}
 // gösterge olarak (ƒx penceresinde "Nova" grubunda)
 XI.nova={n:'Nova Pusula (olasılık konisi)',cat:'Nova',o:1,c:['#38bdf8','#38bdf8'],p:[['H','Ufuk (mum)',12,1,60,1]],lab:P=>`Nova Pusula ${P.H}`,f:(B,P)=>{const r=novaCalc(B,P.H);return{L:[r.U,r.L],F:[[0,1]],C:{n:B.length-1,cone:r.cone},dash:1}}};
@@ -2389,7 +2400,8 @@ function nvCone(E,x,r){const{ctx,X,Y}=E,C=r.C;if(!C||!C.cone.length)return;const
  const band=(a,b,al)=>{const A=pts(a),B2=pts(b);ctx.beginPath();ctx.moveTo(X(n0),Y(r.last||C.cone[0].m));A.forEach(([x2,y2])=>ctx.lineTo(x2,y2));for(let k=B2.length-1;k>=0;k--)ctx.lineTo(B2[k][0],B2[k][1]);ctx.closePath();ctx.fillStyle=col+al;ctx.fill()};
  const last=E.B[n0].c;r.last=last;band('u95','l95','10');band('u80','l80','1c');band('u50','l50','2a');
  ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.strokeStyle=col+'aa';[['u80'],['l80']].forEach(([k])=>{ctx.beginPath();ctx.moveTo(X(n0),Y(last));pts(k).forEach(([x2,y2])=>ctx.lineTo(x2,y2));ctx.stroke()});ctx.setLineDash([]);
- const e=C.cone[C.cone.length-1],xe=X(n0+C.cone.length)+4;ctx.font='10px "IBM Plex Mono",monospace';ctx.fillStyle=col;if(xe<E.pw-50){ctx.fillText('%80 '+fmtP(e.u80),xe,Y(e.u80)+3);ctx.fillText('%80 '+fmtP(e.l80),xe,Y(e.l80)+3)}}
+ const e=C.cone[C.cone.length-1],xe=X(n0+C.cone.length)+4;ctx.font='10px "IBM Plex Mono",monospace';ctx.fillStyle=col;if(xe<E.pw-50){ctx.fillText('%80 '+fmtP(e.u80),xe,Y(e.u80)+3);ctx.fillText('%80 '+fmtP(e.l80),xe,Y(e.l80)+3)}
+ if(typeof aiCone=='function')aiCone(E,n0)}
 // yan panel kartı
 function rNova(){const el=q('#nvp');if(!el||S.view!='chart')return;const det=document.querySelector('.pnl[data-p="nv"]');if(det&&!det.open)return;
  if(!S.bars||S.bars.length<200){el.innerHTML='<p class="note">En az 200 mum gerekir.</p>';return}
@@ -2404,9 +2416,10 @@ function rNova(){const el=q('#nvp');if(!el||S.view!='chart')return;const det=doc
  <div class="nvbar" title="Oynaklık yüzdeliği (son 500 mum)"><div class="fdl"><span>Oynaklık: <b>${r.reg}</b></span><span>yüzdelik ${r.pct}</span></div><div class="nvt"><i style="left:${r.pct}%"></i></div></div>
  ${r.pct<=15?'<p class="nvw">⚡ Oynaklık çok düşük: sıkışma dönemlerinden sonra sert hareket olasılığı artar (yönü belirsiz).</p>':r.pct>=90?'<p class="nvw">⚠ Oynaklık çok yüksek: aralıklar geniş, stoplar buna göre uzak tutulmalı.</p>':''}
  <div class="nvr nvd"><span>Yön</span><span>${dirTxt}</span></div>
- <p class="note nvc">Doğrulama (bu sembol, son ${r.n} mum): %80 aralığı fiyatı <b>%${(r.cov80*100).toFixed(1)}</b>, %95 aralığı <b>%${(r.cov95*100).toFixed(1)}</b> oranında içerdi. Aralık tahmini ölçülebilir ve gerçekçidir; yön tahmini piyasada genelde mümkün değildir. Yatırım tavsiyesi değildir.</p>
+ <p class="note nvc">Doğrulama (bu sembol, son ${r.n} mum): %80 aralığı fiyatı <b>%${(r.cov80*100).toFixed(1)}</b>, %95 aralığı <b>%${(r.cov95*100).toFixed(1)}</b> oranında içerdi. Bantlar kendini düzeltir (uyarlamalı konformal): son dönemde kaçırırsa genişler${Math.abs(r.kap.a-1)>.05?` <b>(şu an ×${r.kap.a.toFixed(2)})</b>`:''}. Yön tahmini piyasada genelde mümkün değildir. Yatırım tavsiyesi değildir.</p>
+ ${typeof aiHtml=='function'?aiHtml(H):''}
  <div class="row"><button id="nvon" class="${ins?'on':''}">${ins?'Grafikte gösteriliyor ✓':'Grafikte göster'}</button>${ins?'<button id="nvst">Ufuk ayarı</button>':''}</div>`}
-function nvTick(){if(S.view!='chart'||document.hidden)return;const k=S.sym+'|'+S.tf+'|'+(S.bars?S.bars.length+'|'+(S.bars[S.bars.length-1]||{}).c:'')+'|'+S.rp+'|'+(XL.find(x=>x.k=='nova')?xiP(XL.find(x=>x.k=='nova')).H:12)+'|'+RO.on+'|'+(HIST[S.sym+S.tf]||0);if(k===NV.last)return;NV.last=k;try{rNova()}catch(e){}}
+function nvTick(){if(S.view!='chart'||document.hidden)return;const k=S.sym+'|'+S.tf+'|'+(S.bars?S.bars.length+'|'+(S.bars[S.bars.length-1]||{}).c:'')+'|'+S.rp+'|'+(XL.find(x=>x.k=='nova')?xiP(XL.find(x=>x.k=='nova')).H:12)+'|'+RO.on+'|'+(HIST[S.sym+S.tf]||0)+'|'+(typeof AI!='undefined'?AI.on+AI.st+AI.err+AI.ready+(AI.res?AI.res.key:''):'');if(k===NV.last)return;NV.last=k;try{rNova()}catch(e){}}
 setInterval(nvTick,1200);
 document.addEventListener('click',e=>{if(e.target.id=='nvon'){const i=XL.find(x=>x.k=='nova');if(i){XL=XL.filter(x=>x!==i);xiSave()}else{const x={id:Math.random().toString(36).slice(2,8),k:'nova',p:{H:12},on:1};XL.unshift(x);xiSave()}NV.last='';draw();nvTick()}else if(e.target.id=='nvst'){const i=XL.find(x=>x.k=='nova');xiDlg(1);if(i){q('#xid').dataset.ed=i.id;xiDlg()}}});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.dataset&&e.target.dataset.p=='nv'&&e.target.open){NV.last='';nvTick()}},true);
@@ -2414,6 +2427,163 @@ document.addEventListener('toggle',e=>{if(e.target&&e.target.dataset&&e.target.d
 // ---- v5.4: gerçek veri uyarı kartı — kapatılabilir, telefonda tam görünür; sekme değişince sayfa başa döner ----
 let NVPREV='markets';
 {const sv0=setView;setView=function(v){const pv=S.view;sv0(v);if(pv&&pv!==S.view)NVPREV=pv;if(innerWidth<=820)try{scrollTo(0,0)}catch(e){}}}
+// ---- Chronos-Bolt (Amazon, Apache-2.0) — saf JavaScript çıkarımı ----
+// Kaynak mimari: github.com/amazon-science/chronos-forecasting (chronos/chronos_bolt.py) + HF T5Stack.
+// Ağırlıklar: huggingface.co/amazon/chronos-bolt-tiny (model.safetensors, ~34 MB, ilk kullanımda indirilir ve önbelleğe alınır).
+const CB={url:'https://huggingface.co/amazon/chronos-bolt-tiny/resolve/main/',W:null,cfg:null,st:'',err:'',p:null};
+function cbParse(buf){
+  const dv=new DataView(buf),n=Number(dv.getBigUint64(0,true));
+  const h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,n))),W={};
+  for(const k in h){if(k==='__metadata__')continue;const t=h[k],[a,b]=t.data_offsets;if(t.dtype!=='F32')throw Error('dtype '+t.dtype);
+    W[k]=new Float32Array(buf.slice(8+n+a,8+n+b))}
+  return W}
+function cbLin(x,n,inD,W,b,outD){ // x: n×inD, W: outD×inD (torch düzeni)
+  const y=new Float32Array(n*outD);
+  for(let i=0;i<n;i++){const xo=i*inD,yo=i*outD;
+    for(let o=0;o<outD;o++){const wo=o*inD;let s=b?b[o]:0;for(let k=0;k<inD;k++)s+=x[xo+k]*W[wo+k];y[yo+o]=s}}
+  return y}
+function cbRms(x,n,d,w,eps){const y=new Float32Array(n*d);
+  for(let i=0;i<n;i++){let s=0;const o=i*d;for(let k=0;k<d;k++)s+=x[o+k]*x[o+k];const r=1/Math.sqrt(s/d+eps);for(let k=0;k<d;k++)y[o+k]=x[o+k]*r*w[k]}
+  return y}
+function cbRes(x,n,inD,W,p,hD,outD){ // ResidualBlock (relu)
+  const h=cbLin(x,n,inD,W[p+'hidden_layer.weight'],W[p+'hidden_layer.bias'],hD);for(let i=0;i<h.length;i++)if(h[i]<0)h[i]=0;
+  const o=cbLin(h,n,hD,W[p+'output_layer.weight'],W[p+'output_layer.bias'],outD),r=cbLin(x,n,inD,W[p+'residual_layer.weight'],W[p+'residual_layer.bias'],outD);
+  for(let i=0;i<o.length;i++)o[i]+=r[i];return o}
+function cbBucket(rel,bidir,nb,maxd){ // HF T5Attention._relative_position_bucket
+  let ret=0,n;
+  if(bidir){nb=nb/2;if(rel>0)ret+=nb;n=Math.abs(rel)}else n=-Math.min(rel,0);
+  const me=nb/2;
+  if(n<me)return ret+n;
+  const v=me+Math.floor(Math.log(n/me)/Math.log(maxd/me)*(nb-me));
+  return ret+Math.min(v,nb-1)}
+function cbAttn(xq,nq,xk,nk,W,p,c,bias,maskAdd){ // T5 dikkat (ölçeksiz), bias: [H][nq][nk] veya null
+  const d=c.d_model,H=c.num_heads,dk=c.d_kv;
+  const Q=cbLin(xq,nq,d,W[p+'q.weight'],null,H*dk),K=cbLin(xk,nk,d,W[p+'k.weight'],null,H*dk),V=cbLin(xk,nk,d,W[p+'v.weight'],null,H*dk);
+  const out=new Float32Array(nq*H*dk),sc=new Float32Array(nk);
+  for(let h=0;h<H;h++)for(let i=0;i<nq;i++){let mx=-Infinity;
+    for(let j=0;j<nk;j++){let s=0;const qo=i*H*dk+h*dk,ko=j*H*dk+h*dk;for(let k=0;k<dk;k++)s+=Q[qo+k]*K[ko+k];
+      if(bias)s+=bias[h][i*nk+j];if(maskAdd)s+=maskAdd[j];sc[j]=s;if(s>mx)mx=s}
+    let z=0;for(let j=0;j<nk;j++){sc[j]=Math.exp(sc[j]-mx);z+=sc[j]}
+    const oo=i*H*dk+h*dk;for(let j=0;j<nk;j++){const w=sc[j]/z,vo=j*H*dk+h*dk;if(w)for(let k=0;k<dk;k++)out[oo+k]+=w*V[vo+k]}}
+  return cbLin(out,nq,H*dk,W[p+'o.weight'],null,d)}
+function cbFF(x,n,W,p,c){const h=cbLin(x,n,c.d_model,W[p+'wi.weight'],null,c.d_ff);for(let i=0;i<h.length;i++)if(h[i]<0)h[i]=0;return cbLin(h,n,c.d_ff,W[p+'wo.weight'],null,c.d_model)}
+const CB_MIN=-3.4028234663852886e38;
+// context: sayı dizisi (NaN = eksik). Döner: {q:[9][64] ham ölçekte, quantiles}
+function cbForward(W,c,ctx0){
+  const cc=c.chronos_config,P=cc.input_patch_size,d=c.d_model,eps=c.layer_norm_epsilon;
+  let ctx=ctx0.length>cc.context_length?ctx0.slice(-cc.context_length):ctx0.slice();
+  // örnek normalizasyonu
+  let s=0,m=0;for(const v of ctx)if(v===v){s+=v;m++}
+  let loc=m?s/m:0;if(!(loc===loc))loc=0;let s2=0;for(const v of ctx)if(v===v)s2+=(v-loc)*(v-loc);
+  let scale=m?Math.sqrt(s2/m):1;if(!(scale===scale))scale=1;if(scale===0)scale=1e-5;
+  const pad=ctx.length%P?P-ctx.length%P:0,L=ctx.length+pad,np=L/P;
+  const x=new Float32Array(L),mk=new Float32Array(L);
+  for(let i=0;i<ctx.length;i++){const v=ctx[i];if(v===v){x[pad+i]=(v-loc)/scale;mk[pad+i]=1}}
+  const inp=new Float32Array(np*2*P),am=[];
+  for(let p=0;p<np;p++){let o=0;for(let k=0;k<P;k++){inp[p*2*P+k]=mk[p*P+k]>0?x[p*P+k]:0;inp[p*2*P+P+k]=mk[p*P+k];o+=mk[p*P+k]}am.push(o>0?1:0)}
+  let emb=cbRes(inp,np,2*P,W,'input_patch_embedding.',c.d_ff,d);
+  let n=np;
+  if(cc.use_reg_token){const e=new Float32Array((np+1)*d);e.set(emb);e.set(W['shared.weight'].subarray(d*1,d*2),np*d);emb=e;am.push(1);n=np+1}
+  const maskAdd=new Float32Array(n);for(let j=0;j<n;j++)maskAdd[j]=am[j]?0:CB_MIN;
+  // kodlayıcı
+  const rb=W['encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight'],H=c.num_heads,nb=c.relative_attention_num_buckets,md=c.relative_attention_max_distance;
+  const bias=[];for(let h=0;h<H;h++){const b=new Float32Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)b[i*n+j]=rb[cbBucket(j-i,true,nb,md)*H+h];bias.push(b)}
+  let hs=emb;
+  for(let l=0;l<c.num_layers;l++){const p='encoder.block.'+l+'.layer.';
+    const a=cbAttn(cbRms(hs,n,d,W[p+'0.layer_norm.weight'],eps),n,cbRms(hs,n,d,W[p+'0.layer_norm.weight'],eps),n,W,p+'0.SelfAttention.',c,bias,maskAdd);
+    for(let i=0;i<hs.length;i++)hs[i]+=a[i];
+    const f=cbFF(cbRms(hs,n,d,W[p+'1.layer_norm.weight'],eps),n,W,p+'1.DenseReluDense.',c);for(let i=0;i<hs.length;i++)hs[i]+=f[i]}
+  const enc=cbRms(hs,n,d,W['encoder.final_layer_norm.weight'],eps);
+  // çözücü (tek adım)
+  let dh=W['shared.weight'].slice(d*c.decoder_start_token_id,d*(c.decoder_start_token_id+1));
+  const drb=W['decoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight'];
+  const dbias=[];for(let h=0;h<H;h++)dbias.push(new Float32Array([drb[cbBucket(0,false,nb,md)*H+h]]));
+  for(let l=0;l<c.num_decoder_layers;l++){const p='decoder.block.'+l+'.layer.';
+    const xn=cbRms(dh,1,d,W[p+'0.layer_norm.weight'],eps);
+    const a=cbAttn(xn,1,xn,1,W,p+'0.SelfAttention.',c,dbias,null);for(let i=0;i<d;i++)dh[i]+=a[i];
+    const ca=cbAttn(cbRms(dh,1,d,W[p+'1.layer_norm.weight'],eps),1,enc,n,W,p+'1.EncDecAttention.',c,null,maskAdd);for(let i=0;i<d;i++)dh[i]+=ca[i];
+    const f=cbFF(cbRms(dh,1,d,W[p+'2.layer_norm.weight'],eps),1,W,p+'2.DenseReluDense.',c);for(let i=0;i<d;i++)dh[i]+=f[i]}
+  dh=cbRms(dh,1,d,W['decoder.final_layer_norm.weight'],eps);
+  const Qn=cc.quantiles.length,PL=cc.prediction_length;
+  const o=cbRes(dh,1,d,W,'output_patch_embedding.',c.d_ff,Qn*PL);
+  const q=[];for(let a=0;a<Qn;a++){const r=new Float64Array(PL);for(let t=0;t<PL;t++)r[t]=o[a*PL+t]*scale+loc;q.push(r)}
+  return {q,quantiles:cc.quantiles}}
+
+// ---- v5.5: Yapay zekâ ikinci görüş — Amazon Chronos-Bolt (tiny) tarayıcıda, Web Worker içinde ----
+// Varsayılan tahmin Nova'dır (gerçek veride Chronos'tan daha isabetli ölçüldü). Bu katman isteğe bağlıdır,
+// o sembolde iki modelin son tahminlerini karşılaştırıp karnesini dürüstçe gösterir.
+const AI={on:0,st:'',err:'',wk:null,ready:0,busy:0,res:null,id:0,base:'https://huggingface.co/amazon/chronos-bolt-tiny/resolve/main/',cache:'nova-ai-v1',want:''};
+try{AI.on=+localStorage.getItem('nova-ai-on')||0}catch(e){}
+function aiSave(){try{localStorage.setItem('nova-ai-on',AI.on?'1':'0')}catch(e){}}
+async function aiGet(u){
+  let c=null;try{c=await caches.open(AI.cache);const hit=await c.match(u);if(hit)return hit}catch(e){c=null}
+  const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);
+  if(c)try{await c.put(u,r.clone())}catch(e){}
+  return r}
+function aiWorkerSrc(){
+  return [cbParse,cbLin,cbRms,cbRes,cbBucket,cbAttn,cbFF,cbForward].map(String).join('\n')+'\nconst CB_MIN=-3.4028234663852886e38;let W,C;\n'+
+  'onmessage=e=>{const m=e.data;try{if(m.t=="init"){W=cbParse(m.buf);C=m.cfg;postMessage({t:"ready"})}else if(m.t=="run"){const c=m.c,H=m.H,out=[];'+
+  'for(const o of m.org){const r=cbForward(W,C,Array.from(c.subarray(Math.max(0,o-511),o+1)));out.push([r.q[0][H-1],r.q[4][H-1],r.q[8][H-1]])}'+
+  'const f=cbForward(W,C,Array.from(c.subarray(Math.max(0,c.length-512))));const cone=[];for(let h=0;h<H;h++)cone.push([f.q[0][h],f.q[4][h],f.q[8][h]]);'+
+  'postMessage({t:"res",id:m.id,out,cone})}}catch(x){postMessage({t:"err",id:m.id,e:String(x&&x.message||x)})}}'}
+async function aiInit(){
+  if(AI.ready||AI.st==='yükleniyor')return;AI.st='yükleniyor';AI.err='';NV.last='';nvTick();
+  try{
+    const cfg=await (await aiGet(AI.base+'config.json')).json();
+    const buf=await (await aiGet(AI.base+'model.safetensors')).arrayBuffer();
+    if(buf.byteLength<1e5)throw Error('model dosyası eksik');
+    const url=URL.createObjectURL(new Blob([aiWorkerSrc()],{type:'text/javascript'}));
+    const wk=new Worker(url);
+    await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('model açılamadı')),30000);
+      wk.onmessage=e=>{if(e.data.t==='ready'){clearTimeout(t);ok()}else if(e.data.t==='err'){clearTimeout(t);no(Error(e.data.e))}};
+      wk.onerror=e=>{clearTimeout(t);no(Error(e.message||'worker hatası'))};wk.postMessage({t:'init',buf,cfg},[buf])});
+    wk.onmessage=aiMsg;AI.wk=wk;AI.ready=1;AI.st='hazır'}
+  catch(e){AI.st='';AI.err=(e&&e.message)||String(e);if(/fetch|network|HTTP/i.test(AI.err))AI.err='Model indirilemedi ('+AI.err+'). İnternet bağlantısını kontrol edin.'}
+  NV.last='';nvTick()}
+function aiH(){const ins=XL.find(x=>x.k=='nova');return ins?xiP(ins).H:12}
+function aiBars(){return S.rp!=null?S.bars.slice(0,S.rp+1):S.bars}
+function aiKey(){const B=aiBars();return S.sym+'|'+S.tf+'|'+B.length+'|'+(B.length?B[B.length-1].t:0)+'|'+aiH()}
+function aiRun(){
+  if(!AI.on||!AI.ready||AI.busy)return;const B=aiBars(),n=B.length,H=aiH(),key=aiKey();
+  if(n<200||(AI.res&&AI.res.key===key)||AI.want===key)return;
+  const c=new Float64Array(B.map(b=>b.c)),org=[],cnt=Math.max(0,Math.min(24,Math.floor((n-1-H-300)/H)));
+  for(let k=0;k<cnt;k++)org.push(n-1-H-k*H);
+  AI.busy=1;AI.want=key;AI.st='hesaplanıyor';AI.id++;
+  AI.job={id:AI.id,key,H,org,c,B};
+  AI.wk.postMessage({t:'run',id:AI.id,c,H,org});NV.last='';nvTick()}
+function aiMsg(e){const m=e.data,j=AI.job;AI.busy=0;AI.st='hazır';
+  if(!j||m.id!==j.id)return;
+  if(m.t==='err'){AI.err='Model hatası: '+m.e;AI.want='';NV.last='';nvTick();return}
+  const r=novaCalc(j.B,j.H),c=j.c,wk=(lo,hi,y)=>((hi-lo)+(y<lo?(lo-y)/.1:0)+(y>hi?(y-hi)/.1:0))/y;
+  const sc={n:0,wn:0,wc:0,cn:0,cc:0,dh:0,dn:0};
+  j.org.forEach((o,i)=>{const y=c[o+j.H],L=r.L[o+j.H],U=r.U[o+j.H],q=m.out[i];if(L==null||!q)return;sc.n++;
+    sc.wn+=wk(L,U,y);sc.wc+=wk(q[0],q[2],y);sc.cn+=(y>=L&&y<=U);sc.cc+=(y>=q[0]&&y<=q[2]);
+    const pd=q[1]-c[o];if(Math.abs(pd)/c[o]>1e-6){sc.dn++;if(Math.sign(pd)===Math.sign(y-c[o]))sc.dh++}});
+  AI.res={key:j.key,H:j.H,cone:m.cone,last:c[c.length-1],sc};AI.want='';NV.last='';draw();nvTick()}
+function aiHtml(H){
+  const pc=(v,l)=>{const x=(v/l-1)*100;return(x>=0?'+':'')+x.toFixed(2)+'%'};
+  let h='<div class="nvai"><div class="nvah">🧠 Yapay zekâ ikinci görüş <span class="note">· Chronos-Bolt (Amazon, açık kaynak)</span></div>';
+  if(!AI.on)return h+`<p class="note">Zaman serisi için önceden eğitilmiş yapay zekâ modeli bu cihazda çalışır (9 milyon parametre, ~34 MB bir kez indirilir). Nova ile yan yana karşılaştırılır.</p><div class="row"><button id="aion">Yapay zekâyı aç</button></div></div>`;
+  if(AI.err)return h+`<p class="nvw">${esc(AI.err)}</p><div class="row"><button id="aire">Tekrar dene</button><button id="aioff">Kapat</button></div></div>`;
+  if(!AI.ready)return h+'<p class="note">Model yükleniyor… (ilk seferde ~34 MB)</p></div>';
+  const R=AI.res;
+  if(!R||R.key!==aiKey())return h+`<p class="note">Hesaplanıyor… (bu sembolün son ${Math.min(24,Math.max(0,Math.floor((aiBars().length-1-H-300)/H)))} durumu da sınanıyor)</p><div class="row"><button id="aioff">Kapat</button></div></div>`;
+  const e0=R.cone[R.cone.length-1],e=[Math.min(e0[0],e0[2]),e0[1],Math.max(e0[0],e0[2])],s=R.sc,l=R.last;
+  const card=s.n>=6?(()=>{const a=s.wn/s.n*1e4,b=s.wc/s.n*1e4,w=Math.abs(a-b)/Math.min(a,b)<.03?'<b>berabere</b>':a<b?'<b>Nova daha isabetli</b>':'<b>Chronos daha isabetli</b>';
+    return `<p class="note nvc">Karne (bu sembol, son ${s.n} tahmin): aralık skoru Nova <b>${a.toFixed(0)}</b> · Chronos <b>${b.toFixed(0)}</b> (düşük = iyi) → ${w}. %80 kapsama: Nova %${(s.cn/s.n*100).toFixed(0)}, Chronos %${(s.cc/s.n*100).toFixed(0)}. Chronos yön isabeti %${s.dn?(s.dh/s.dn*100).toFixed(0):'—'} (${s.dn} sınama; bu kadar azla anlamlı sayılmaz).</p>`})():'<p class="note">Karne için yeterli geçmiş yok.</p>';
+  return h+`<div class="nvr"><span>AI medyan</span><b>${fmtP(e[1])}</b><i class="note">${pc(e[1],l)} · ${R.H} mum sonra</i></div>
+  <div class="nvr"><span>AI %80</span><b>${fmtP(e[0])} – ${fmtP(e[2])}</b><i class="note">${pc(e[0],l)} / ${pc(e[2],l)}</i></div>${card}
+  <div class="row"><button id="aioff">Kapat</button></div></div>`}
+function aiCone(E,n0){const R=AI.res;if(!AI.on||!R||R.key!==aiKey())return;const{ctx,X,Y}=E,last=E.B[n0].c,col='#a78bfa';
+  ctx.save();ctx.beginPath();ctx.rect(0,0,E.pw,(typeof G!='undefined'&&G.ph)||1e4);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);
+  const line=k=>{ctx.beginPath();ctx.moveTo(X(n0),Y(last));R.cone.forEach((q,h)=>ctx.lineTo(X(n0+1+h),Y(q[k])));ctx.stroke()};
+  line(1);ctx.lineWidth=1;ctx.globalAlpha=.7;line(0);line(2);ctx.restore();
+  const e=R.cone[R.cone.length-1],xe=X(n0+R.cone.length)+4,ye=Y(e[1]);if(xe<E.pw-50&&ye>8&&ye<((typeof G!='undefined'&&G.ph)||1e4)-4){ctx.font='10px "IBM Plex Mono",monospace';ctx.fillStyle=col;ctx.fillText('AI '+fmtP(e[1]),xe,Y(e[1])+3)}}
+document.addEventListener('click',e=>{const id=e.target&&e.target.id;
+  if(id==='aion'){AI.on=1;aiSave();aiInit()}
+  else if(id==='aioff'){AI.on=0;aiSave();AI.err='';NV.last='';draw();nvTick()}
+  else if(id==='aire'){AI.err='';aiInit()}});
+setInterval(()=>{if(AI.on&&S.view=='chart'&&!document.hidden){if(!AI.ready&&!AI.err)aiInit();else aiRun()}},1500);
 
 if(PR.ind)Object.assign(S.ind,PR.ind);if(PR.type){S.type=PR.type;q('#type').value=PR.type}S.log=PR.log?1:0;if(PR.theme)document.documentElement.dataset.theme=PR.theme;if(PR.MN)MN=PR.MN;if(PR.MT!=null&&TF[PR.MT])MT=PR.MT;MSY=PR.msy?1:0;
 const tf0=PR.tf!=null&&TF[PR.tf]?PR.tf:3;load(SYM[PR.sym]?PR.sym:'BTCUSD',tf0);if(!PR.sym||PR.sym=='BTCUSD')loadReal('BTCUSDT',tf0,true);setView(location.hash.slice(1)||PR.view||'markets');lpAll({});v4Init();

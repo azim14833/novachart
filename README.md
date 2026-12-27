@@ -155,6 +155,13 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v5.5 — Yapay zekâ ikinci görüş
+
+- **Chronos-Bolt (Amazon, Apache-2.0)** zaman serisi yapay zekâ modeli saf JavaScript'e çevrildi ve cihazda, Web Worker içinde çalışıyor (9M parametre, ağırlıklar ilk açılışta Hugging Face'ten ~34 MB indirilir ve önbellekte tutulur). Çıkarım PyTorch referansıyla birebir doğrulandı (göreli hata < 1e-5).
+- Nova Pusula panelinde isteğe bağlı: grafikte mor kesikli AI medyanı ve %80 aralığı, altında o sembolde son 24 tahminin **Nova'ya karşı karnesi**.
+- Gerçek Binance verisinde (1s/4s/1G, BTC, ETH, SOL, BNB, XRP, DOGE, LINK) aralık skorunda Nova Chronos'tan daha isabetli çıktı; bu yüzden varsayılan tahmin Nova olarak kaldı. Chronos'un yön isabeti yazı-tura düzeyinde (%44–50).
+- Nova bantlarına **uyarlamalı konformal düzeltme** (Gibbs & Candès ACI) eklendi: son dönemde aralık kaçırılırsa bant genişler, gereğinden genişse daralır.
+
 ## v5.4 — Nova Pusula
 
 - **Nova Pusula** göstergesi: fiyatın önümüzdeki N mumda %50 / %80 / %95 olasılıkla hangi aralıkta kalacağını gösteren koni. EWMA oynaklığı ile sembolün kendi geçmiş getiri dağılımından hesaplanır; isabet oranı son 500 mumda ölçülüp gösterilir.

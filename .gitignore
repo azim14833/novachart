@@ -3,3 +3,4 @@ Thumbs.db
 *.keystore
 keystore.properties
 node_modules/
+test/fixtures/

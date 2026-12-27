@@ -1,5 +1,5 @@
 // NovaChart service worker: uygulama kabuğu önbelleğe alınır, dış API istekleri her zaman ağa gider
-const CACHE = 'novachart-v16';
+const CACHE = 'novachart-v17';
 const SHELL = ['./', './index.html', './novachart.html', './klinecharts.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png', './screenshot-telefon.png', './screenshot-masaustu.png'];
 
 self.addEventListener('install', e => {
@@ -7,7 +7,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith('nova-ai')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
