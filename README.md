@@ -155,6 +155,12 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v5.6.1 — Telefonda kaydırma düzeltmesi
+
+- Telefonda (uygulama ve mobil tarayıcı) sayfalar parmakla yukarı-aşağı kaymıyordu. Nedeni: v5.2'de yana taşmayı önlemek için `html, body`'ye verilen `overflow-x:hidden`, `body`'yi ayrı bir kaydırma kutusuna çeviriyor; `body`'deki `overscroll-behavior:none` de kaydırmanın sayfaya geçmesini kesiyordu. `overflow-x:clip` ve sayfa düzeyinde `overscroll-behavior-y:none` ile düzeltildi.
+- Grafik ve Çoklu grafik sayfasında parmak grafiğin üstündeyken de sayfa dikey kayar; yatay sürükleme ve iki parmak grafiği oynatır. Çizim aracı seçiliyken grafik dokunmayı tamamen alır.
+- Yeni test: 3 telefon boyutunda gerçek dokunma olaylarıyla tüm sayfalar, en alta inme, yana taşma, pencereler (24-dokunma).
+
 ## v5.6 — Ana ekran aracı (widget) düzenleme
 
 - Widget yeniden tasarlandı: sembol kodu + adı/kaynağı, mini grafik, fiyat ve renkli değişim etiketi; en fazla 8 satır, boyuta göre sığdırılır.

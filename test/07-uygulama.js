@@ -35,8 +35,8 @@ const ROOT = path.resolve(__dirname, '..');
   ok('viewport güvenli alanı kapsıyor (viewport-fit=cover)', /viewport-fit=cover/.test(await p.evaluate(() => document.querySelector('meta[name=viewport]').content)));
 
   title('Uygulama hissi: kaydırma ve seçim davranışı');
-  const body = await p.evaluate(() => { const c = getComputedStyle(document.body); return { over: c.overscrollBehavior, ta: c.touchAction }; });
-  ok('aşağı çekince yenilenme engelli (overscroll-behavior none)', body.over === 'none', body.over);
+  const body = await p.evaluate(() => { const c = getComputedStyle(document.body), h = getComputedStyle(document.documentElement); return { over: h.overscrollBehaviorY, bodyOver: c.overscrollBehaviorY, ta: c.touchAction }; });
+  ok('aşağı çekince yenilenme engelli (sayfa düzeyinde overscroll-behavior none; body kaydırmayı kesmiyor)', body.over === 'none' && body.bodyOver === 'auto', JSON.stringify(body));
   ok('çift dokunma yakınlaştırma gecikmesi yok (touch-action manipulation)', body.ta === 'manipulation', body.ta);
   const sel = await p.evaluate(() => getComputedStyle(document.querySelector('#nav')).userSelect);
   ok('arayüz öğeleri seçilmez (user-select none)', sel === 'none', sel);
@@ -64,7 +64,7 @@ const ROOT = path.resolve(__dirname, '..');
   ok('capacitor yapılandırması geçerli', cap.appId === 'com.novachart.terminal' && cap.webDir === 'www' && cap.appName === 'NovaChart');
   ok('rehber dosyası var', fs.existsSync(path.join(ROOT, 'TELEFON-UYGULAMASI.md')));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  ok('service worker v8 ve tüm varlıkları önbelleğliyor', sw.includes('novachart-v18') && sw.includes('screenshot-telefon.png') && sw.includes('index.html'));
+  ok('service worker v8 ve tüm varlıkları önbelleğliyor', sw.includes('novachart-v19') && sw.includes('screenshot-telefon.png') && sw.includes('index.html'));
 
   ok('telefon uygulaması denetiminde sayfa hatası yok', errs.length === 0, errs.join(' | '));
   await b.close(); summary('07-uygulama');
