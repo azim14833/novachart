@@ -2,6 +2,10 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 5.3 (Aralık 2026)
+
+- **Grafik sekmesinin görünümü yenilendi:** fiyat ekseni yuvarlak ve binlik ayraçlı (66,000 · 64,200.0); otomatik ölçek tahmin yelpazesinin yalnız %50 bandını hesaba katar, mumlar büyür; tahmin yelpazesi ince ve hafif; filigran, ızgara ve son fiyat çizgisi sadeleşti; bilgi satırı (sembol, zaman dilimi, renkli A/Y/D/K, değişim) ve sağ üstte sinyal rozeti; RSI'da 30–70 bandı, RSI/MACD başlıklarında anlık değerler; telefonda daha az ve daha kalın mum.
+
 ## Sürüm 5.2 (Aralık 2026)
 
 - **Telefon arayüzü yeniden tasarlandı:** tek satırlık üst çubuk (arama düğmeyle açılır); alt menüde 5 sabit sekme (Piyasalar, Grafik, Pro grafik, Sinyaller, Daha fazla) — diğer sekmeler ve ayarlar "Daha fazla" sayfasında; grafik ekranın kalanını doldurur; çizim araçları ✎ düğmesiyle grafiğin üstünde açılır; az kullanılan düğmeler "⋯" altında; Pro grafikte düzenli araç satırı, sık mum aralığı ve yalnız artı imleçte görünen bilgi kutuları; geniş tablolar kendi içinde yana kayar, sayfa taşmaz.
