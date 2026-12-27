@@ -366,9 +366,94 @@ code{font-family:var(--fm);font-size:.95em}
 .nav button[data-code]{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16'/></svg>")}
 body.dock-open .nav button[data-code]{color:var(--ac)}
 @media(max-width:820px){#dock{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));height:68vh;z-index:17;border-radius:16px 16px 0 0}body.dock-open #cv{height:100%}.dkb{grid-template-columns:1fr;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}.ed{border-right:0;border-bottom:1px solid var(--gr)}#sce,#scehl{font-size:12.5px}}
+
+/* ===== v5.2 telefon arayüzü: sade üst çubuk, 5 sekmeli alt menü, tam ekran grafik ===== */
+.mobonly{display:none!important}
+@media(max-width:820px){
+ html,body{overflow-x:hidden;max-width:100vw}
+ .mobonly{display:inline-flex!important}
+ /* üst çubuk: tek satır */
+ .top{position:sticky;top:0;z-index:20;flex-wrap:nowrap;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--gr);min-height:52px}
+ .top .logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-right:auto;white-space:nowrap}.top .logo span{display:inline}.top .logo .mk{width:28px;height:28px}
+ .top .sbox{display:none}
+ body.msearch .top .sbox{display:block;position:fixed;z-index:40;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 10px;background:var(--bg);border-bottom:1px solid var(--gr);max-width:none;margin:0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+ body.msearch .top .sbox::before{top:calc(23px + env(safe-area-inset-top,0px))!important}body.msearch .top .sbox #sq{font-size:16px;padding:11px 44px 11px 38px;border-radius:12px}
+ body.msearch #sres{position:static;max-height:calc(100dvh - 90px);overflow:auto;margin-top:8px}
+ .mclose{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));z-index:2;width:34px;height:34px;min-height:0;padding:0;border-radius:10px}
+ .tools{gap:6px;flex-wrap:nowrap}.tools>*:not(#lpr):not(.mobonly){display:none!important}
+ .tools button{width:40px;height:40px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
+ .tools #lpr .lt{display:none}.tools svg{width:20px;height:20px}
+ .tape{display:none}body[data-view=markets] .tape{display:block;height:30px}
+ /* alt menü: 5 sabit sekme */
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+ .nav{justify-content:space-around;overflow:hidden;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;border-radius:18px 18px 0 0}
+ .nav button{display:none;flex:1 1 0;min-width:0;max-width:96px;font-size:10.5px;min-height:50px;padding:6px 0;border-radius:12px}
+ .nav button[data-v=markets],.nav button[data-v=chart],.nav button[data-v=pro],.nav button[data-v=signals],.nav #mmore{display:flex}
+ .nav #mmore::before{content:"";-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;background:currentColor;--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg>")}
+ /* "Daha fazla" sayfası */
+ .msheet{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.45);animation:mfade .15s ease-out}.msheet[hidden]{display:none}
+ @keyframes mfade{from{opacity:0}to{opacity:1}}@keyframes mup{from{transform:translateY(24px)}to{transform:none}}
+ .msheet>div{background:var(--pn);border-radius:20px 20px 0 0;border-top:1px solid var(--gr);padding:8px 14px calc(16px + env(safe-area-inset-bottom,0px));max-height:86dvh;overflow:auto;animation:mup .18s ease-out}
+ .msheet .mgrab{width:40px;height:4px;border-radius:2px;background:var(--gr);margin:4px auto 12px}
+ .msheet h5{margin:12px 2px 8px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:600}
+ .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ .mgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;min-height:74px;border-radius:14px;font-size:11.5px;background:var(--bg);border:1px solid var(--gr);color:var(--tx)}
+ .mgrid button.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg))}
+ .mgrid [data-code]{color:var(--ac);--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16'/></svg>")}
+ .mgrid button::before{content:"";width:22px;height:22px;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;background:currentColor}
+ .mlist button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;padding:12px;min-height:48px;border-radius:12px;background:transparent;border:0;color:var(--tx);font-size:14px;text-align:left}
+ .mlist button:active,.mlist button:hover{background:var(--hov)}.mlist button span{margin-left:auto;color:var(--mu);font-size:12px}
+ /* grafik sekmesi */
+ .ctl{padding:8px 10px 6px;gap:6px;border-bottom:1px solid var(--gr)}
+ .crow{flex-wrap:wrap;gap:6px;align-items:center}
+ #sym{flex:1 1 0;min-width:0;height:38px;font-weight:600}
+ #type{flex:0 0 auto;width:auto;max-width:112px;height:38px}
+ #ctb{height:38px;padding:0 12px}
+ .crow .xib2{height:38px;padding:0 12px}
+ #tfs{order:5;flex:1 1 100%;display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px}#tfs::-webkit-scrollbar{display:none}#tfs button{flex:1 0 auto;min-width:44px;padding:5px 6px;font-size:13px}
+ body.ctl-open .ctl .grp{display:flex;flex:1 1 100%;order:6;flex-wrap:wrap;gap:6px;padding-top:4px;border-top:1px dashed var(--gr)}
+ body.ctl-open .chrow{display:flex;order:7;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}body.ctl-open #chips{flex-wrap:nowrap}
+ .chrow .xib{display:none}
+ .main{position:relative;flex-wrap:wrap;overflow:visible}
+ .rail{display:none}
+ body.mrail .rail{display:flex;position:absolute;z-index:8;left:6px;top:6px;max-height:calc(var(--cwh,60vh) - 12px);border:1px solid var(--gr);border-radius:14px;box-shadow:0 14px 32px rgba(0,0,0,.4);background:color-mix(in srgb,var(--pn) 96%,transparent)}
+ .cw{flex:1 1 100%;height:var(--cwh,62vh);min-height:340px}
+ .mfab{position:absolute;z-index:9;left:10px;bottom:30px;width:44px;height:44px;min-height:0;padding:0;border-radius:14px;display:flex!important;align-items:center;justify-content:center;background:color-mix(in srgb,var(--pn) 92%,transparent);border:1px solid var(--gr);box-shadow:0 8px 20px rgba(0,0,0,.35);color:var(--tx)}
+ .mfab svg{width:20px;height:20px}.mfab.on{color:var(--ac)!important;border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 16%,var(--pn))!important}
+ body.mrail .mfab{left:58px}
+ .side{width:100%;flex:1 1 100%;border-left:0;border-top:1px solid var(--gr)}
+ .dtb{top:6px;left:6px;right:6px;transform:none;max-width:none;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.dtb::-webkit-scrollbar{display:none}.dtb>*{flex:0 0 auto}
+ body.mrail .dtb{left:56px}
+ #dock{bottom:var(--navh,64px)!important}
+ /* Pro grafik */
+ #v-pro{padding:8px 10px;gap:6px}
+ .prb{gap:6px}#prs{flex:1 1 0;min-width:0;height:38px;font-weight:600}#prind{height:38px;padding:0 12px}#prmore{height:38px;padding:0 12px}
+ #prtf{order:5;flex:1 1 100%;display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}#prtf::-webkit-scrollbar{display:none}#prtf button{flex:1 0 auto;min-width:44px;padding:5px 6px}
+ .prb>#prty,.prb>#prmag,.prb>#prlk,.prb>#prclr,.prb>#prshot,.prb>#prgo{display:none}
+ #v-pro.pr-open .prb>#prty,#v-pro.pr-open .prb>#prmag,#v-pro.pr-open .prb>#prlk,#v-pro.pr-open .prb>#prclr,#v-pro.pr-open .prb>#prshot,#v-pro.pr-open .prb>#prgo{display:inline-flex;order:6}
+ .prb .sp{display:none}.prb #prst{order:8;width:100%;font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .prw{min-height:340px;height:var(--prh,62vh);flex:0 0 auto;border-radius:12px;position:relative}
+ .prtools{display:none}
+ #v-pro.pr-tools .prtools{display:flex;position:absolute;z-index:5;left:6px;top:6px;bottom:6px;border:1px solid var(--gr);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,.4)}
+ #v-pro.pr-tools .mfab{left:52px}
+ .prnote{display:none}
+ .prip{left:6px;right:6px;width:auto}
+ /* genel düzen */
+ .view{padding:12px 10px}
+ .vh{flex-wrap:wrap;gap:4px 10px}.vh h2{font-size:20px}
+ .card{padding:12px;border-radius:14px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.tile{padding:10px;min-height:0}
+ dialog{max-width:calc(100vw - 16px)!important;width:calc(100vw - 16px)}
+ #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ table.tb{font-size:12px}
+ .view table.tb{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}
+ .wlf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.wlf::-webkit-scrollbar{display:none}.wlf button{flex:0 0 auto}
+ .side .pnl>summary{padding:12px 14px}
+}
+@media(max-width:380px){.top .logo span{display:none}.mgrid{grid-template-columns:repeat(3,1fr)}#type{max-width:92px}}
 </style></head>
 <body>
-<aside class="sidenav"><b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b><nav class="seg nav" id="nav" aria-label="Ana gezinme"></nav><div class="snfoot"><b>NovaChart 5.1</b><br>Kısayollar: <kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>?</kbd><br>Yatırım tavsiyesi değildir.</div></aside>
+<aside class="sidenav"><b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b><nav class="seg nav" id="nav" aria-label="Ana gezinme"></nav><div class="snfoot"><b>NovaChart 5.2</b><br>Kısayollar: <kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>?</kbd><br>Yatırım tavsiyesi değildir.</div></aside>
 <div class="app">
 <header class="top">
 <b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b>
@@ -414,7 +499,7 @@ body.dock-open .nav button[data-code]{color:var(--ac)}
 <h4 style="margin:12px 0 6px">İsteğe bağlı sunucu (Cloudflare Worker)</h4><p class="note">Kuruluysa Twelve Data anahtarı sunucuda kalır, veri önbelleğe alınır ve fiyat alarmları sayfa kapalıyken Telegram'a gider. Kurulum için rehbere bakın.</p><div class="row"><input id="wku" placeholder="https://....workers.dev" style="width:240px"><input id="wkt" type="password" placeholder="Uygulama anahtarı" style="width:150px"></div><div class="row" style="margin-top:6px"><button id="wks" class="on">Sunucuyu kaydet</button><button id="wkc">Bağlantıyı dene</button><button id="wka">Alarmları sunucuya gönder</button></div><div class="row" style="margin-top:6px"><button id="wky">Verileri sunucuya yükle</button><button id="wki">Sunucudan indir</button></div><p class="note">Eşitlenenler: portföy, alarm kuralları, çizimler ve özel haber kaynakları. API anahtarları eşitlenmez.</p>
 <h4 style="margin:12px 0 6px">Veri modu</h4><label class="row"><input type="checkbox" id="roc" style="width:auto"> Yalnızca gerçek veri (simüle grafik ve sinyal gösterme)</label><p class="note">Açıkken gerçek geçmişi olmayan piyasalarda grafik yerine nedeni ve nasıl açılacağı yazılır.</p><h4 style="margin:12px 0 6px">Çizim yedeği</h4><p class="note">Tüm sembollerdeki çizimler tek JSON dosyasına yedeklenir; başka tarayıcı ya da cihaza geri yüklenebilir.</p><div class="row"><button id="drx">Çizimleri yedekle (JSON)</button><button id="dri">Yedekten geri yükle</button><input type="file" id="drf" accept=".json,.txt" hidden></div></dialog>
 <div id="cp" hidden><div class="cpb"><input id="cpi" placeholder="Sembol, sekme ya da komut ara (Esc ile kapat)" autocomplete="off" aria-label="Komut paleti"><div id="cpl"></div></div></div>
-<dialog id="kh"><h4 style="margin:0 0 8px">Klavye kısayolları</h4><table><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Komut paleti: sembol, sekme, komut ara</td></tr><tr><td><kbd>/</kbd></td><td>Üstteki sembol arama kutusuna git</td></tr><tr><td><kbd>1</kbd> … <kbd>6</kbd></td><td>Zaman dilimi (Grafik)</td></tr><tr><td><kbd>T</kbd> <kbd>H</kbd> <kbd>F</kbd> <kbd>M</kbd> <kbd>R</kbd> <kbd>N</kbd></td><td>Trend, yatay çizgi, Fibonacci, ölçüm, dikdörtgen, not aracı</td></tr><tr><td><kbd>Esc</kbd></td><td>Aracı bırak</td></tr><tr><td><kbd>Del</kbd></td><td>Son çizimi sil</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Yakınlaştır, uzaklaştır, kaydır</td></tr><tr><td><kbd>L</kbd></td><td>Logaritmik ölçek</td></tr><tr><td>Çift tıklama</td><td>Grafikte o fiyata alarm kurar</td></tr><tr><td><kbd>?</kbd></td><td>Bu pencere</td></tr><tr><td><kbd>G</kbd> <kbd>J</kbd></td><td>Sinyaller / Günlük sekmesi (her sekmede)</td></tr></table><p class="note">NovaChart v5.1 · Aralık 2026 · yeni çizim motoru (23 araç, seçme, taşıma, stil, mıknatıs, geri al) · 28 ayarlanabilir gösterge · Pro grafik (KLineChart motoru, 26 gösterge, 14 çizim aracı) · BIST ve dünya endeksleri Yahoo Finance’ten (uygulamada) · tüm Binance vadeli piyasaları kataloğu · S&P 500 gerçek · kripto: tüm vadelide fonlama sıralaması ve canlı tasfiye akışı · vadeli piyasa verileri paneli (fonlama, açık pozisyon, uzun/kısa) · uygulama kapalıyken fiyat alarmı bildirimi (Android) · ana ekran aracı favorilerle eşitlenir · NovaScript kod editörü (Ctrl+E) · Brent, petrol, metaller ve ABD hisseleri Binance vadeliden gerçek · sembol özeti paneli · paralel veri çekimi, ölçülmüş tahmin olasılıkları · yeni arayüz (yan menü, fiyat şeridi, seans göstergesi, mum geri sayımı, gösterge lejantı, piyasa nabzı) · tahmin motoru, MTF uyum matrisi, OBV/W%R, sıkışma alarmı, CoinGecko yedeği, ağırlık optimizasyonu, karşılaştırmalı geri test, PDF rapor, riske katkı (379 test). Yatırım tavsiyesi değildir.</p><div class="row" style="margin-top:10px"><button id="khc">Kapat</button></div></dialog>
+<dialog id="kh"><h4 style="margin:0 0 8px">Klavye kısayolları</h4><table><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Komut paleti: sembol, sekme, komut ara</td></tr><tr><td><kbd>/</kbd></td><td>Üstteki sembol arama kutusuna git</td></tr><tr><td><kbd>1</kbd> … <kbd>6</kbd></td><td>Zaman dilimi (Grafik)</td></tr><tr><td><kbd>T</kbd> <kbd>H</kbd> <kbd>F</kbd> <kbd>M</kbd> <kbd>R</kbd> <kbd>N</kbd></td><td>Trend, yatay çizgi, Fibonacci, ölçüm, dikdörtgen, not aracı</td></tr><tr><td><kbd>Esc</kbd></td><td>Aracı bırak</td></tr><tr><td><kbd>Del</kbd></td><td>Son çizimi sil</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Yakınlaştır, uzaklaştır, kaydır</td></tr><tr><td><kbd>L</kbd></td><td>Logaritmik ölçek</td></tr><tr><td>Çift tıklama</td><td>Grafikte o fiyata alarm kurar</td></tr><tr><td><kbd>?</kbd></td><td>Bu pencere</td></tr><tr><td><kbd>G</kbd> <kbd>J</kbd></td><td>Sinyaller / Günlük sekmesi (her sekmede)</td></tr></table><p class="note">NovaChart v5.2 · Aralık 2026 · yeni telefon arayüzü (5 sekmeli alt menü, tam ekran grafik, kenar taşması düzeltildi) · yeni çizim motoru (23 araç, seçme, taşıma, stil, mıknatıs, geri al) · 28 ayarlanabilir gösterge · Pro grafik (KLineChart motoru, 26 gösterge, 14 çizim aracı) · BIST ve dünya endeksleri Yahoo Finance’ten (uygulamada) · tüm Binance vadeli piyasaları kataloğu · S&P 500 gerçek · kripto: tüm vadelide fonlama sıralaması ve canlı tasfiye akışı · vadeli piyasa verileri paneli (fonlama, açık pozisyon, uzun/kısa) · uygulama kapalıyken fiyat alarmı bildirimi (Android) · ana ekran aracı favorilerle eşitlenir · NovaScript kod editörü (Ctrl+E) · Brent, petrol, metaller ve ABD hisseleri Binance vadeliden gerçek · sembol özeti paneli · paralel veri çekimi, ölçülmüş tahmin olasılıkları · yeni arayüz (yan menü, fiyat şeridi, seans göstergesi, mum geri sayımı, gösterge lejantı, piyasa nabzı) · tahmin motoru, MTF uyum matrisi, OBV/W%R, sıkışma alarmı, CoinGecko yedeği, ağırlık optimizasyonu, karşılaştırmalı geri test, PDF rapor, riske katkı (379 test). Yatırım tavsiyesi değildir.</p><div class="row" style="margin-top:10px"><button id="khc">Kapat</button></div></dialog>
 <dialog id="alt" style="width:min(920px,96vw);max-width:96vw"><div class="row"><b>Alternatif grafik</b><select id="altt" aria-label="Tür"><option value="renko">Renko</option><option value="pf">Point &amp; Figure (3 kutu dönüş)</option></select><select id="alts" aria-label="Kutu boyutu"><option value="atr">Kutu: ATR(14)</option><option value="0.25">Kutu: %0,25</option><option value="0.5">Kutu: %0,5</option><option value="1" selected>Kutu: %1</option><option value="2">Kutu: %2</option></select><button id="altc">Kapat</button></div><canvas id="altv" style="width:100%;height:420px;margin-top:8px"></canvas><p class="note" id="altn"></p></dialog>
 <dialog id="cov" style="width:min(860px,96vw);max-width:96vw"><h4 style="margin:0 0 8px">Hangi fiyatlar anlık?</h4><div id="covb"></div><div class="row" style="margin-top:10px"><button id="covc">Kapat</button></div></dialog>
 <dialog id="sgr" style="width:min(860px,96vw);max-width:96vw"><div id="sgrc"></div><div class="row" style="margin-top:12px"><button id="sgrP" class="on">Yazdır / PDF olarak kaydet</button><button id="sgrC">Kapat</button></div></dialog>
@@ -1292,7 +1377,7 @@ q('#lpc').onclick=()=>{covRender();q('#cov').showModal()};q('#sgrP').onclick=()=
 q('#covc').onclick=()=>q('#cov').close();
 q('#fhs').onclick=()=>{FHK=q('#fhk').value.trim();try{FHK?localStorage.setItem('nc_fh',FHK):localStorage.removeItem('nc_fh')}catch(e){}q('#dlg').close();toast(FHK?'Finnhub anahtarı kaydedildi':'Anahtar boş');if(FHK)lpAll({fx:0,td:0})};
 q('#fhx').onclick=()=>{FHK='';try{localStorage.removeItem('nc_fh')}catch(e){}q('#fhk').value='';toast('Finnhub anahtarı silindi')};
-q('#ctb').onclick=()=>{const o=document.body.classList.toggle('ctl-open');q('#ctb').textContent=o?'Göstergeler ▴':'Göstergeler ▾'};
+q('#ctb').onclick=()=>{const o=document.body.classList.toggle('ctl-open');q('#ctb').textContent=o?'✕':'⋯';q('#ctb').classList.toggle('on',o)};
 q('#lpr').onclick=()=>lpAll({fx:1,td:1});setInterval(()=>{if(!document.hidden)lpAll({})},3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LP.last>15e3)lpAll({})});lpStatus();rTray();
 // ---- Hisse gerçek geçmişi (Twelve Data, kullanıcı isteğiyle) ve portföy para birimi
 async function tdHist(k,spec){if(HIST[k+'loading'])throw new Error('Zaten yükleniyor');if(!TDK&&!WK.u)throw new Error('Önce Twelve Data anahtarını ya da sunucuyu tanımlayın (⚙ Veri)');HIST[k+'loading']=1;
@@ -2165,7 +2250,7 @@ async function proLoad(k,ti){if(!(await proInit()))return;if(!SYM[k])k=Object.ke
  const B=gen(k,ti),last=B.length?B[B.length-1].c:1,pp=last>=1000?1:last>=10?2:last>=.01?4:8;
  try{PRO.ch.setSymbol({ticker:k,pricePrecision:pp,volumePrecision:last>=1000?3:0});PRO.ch.setPeriod(proPeriod(ti))}catch(e){}
  const src=HIST[k+ti]?(HIST[k+ti]===3?'Yahoo (15 dk gecikmeli)':HIST[k+ti]===2?'Twelve Data':futOf(k)?'Binance Vadeli':'Binance'):'simüle';st.textContent=`${k} · ${TF[ti][0]} · ${B.length} mum · kaynak: ${src}`;
- setTimeout(proLoadOv,60);clearInterval(PRO.timer);PRO.timer=setInterval(proTick,1500)}
+ setTimeout(proLoadOv,60);if(typeof mobPro=='function')setTimeout(mobPro,80);clearInterval(PRO.timer);PRO.timer=setInterval(proTick,1500)}
 function proTick(){if(S.view!=='pro'||!PRO.ch||!PRO.sub||document.hidden)return;const B=gen(PRO.sym,PRO.tf);if(!B.length)return;const b=Object.assign({},B[B.length-1]),L=LP.map[PRO.sym];if(L&&L.p>0&&(!L.tt||L.t>=b.t)&&Math.abs(L.p/b.c-1)<.2){b.c=L.p;b.h=Math.max(b.h,L.p);b.l=Math.min(b.l,L.p)}try{PRO.sub({timestamp:b.t,open:b.o,high:b.h,low:b.l,close:b.c,volume:b.v||0})}catch(e){}}
 function proClick(e){const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ov){const n=b.dataset.ov;if(PRO.ov===n){proToolUi('');return}proToolUi(n);try{PRO.ch.createOverlay(Object.assign({name:n},proOvEv()))}catch(x){toast('Bu araç kullanılamıyor')}return}
@@ -2182,6 +2267,49 @@ proEnsureView();
 const setView0=setView;setView=function(v){setView0(v);if(v==='pro')proShow();else clearInterval(PRO.timer)};
 {const th=q('#th');if(th)th.addEventListener('click',()=>setTimeout(()=>{if(PRO.ch)PRO.ch.setStyles(proTheme())},0))}
 if(location.hash==='#pro')setTimeout(()=>setView('pro'),0);
+
+// ==== v5.2: telefon arayüzü (≤820 px): sade üst çubuk, 5 sekmeli alt menü + "Daha fazla", tam ekran grafik ====
+const MOB={prim:['markets','chart','pro','signals'],q:()=>innerWidth<=820};
+const MI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+function mobInit(){if(mobInit.ok)return;mobInit.ok=1;const tools=q('.tools'),sbox=q('.sbox');
+ // arama düğmesi ve kapatma
+ if(tools&&!q('#msq')){tools.insertAdjacentHTML('afterbegin',`<button id="msq" class="mobonly" aria-label="Sembol ara" title="Ara">${MI('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')}</button>`);q('#msq').onclick=()=>mobSearch(1)}
+ if(sbox&&!q('#mqx')){sbox.insertAdjacentHTML('beforeend','<button id="mqx" class="mclose mobonly" aria-label="Aramayı kapat">✕</button>');q('#mqx').onclick=()=>mobSearch(0)}
+ // alt menü: "Daha fazla"
+ const nav=q('#nav');if(nav&&!q('#mmore')){nav.insertAdjacentHTML('beforeend','<button id="mmore" class="mobonly" aria-label="Daha fazla">Daha fazla</button>');q('#mmore').onclick=e=>{e.stopPropagation();mobSheet(1)}}
+ // grafik: ƒx ve "Diğer"
+ const crow=q('.crow');if(crow&&!q('#xib2')){const t=q('#type');t.insertAdjacentHTML('afterend','<button id="xib2" class="xib xib2 mobonly" aria-label="Göstergeler">ƒx</button>');q('#xib2').onclick=()=>xiDlg(1)}
+ const ctb=q('#ctb');if(ctb){ctb.textContent='⋯';ctb.title='Diğer araçlar: log, canlı, karşılaştır, kod, oynat, PNG, tam ekran';ctb.setAttribute('aria-label','Diğer araçlar')}
+ const cw=q('.cw');if(cw&&!q('#mfab')){cw.insertAdjacentHTML('beforeend',`<button id="mfab" class="mfab mobonly" aria-label="Çizim araçları" title="Çizim araçları">${MI('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>')}</button>`);q('#mfab').onclick=e=>{e.stopPropagation();document.body.classList.toggle('mrail');q('#mfab').classList.toggle('on',document.body.classList.contains('mrail'));mobSize()}}
+ // Pro grafik: "Diğer" ve çizim düğmesi
+ const vp=q('#v-pro');if(vp&&!q('#prmore')){q('#prind').insertAdjacentHTML('afterend','<button id="prmore" class="mobonly" aria-label="Diğer">⋯</button>');q('#prmore').onclick=()=>{vp.classList.toggle('pr-open');q('#prmore').classList.toggle('on',vp.classList.contains('pr-open'));setTimeout(mobSize,0)};
+  q('.pkcw').insertAdjacentHTML('beforeend',`<button id="prfab" class="mfab mobonly" aria-label="Çizim araçları">${MI('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>')}</button>`);q('#prfab').onclick=e=>{e.stopPropagation();vp.classList.toggle('pr-tools');q('#prfab').classList.toggle('on',vp.classList.contains('pr-tools'))};
+  q('#prtools').addEventListener('click',()=>{if(MOB.q())setTimeout(()=>{vp.classList.remove('pr-tools');q('#prfab').classList.remove('on')},50)})}
+ // çizim aracı seçilince menüyü kapat (çizim alanı açılsın)
+ const rl=q('#rail');if(rl)rl.addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b&&b.dataset.dt&&MOB.q()){document.body.classList.remove('mrail');const f=q('#mfab');if(f)f.classList.remove('on')}});
+ new MutationObserver(()=>mobSize()).observe(document.body,{attributes:true,attributeFilter:['class']});
+ addEventListener('resize',()=>{clearTimeout(mobInit.t);mobInit.t=setTimeout(()=>{mobSize();if(PRO.ch)try{PRO.ch.setStyles(proTheme())}catch(e){}},120)});
+ addEventListener('keydown',e=>{if(e.key=='Escape'){if(document.body.classList.contains('msearch'))mobSearch(0);const s=q('#msheet');if(s&&!s.hidden)mobSheet(0)}});
+ document.body.dataset.view=S.view;mobNav();setTimeout(mobSize,50)}
+function mobSearch(on){document.body.classList.toggle('msearch',!!on);if(on)setTimeout(()=>{const i=q('#sq');i.focus();i.select()},30);else{const r=q('#sres');if(r)r.hidden=true}}
+function mobSheet(on){let s=q('#msheet');if(!s){s=document.createElement('div');s.id='msheet';s.className='msheet';s.hidden=true;document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s)return mobSheet(0);const b=e.target.closest('button');if(!b)return;if(b.dataset.v){mobSheet(0);setView(b.dataset.v);return}const a=b.dataset.a;mobSheet(0);
+  if(a=='code'){try{scrOpen(true)}catch(x){const c=q('#nav [data-code]');if(c)c.click()}}else if(a=='cfg')q('#cfg').click();else if(a=='cov')q('#lpc').click();else if(a=='th')q('#th').click();else if(a=='rf')q('#lpr').click();else if(a=='inst'){const i=q('#inst');if(i)i.click()}else if(a=='keys'){const k=q('#kh');if(k)k.showModal()}})}
+ if(!on){s.hidden=true;return}const rest=Object.keys(VW).filter(k=>!MOB.prim.includes(k)),dark=document.documentElement.dataset.theme!='light',inst=q('#inst');
+ s.innerHTML=`<div role="dialog" aria-label="Daha fazla"><div class="mgrab"></div><h5>Sekmeler</h5><div class="mgrid">${rest.map(k=>`<button data-v="${k}" class="${S.view==k?'on':''}">${esc(VW[k])}</button>`).join('')}<button data-a="code" data-code="1">Kod</button></div>
+ <h5>Ayarlar</h5><div class="mlist"><button data-a="cfg">⚙ Veri kaynakları ve anahtarlar</button><button data-a="cov">◎ Hangi fiyatlar anlık?</button><button data-a="th">${dark?'☀ Açık temaya geç':'☾ Koyu temaya geç'}</button><button data-a="rf">⟳ Fiyatları yenile<span>${esc((q('#fresh')||{}).textContent||'')}</span></button>${inst&&!inst.hidden?'<button data-a="inst">⤓ Uygulamayı yükle</button>':''}</div></div>`;s.hidden=false}
+function mobNav(){const m=q('#mmore');if(m)m.classList.toggle('on',!MOB.prim.includes(S.view))}
+function mobSize(){if(!MOB.q())return;const nav=q('#nav'),nt=nav?nav.getBoundingClientRect().top:innerHeight,sy=scrollY||0;if(nav)document.documentElement.style.setProperty('--navh',Math.ceil(innerHeight-nt)+'px');
+ const cw=q('.cw');if(cw&&S.view=='chart'&&cw.offsetParent){const top=cw.getBoundingClientRect().top+sy;const h=Math.max(340,Math.round(nt+sy-top-6-sy));document.documentElement.style.setProperty('--cwh',Math.min(h,Math.round(innerHeight*.9))+'px')}
+ const pw=q('.prw');if(pw&&S.view=='pro'&&pw.offsetParent){const top=pw.getBoundingClientRect().top+sy;const h=Math.max(340,Math.round(nt-top-8));document.documentElement.style.setProperty('--prh',Math.min(h,Math.round(innerHeight*.9))+'px');try{PRO.ch&&PRO.ch.resize()}catch(e){}}}
+// Pro grafik: telefonda bilgi kutuları yalnız artı imleci varken görünsün (mumların üstü temiz kalsın)
+{const pt0=proTheme;proTheme=function(){const t=pt0();if(MOB.q()){t.candle.tooltip=Object.assign({},t.candle.tooltip,{showRule:'follow_cross',showType:'rect'});t.indicator.tooltip=Object.assign({},t.indicator.tooltip,{showRule:'follow_cross'})}return t}}
+{const sv0=setView;setView=function(v){sv0(v);if(S.view=='pro')setTimeout(mobPro,2600);document.body.dataset.view=S.view;mobNav();const s=q('#msheet');if(s)s.hidden=true;document.body.classList.remove('msearch');setTimeout(mobSize,30);if(S.view=='chart'&&MOB.q())setTimeout(()=>draw(),60)}}
+{const sp0=srchPick;srchPick=function(i){sp0(i);document.body.classList.remove('msearch')}}
+function mobPro(){if(!PRO.ch||!MOB.q())return;try{PRO.ch.setBarSpace(6);PRO.ch.setOffsetRightDistance(36)}catch(e){}}
+// Android uygulaması: durum ve gezinme çubuğu renklerini temaya uydur
+function mobBars(){const P=typeof widgetPlugin=='function'&&widgetPlugin();if(!P||!P.setTheme)return;const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#0b0e11';try{Promise.resolve(P.setTheme({dark:document.documentElement.dataset.theme!='light',bg})).catch(()=>{})}catch(e){}}
+{const th=q('#th');if(th)th.addEventListener('click',()=>setTimeout(mobBars,0))}
+setTimeout(()=>{mobInit();mobBars()},0);
 
 if(PR.ind)Object.assign(S.ind,PR.ind);if(PR.type){S.type=PR.type;q('#type').value=PR.type}S.log=PR.log?1:0;if(PR.theme)document.documentElement.dataset.theme=PR.theme;if(PR.MN)MN=PR.MN;if(PR.MT!=null&&TF[PR.MT])MT=PR.MT;MSY=PR.msy?1:0;
 const tf0=PR.tf!=null&&TF[PR.tf]?PR.tf:3;load(SYM[PR.sym]?PR.sym:'BTCUSD',tf0);if(!PR.sym||PR.sym=='BTCUSD')loadReal('BTCUSDT',tf0,true);setView(location.hash.slice(1)||PR.view||'markets');lpAll({});v4Init();

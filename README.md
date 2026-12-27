@@ -2,6 +2,11 @@
 
 Tek dosyalık, kurulum gerektirmeyen trading terminali: web sayfası **ve** telefonda yüklenebilen uygulama (PWA).
 
+## Sürüm 5.2 (Aralık 2026)
+
+- **Telefon arayüzü yeniden tasarlandı:** tek satırlık üst çubuk (arama düğmeyle açılır); alt menüde 5 sabit sekme (Piyasalar, Grafik, Pro grafik, Sinyaller, Daha fazla) — diğer sekmeler ve ayarlar "Daha fazla" sayfasında; grafik ekranın kalanını doldurur; çizim araçları ✎ düğmesiyle grafiğin üstünde açılır; az kullanılan düğmeler "⋯" altında; Pro grafikte düzenli araç satırı, sık mum aralığı ve yalnız artı imleçte görünen bilgi kutuları; geniş tablolar kendi içinde yana kayar, sayfa taşmaz.
+- **Android (APK) kenar taşması düzeltildi:** uygulama durum çubuğu, gezinme çubuğu, çentik ve klavye kadar içeride çizilir; bu alanların rengi temaya uyar.
+
 ## Sürüm 5.1 (Aralık 2026)
 
 - **Yeni çizim motoru (Grafik sekmesi):** 23 araç, 6 grupta: çizgiler (trend, ışın, uzatılmış, yatay, yatay ışın, dikey, ok), kanallar (paralel, regresyon, Andrews dirgeni), Fibonacci ve Gann (geri çekilme, uzatma, zaman bölgeleri, Gann yelpazesi), şekiller (dikdörtgen, elips, üçgen, fırça), ölçüm ve pozisyon (fiyat/tarih aralığı, uzun ve kısa pozisyon: hedef/stop, R oranı, büyüklük, "hedefe ulaştı/stop oldu" durumu), metin (not, fiyat etiketi).
