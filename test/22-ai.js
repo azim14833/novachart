@@ -3,6 +3,7 @@ const fs = require('fs'), path = require('path');
 const { chromium, APP, ok, title, summary, block } = require('./lib');
 const FX = path.join(__dirname, 'fixtures');
 (async () => {
+  if (!fs.existsSync(path.join(FX, 'rand.safetensors'))) { console.log('22-ai: test ağırlık dosyası (fixtures/rand.safetensors, 34 MB) yok, atlandı'); console.log('22-ai: 0 geçti, 0 kaldı'); return; }
   const b = await chromium.launch(); const errs = [];
   const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); await block(c);
   const st = { cfg: 0, w: 0 };
