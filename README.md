@@ -154,3 +154,11 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 ## Sorumluluk reddi
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
+
+## v5.4 — Nova Pusula
+
+- **Nova Pusula** göstergesi: fiyatın önümüzdeki N mumda %50 / %80 / %95 olasılıkla hangi aralıkta kalacağını gösteren koni. EWMA oynaklığı ile sembolün kendi geçmiş getiri dağılımından hesaplanır; isabet oranı son 500 mumda ölçülüp gösterilir.
+- Yön tahmini yalnızca o sembolde ileriye dönük (walk-forward) sınamada yazı-turadan istatistiksel olarak iyiyse gösterilir; değilse açıkça "tahmin edilemiyor" yazar.
+- Oynaklık rejimi alt paneli (Nova oynaklık rejimi).
+- Piyasalar: gerçek verisi olmayan sembolde açılan uyarı kartı artık tam görünüyor, ✕ ve Geri düğmeleri var; sekme değişince sayfa başa dönüyor.
+
