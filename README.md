@@ -155,6 +155,13 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v5.6 — Ana ekran aracı (widget) düzenleme
+
+- Widget yeniden tasarlandı: sembol kodu + adı/kaynağı, mini grafik, fiyat ve renkli değişim etiketi; en fazla 8 satır, boyuta göre sığdırılır.
+- Widget üstünde **+** (ekle), **✎** (düzenle) ve **↻** (yenile) düğmeleri. ✎ ile düzenleme kipinde her satırda **✕** çıkar, sembol doğrudan widget'tan kaldırılır.
+- **+** uygulamada "Ana ekran aracı" düzenleyicisini açar: ara, ekle, ↑↓ ile sırala, ✕ ile çıkar, "Favorilerle eşitle" ile otomatiğe dön. Uygulamada ayrıca telefonda "Daha fazla → Ana ekran aracını düzenle", masaüstünde izleme listesinde "▦ Widget".
+- Widget artık **BIST hisseleri** (Yahoo, 15 dk gecikmeli), **endeksler** (S&P 500, Dow, DAX, BIST 100…), **ABD hisseleri** ve çapraz kurları da gösterir; kripto ve emtia Binance'ten anlık.
+
 ## v5.5 — Yapay zekâ ikinci görüş
 
 - **Chronos-Bolt (Amazon, Apache-2.0)** zaman serisi yapay zekâ modeli saf JavaScript'e çevrildi ve cihazda, Web Worker içinde çalışıyor (9M parametre, ağırlıklar ilk açılışta Hugging Face'ten ~34 MB indirilir ve önbellekte tutulur). Çıkarım PyTorch referansıyla birebir doğrulandı (göreli hata < 1e-5).
