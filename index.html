@@ -367,6 +367,26 @@ dialog.wgd::backdrop{background:rgba(0,0,0,.55)}
 
 /* v5.6.1: dokunmatik kaydırma — çekip yenileme/lastik efekti yalnız sayfa (viewport) düzeyinde kapatılır; body kaydırma kutusu olmamalı */
 html{overscroll-behavior-y:none}
+
+/* v5.7 Borsalar ve tüm kripto */
+.bx,.cra{margin-top:14px}
+.bx .vh,.cra .vh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bxm{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.bxm button{white-space:nowrap;flex:none;border-radius:999px;padding:5px 12px;font-size:12.5px}
+.bxm button.on,.cra .seg button.on{background:color-mix(in srgb,var(--ac) 18%,transparent);border-color:var(--ac);color:var(--ac)}
+.bxi{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.bxc{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:12px;min-width:118px;text-align:left}
+.bxc b{font-size:11.5px;color:var(--mu2,var(--mu));font-weight:600}.bxc span{font-family:var(--fm);font-size:14px;font-weight:700}.bxc i{font-style:normal;font-size:11.5px;font-family:var(--fm)}
+#bxq,#caq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;margin:2px 0 8px}
+.cra .row{gap:8px;flex-wrap:nowrap;align-items:center}.cra #caq{margin:0;flex:1}
+.bxw{overflow-x:auto}
+.bxt{width:100%}.bxt th{cursor:pointer;white-space:nowrap;user-select:none}.bxt td{white-space:nowrap}
+.bxt td:first-child b{display:block}.bxt td:first-child .note{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.bxt tbody tr{cursor:pointer}.bxt tbody tr:hover{background:color-mix(in srgb,var(--tx) 5%,transparent)}
+.bxt td:last-child{text-align:right}.bxt td:last-child button{width:30px;height:30px;padding:0;min-height:0;border-radius:8px;font-weight:700}
+#bxmore,#camore{width:100%;margin-top:8px}
+@media(max-width:820px){.bxh{display:none}.bxt td:first-child .note{max-width:150px}}
+.view .bxw table.bxt{display:table;width:100%}
 /* NovaScript kod paneli */
 :root{--dock:320px}
 body.dock-open #cv{height:calc(100% - var(--dock))}
@@ -501,7 +521,7 @@ body.dock-open .nav button[data-code]{color:var(--ac)}
 }
 </style></head>
 <body>
-<aside class="sidenav"><b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b><nav class="seg nav" id="nav" aria-label="Ana gezinme"></nav><div class="snfoot"><b>NovaChart 5.6.1</b><br>Kısayollar: <kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>?</kbd><br>Yatırım tavsiyesi değildir.</div></aside>
+<aside class="sidenav"><b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b><nav class="seg nav" id="nav" aria-label="Ana gezinme"></nav><div class="snfoot"><b>NovaChart 5.7</b><br>Kısayollar: <kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>?</kbd><br>Yatırım tavsiyesi değildir.</div></aside>
 <div class="app">
 <header class="top">
 <b class="logo"><i class="mk">✦</i>Nova<span>Chart</span></b>
@@ -548,7 +568,7 @@ body.dock-open .nav button[data-code]{color:var(--ac)}
 <h4 style="margin:12px 0 6px">İsteğe bağlı sunucu (Cloudflare Worker)</h4><p class="note">Kuruluysa Twelve Data anahtarı sunucuda kalır, veri önbelleğe alınır ve fiyat alarmları sayfa kapalıyken Telegram'a gider. Kurulum için rehbere bakın.</p><div class="row"><input id="wku" placeholder="https://....workers.dev" style="width:240px"><input id="wkt" type="password" placeholder="Uygulama anahtarı" style="width:150px"></div><div class="row" style="margin-top:6px"><button id="wks" class="on">Sunucuyu kaydet</button><button id="wkc">Bağlantıyı dene</button><button id="wka">Alarmları sunucuya gönder</button></div><div class="row" style="margin-top:6px"><button id="wky">Verileri sunucuya yükle</button><button id="wki">Sunucudan indir</button></div><p class="note">Eşitlenenler: portföy, alarm kuralları, çizimler ve özel haber kaynakları. API anahtarları eşitlenmez.</p>
 <h4 style="margin:12px 0 6px">Veri modu</h4><label class="row"><input type="checkbox" id="roc" style="width:auto"> Yalnızca gerçek veri (simüle grafik ve sinyal gösterme)</label><p class="note">Açıkken gerçek geçmişi olmayan piyasalarda grafik yerine nedeni ve nasıl açılacağı yazılır.</p><h4 style="margin:12px 0 6px">Çizim yedeği</h4><p class="note">Tüm sembollerdeki çizimler tek JSON dosyasına yedeklenir; başka tarayıcı ya da cihaza geri yüklenebilir.</p><div class="row"><button id="drx">Çizimleri yedekle (JSON)</button><button id="dri">Yedekten geri yükle</button><input type="file" id="drf" accept=".json,.txt" hidden></div></dialog>
 <div id="cp" hidden><div class="cpb"><input id="cpi" placeholder="Sembol, sekme ya da komut ara (Esc ile kapat)" autocomplete="off" aria-label="Komut paleti"><div id="cpl"></div></div></div>
-<dialog id="kh"><h4 style="margin:0 0 8px">Klavye kısayolları</h4><table><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Komut paleti: sembol, sekme, komut ara</td></tr><tr><td><kbd>/</kbd></td><td>Üstteki sembol arama kutusuna git</td></tr><tr><td><kbd>1</kbd> … <kbd>6</kbd></td><td>Zaman dilimi (Grafik)</td></tr><tr><td><kbd>T</kbd> <kbd>H</kbd> <kbd>F</kbd> <kbd>M</kbd> <kbd>R</kbd> <kbd>N</kbd></td><td>Trend, yatay çizgi, Fibonacci, ölçüm, dikdörtgen, not aracı</td></tr><tr><td><kbd>Esc</kbd></td><td>Aracı bırak</td></tr><tr><td><kbd>Del</kbd></td><td>Son çizimi sil</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Yakınlaştır, uzaklaştır, kaydır</td></tr><tr><td><kbd>L</kbd></td><td>Logaritmik ölçek</td></tr><tr><td>Çift tıklama</td><td>Grafikte o fiyata alarm kurar</td></tr><tr><td><kbd>?</kbd></td><td>Bu pencere</td></tr><tr><td><kbd>G</kbd> <kbd>J</kbd></td><td>Sinyaller / Günlük sekmesi (her sekmede)</td></tr></table><p class="note">NovaChart v5.6.1 · Aralık 2026 · Telefonda dokunmatik kaydırma düzeltmesi · Ana ekran aracı düzenleyici: ekle, çıkar, sırala; BIST, endeks ve ABD hisseleri · Yapay zekâ ikinci görüş (Chronos-Bolt) ve uyarlamalı konformal bantlar · Nova Pusula: ölçülmüş olasılık konisi ve sınanmış yön · gerçek veri uyarısı kapatılabilir · Grafik sekmesi görünümü yenilendi · yeni telefon arayüzü (5 sekmeli alt menü, tam ekran grafik, kenar taşması düzeltildi) · yeni çizim motoru (23 araç, seçme, taşıma, stil, mıknatıs, geri al) · 28 ayarlanabilir gösterge · Pro grafik (KLineChart motoru, 26 gösterge, 14 çizim aracı) · BIST ve dünya endeksleri Yahoo Finance’ten (uygulamada) · tüm Binance vadeli piyasaları kataloğu · S&P 500 gerçek · kripto: tüm vadelide fonlama sıralaması ve canlı tasfiye akışı · vadeli piyasa verileri paneli (fonlama, açık pozisyon, uzun/kısa) · uygulama kapalıyken fiyat alarmı bildirimi (Android) · ana ekran aracında istediğin semboller · NovaScript kod editörü (Ctrl+E) · Brent, petrol, metaller ve ABD hisseleri Binance vadeliden gerçek · sembol özeti paneli · paralel veri çekimi, ölçülmüş tahmin olasılıkları · yeni arayüz (yan menü, fiyat şeridi, seans göstergesi, mum geri sayımı, gösterge lejantı, piyasa nabzı) · tahmin motoru, MTF uyum matrisi, OBV/W%R, sıkışma alarmı, CoinGecko yedeği, ağırlık optimizasyonu, karşılaştırmalı geri test, PDF rapor, riske katkı (379 test). Yatırım tavsiyesi değildir.</p><div class="row" style="margin-top:10px"><button id="khc">Kapat</button></div></dialog>
+<dialog id="kh"><h4 style="margin:0 0 8px">Klavye kısayolları</h4><table><tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Komut paleti: sembol, sekme, komut ara</td></tr><tr><td><kbd>/</kbd></td><td>Üstteki sembol arama kutusuna git</td></tr><tr><td><kbd>1</kbd> … <kbd>6</kbd></td><td>Zaman dilimi (Grafik)</td></tr><tr><td><kbd>T</kbd> <kbd>H</kbd> <kbd>F</kbd> <kbd>M</kbd> <kbd>R</kbd> <kbd>N</kbd></td><td>Trend, yatay çizgi, Fibonacci, ölçüm, dikdörtgen, not aracı</td></tr><tr><td><kbd>Esc</kbd></td><td>Aracı bırak</td></tr><tr><td><kbd>Del</kbd></td><td>Son çizimi sil</td></tr><tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Yakınlaştır, uzaklaştır, kaydır</td></tr><tr><td><kbd>L</kbd></td><td>Logaritmik ölçek</td></tr><tr><td>Çift tıklama</td><td>Grafikte o fiyata alarm kurar</td></tr><tr><td><kbd>?</kbd></td><td>Bu pencere</td></tr><tr><td><kbd>G</kbd> <kbd>J</kbd></td><td>Sinyaller / Günlük sekmesi (her sekmede)</td></tr></table><p class="note">NovaChart v5.7 · Aralık 2026 · Tüm BIST (624 hisse), 20 dünya borsası, tüm Binance kripto ve emtia canlı, gram altın, dünya çapında sembol ekleme · Telefonda dokunmatik kaydırma düzeltmesi · Ana ekran aracı düzenleyici: ekle, çıkar, sırala; BIST, endeks ve ABD hisseleri · Yapay zekâ ikinci görüş (Chronos-Bolt) ve uyarlamalı konformal bantlar · Nova Pusula: ölçülmüş olasılık konisi ve sınanmış yön · gerçek veri uyarısı kapatılabilir · Grafik sekmesi görünümü yenilendi · yeni telefon arayüzü (5 sekmeli alt menü, tam ekran grafik, kenar taşması düzeltildi) · yeni çizim motoru (23 araç, seçme, taşıma, stil, mıknatıs, geri al) · 28 ayarlanabilir gösterge · Pro grafik (KLineChart motoru, 26 gösterge, 14 çizim aracı) · BIST ve dünya endeksleri Yahoo Finance’ten (uygulamada) · tüm Binance vadeli piyasaları kataloğu · S&P 500 gerçek · kripto: tüm vadelide fonlama sıralaması ve canlı tasfiye akışı · vadeli piyasa verileri paneli (fonlama, açık pozisyon, uzun/kısa) · uygulama kapalıyken fiyat alarmı bildirimi (Android) · ana ekran aracında istediğin semboller · NovaScript kod editörü (Ctrl+E) · Brent, petrol, metaller ve ABD hisseleri Binance vadeliden gerçek · sembol özeti paneli · paralel veri çekimi, ölçülmüş tahmin olasılıkları · yeni arayüz (yan menü, fiyat şeridi, seans göstergesi, mum geri sayımı, gösterge lejantı, piyasa nabzı) · tahmin motoru, MTF uyum matrisi, OBV/W%R, sıkışma alarmı, CoinGecko yedeği, ağırlık optimizasyonu, karşılaştırmalı geri test, PDF rapor, riske katkı (379 test). Yatırım tavsiyesi değildir.</p><div class="row" style="margin-top:10px"><button id="khc">Kapat</button></div></dialog>
 <dialog id="alt" style="width:min(920px,96vw);max-width:96vw"><div class="row"><b>Alternatif grafik</b><select id="altt" aria-label="Tür"><option value="renko">Renko</option><option value="pf">Point &amp; Figure (3 kutu dönüş)</option></select><select id="alts" aria-label="Kutu boyutu"><option value="atr">Kutu: ATR(14)</option><option value="0.25">Kutu: %0,25</option><option value="0.5">Kutu: %0,5</option><option value="1" selected>Kutu: %1</option><option value="2">Kutu: %2</option></select><button id="altc">Kapat</button></div><canvas id="altv" style="width:100%;height:420px;margin-top:8px"></canvas><p class="note" id="altn"></p></dialog>
 <dialog id="cov" style="width:min(860px,96vw);max-width:96vw"><h4 style="margin:0 0 8px">Hangi fiyatlar anlık?</h4><div id="covb"></div><div class="row" style="margin-top:10px"><button id="covc">Kapat</button></div></dialog>
 <dialog id="sgr" style="width:min(860px,96vw);max-width:96vw"><div id="sgrc"></div><div class="row" style="margin-top:12px"><button id="sgrP" class="on">Yazdır / PDF olarak kaydet</button><button id="sgrC">Kapat</button></div></dialog>
@@ -822,7 +842,7 @@ function sigMTF(k){const sc=MTFS.map(ti=>{const s=sigCalc(k,ti);return s?s.score
 function sgStatsBy(){const by={};SGH.filter(h=>h.done).forEach(h=>{(by[h.k]=by[h.k]||{n:0,w:0}).n++;if(h.win)by[h.k].w++});return Object.entries(by).map(([k,v])=>({k,n:v.n,rate:Math.round(v.w/v.n*100)})).sort((a,b)=>b.n-a.n)}
 const openSym=k=>{setView('chart');if(SYM[k])load(k,S.tf);else loadReal(k,S.tf)};
 function rMarkets(){const M=UNI().map(mt),cats=[...new Set(M.map(m=>m.cat))],tile=m=>`<div class="tile" data-s="${m.k}" style="background:linear-gradient(160deg,color-mix(in srgb,${m.d1>=0?'var(--up)':'var(--dn)'} ${Math.round(6+Math.min(34,Math.abs(m.d1)*1200))}%,var(--pn)),var(--pn) 75%)"><b>${m.k}${lpDot(m.k)}</b><span>${fmt(m.p)}</span><i class="${m.d1>=0?'u':'d'}">${m.d1>=0?'+':''}${pc(m.d1)}</i>${RO.on&&!hasReal(m.k)?'':spark((daily(m.k)||[]).slice(-30).map(b=>b.c),1)}</div>`,so=[...M].sort((a,b)=>b.d1-a.d1),li=m=>`<div class="kv" data-s="${m.k}"><b>${m.k}</b><span class="${m.d1>=0?'u':'d'}">${pc(m.d1)}</span></div>`;
-realQueue(M.map(m=>m.k));q('#v-markets').innerHTML=`<div class="vh"><h2>Piyasalar</h2><span>${M.length} sembol · ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span></div>${pulseHTML(M)}<div class="grid2"><div>${cats.map(c=>`<h3>${c}</h3><div class="tiles">${M.filter(m=>m.cat==c).map(tile).join('')}</div>`).join('')}<p class="note">Noktalar: ● anlık fiyat, ◑ günlük kur, ◐ piyasa kapalı, ○ yaklaşık. Fiyatlar gerçektir. Eğriler gerçek günlük mumlardan çizilir (Binance, Binance vadeli${yfOK()?', Yahoo':''}); gerçek geçmişi olmayan sembolde eğri gösterilmez. ${REAL.on?'Liste: 24 saatlik hacme göre Binance ilk 30 USDT çifti.':''} Bir kutuya tıklayıp grafiği açın.</p></div><div class="card"><h3>En çok yükselen</h3>${so.slice(0,4).map(li).join('')}<h3>En çok düşen</h3>${so.slice(-4).reverse().map(li).join('')}</div></div>`}
+realQueue(M.map(m=>m.k));mkPart('mk0').innerHTML=`<div class="vh"><h2>Piyasalar</h2><span>${M.length} sembol · ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</span></div>${pulseHTML(M)}<div class="grid2"><div>${cats.map(c=>`<h3>${c}</h3><div class="tiles">${M.filter(m=>m.cat==c).map(tile).join('')}</div>`).join('')}<p class="note">Noktalar: ● anlık fiyat, ◑ günlük kur, ◐ piyasa kapalı, ○ yaklaşık. Fiyatlar gerçektir. Eğriler gerçek günlük mumlardan çizilir (Binance, Binance vadeli${yfOK()?', Yahoo':''}); gerçek geçmişi olmayan sembolde eğri gösterilmez. ${REAL.on?'Liste: 24 saatlik hacme göre Binance ilk 30 USDT çifti.':''} Bir kutuya tıklayıp grafiği açın.</p></div><div class="card"><h3>En çok yükselen</h3>${so.slice(0,4).map(li).join('')}<h3>En çok düşen</h3>${so.slice(-4).reverse().map(li).join('')}</div></div>`}
 q('#v-markets').onclick=e=>{const t=e.target.closest('[data-s]');if(t)openSym(t.dataset.s)};
 const SC={sort:'d1',dir:-1,cat:'',q:'',f:''};
 q('#v-scanner').innerHTML=`<div class="row"><select id="scc"><option value="">Tüm piyasalar</option>${[...new Set(Object.values(CAT))].map(c=>`<option>${c}</option>`).join('')}</select><select id="scf"><option value="">Tüm sinyaller</option><option value="ob">RSI 70 üzeri (aşırı alım)</option><option value="os">RSI 30 altı (aşırı satım)</option><option value="up">Yükselen trend</option><option value="dn">Düşen trend</option><option value="vol">Hacim 1,5× (ilgi artışı)</option><option value="pat">Son mumda yükseliş deseni (çekiç / yutan)</option><option value="patd">Son mumda düşüş deseni</option><option value="sga">Güçlü AL sinyali (skor ≥ 50)</option><option value="sgs">Güçlü SAT sinyali (skor ≤ −50)</option></select><input id="scq" placeholder="Sembol ara" style="width:130px"><button id="scex">CSV indir</button></div><div style="overflow:auto"><table class="tb"><thead><tr>${[['k','Sembol'],['cat','Piyasa'],['p','Fiyat'],['d1','1G'],['d5','5G'],['rsi','RSI'],['tr','Trend'],['atr','ATR%'],['rv','Hacim×'],['sg','Skor'],['pos','52H konum']].map(c=>`<th data-o="${c[0]}">${c[1]}</th>`).join('')}</tr></thead><tbody id="scb"></tbody></table></div>`;
@@ -1135,7 +1155,7 @@ const rows=TF.map((t,i)=>{const c=gen(S.sym,i).map(b=>b.c),n=c.length,s=sma(c,20
 el.innerHTML=`<table class="tb" style="margin:0"><thead><tr><th>Periyot</th><th>Trend</th><th>RSI</th><th>MACD</th></tr></thead><tbody>${rows}</tbody></table><p class="note">${u} yükselen, ${dn} düşen, ${TF.length-u-dn} yatay periyot.</p>`}
 function rCorr(){const ks=UNI().filter(k=>!RO.on||hasReal(k)).slice(0,15);if(ks.length<2)return;const R=ks.map(k=>{const B=daily(k),m=B.length,o=[];for(let t=Math.min(250,m-1);t>=1;t--)o.push(Math.log(B[m-t].c/B[m-t-1].c));return o}),n=Math.min(...R.map(a=>a.length)),cor=(a,b)=>{a=a.slice(-n);b=b.slice(-n);const ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let s=0,va=0,vb=0;for(let t=0;t<n;t++){s+=(a[t]-ma)*(b[t]-mb);va+=(a[t]-ma)**2;vb+=(b[t]-mb)**2}return va>0&&vb>0?s/Math.sqrt(va*vb):0},
 cell=c=>`<td style="background:color-mix(in srgb,${c>=0?'var(--up)':'var(--dn)'} ${Math.round(Math.abs(c)*70)}%,transparent);text-align:center;padding:4px 2px;font-size:10px">${c.toFixed(1)}</td>`,nm=k=>esc(k.replace(/USDT$/,'').slice(0,6));
-q('#v-markets').insertAdjacentHTML('beforeend',`<h3>Korelasyon haritası (son ${n} gün)</h3><div style="overflow:auto"><table class="tb"><thead><tr><th></th>${ks.map(k=>`<th style="font-size:10px;padding:4px 2px">${nm(k)}</th>`).join('')}</tr></thead><tbody>${ks.map((a,i)=>`<tr><td><b style="font-size:11px">${nm(a)}</b></td>${ks.map((b,j)=>cell(i==j?1:cor(R[i],R[j]))).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Yeşil: birlikte hareket eder, kırmızı: ters hareket eder. Çeşitlendirme için düşük korelasyonlu varlıklara bakın. ${RO.on?'Yalnızca gerçek geçmişi olan semboller gösterilir.':'Simüle veride ilişkiler rastgeledir.'}</p>`)}
+mkPart('mk1').innerHTML=(`<h3>Korelasyon haritası (son ${n} gün)</h3><div style="overflow:auto"><table class="tb"><thead><tr><th></th>${ks.map(k=>`<th style="font-size:10px;padding:4px 2px">${nm(k)}</th>`).join('')}</tr></thead><tbody>${ks.map((a,i)=>`<tr><td><b style="font-size:11px">${nm(a)}</b></td>${ks.map((b,j)=>cell(i==j?1:cor(R[i],R[j]))).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Yeşil: birlikte hareket eder, kırmızı: ters hareket eder. Çeşitlendirme için düşük korelasyonlu varlıklara bakın. ${RO.on?'Yalnızca gerçek geçmişi olan semboller gösterilir.':'Simüle veride ilişkiler rastgeledir.'}</p>`)}
 let JR=[];try{JR=JSON.parse(localStorage.getItem('nc_jr')||'[]')}catch(e){}
 const JF={q:''};
 const svJR=()=>{try{localStorage.setItem('nc_jr',JSON.stringify(JR))}catch(e){}},sanJR=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.s=='string'&&/^[A-Za-z0-9._\/-]{1,20}$/.test(x.s)&&(x.side=='Al'||x.side=='Sat')&&isFinite(x.e)&&x.e>0&&isFinite(x.q)&&x.q>0).map(x=>({id:+x.id||Date.now()+Math.random(),d:/^\d{4}-\d{2}-\d{2}$/.test(x.d)?x.d:'',s:x.s,side:x.side,e:+x.e,x:x.x==null||x.x===''||!isFinite(x.x)?null:+x.x,q:+x.q,n:String(x.n||'').slice(0,200)}));
@@ -2676,6 +2696,183 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id=='wgo'){e.stopPro
 
 // ---- v5.6.1: çizim aracı seçiliyken grafiğin dokunmayı tamamen alması (telefonda) ----
 setInterval(()=>{const on=!!(S.tool||S.pend||S.sel!=null&&S.sel!==-1&&S.sel!==false||S.drag&&(S.drag.d||S.drag.create||S.drag.brush));if(document.body.classList.contains('cvdraw')!==on)document.body.classList.toggle('cvdraw',on)},250);
+// ---- v5.7: Piyasa genişletme — tüm BIST, dünya borsaları, tüm emtia ve kripto, dünya çapında sembol ekleme ----
+// Fiyat kaynakları (öncelik sırasıyla):
+//  Binance spot / vadeli WebSocket: kripto ve emtia (XAU, XAG, XPT, XPD, bakır, WTI, Brent, doğalgaz) — anlık.
+//  TradingView tarayıcı verisi (scanner.tradingview.com, resmi olmayan erişim): BIST, dünya hisseleri, endeksler,
+//  tarım emtiaları — borsa kuralına göre 10–20 dk gecikmeli; web'de ve uygulamada çalışır. ~15 sn'de bir toplu sorgu.
+//  Yahoo Finance (yalnızca Android uygulaması): grafik geçmişi.
+const TV={t:0,busy:0,err:'',ok:0,srch:{},sq:'',stm:0};
+const TVM={BIST100:'BIST:XU100',XU030:'BIST:XU030',XBANK:'BIST:XBANK',SPX:'SP:SPX',NDX:'NASDAQ:NDX',IXIC:'NASDAQ:IXIC',DJI:'DJ:DJI',RUT:'TVC:RUT',VIX:'CBOE:VIX',DAX:'XETR:DAX',FTSE:'TVC:UKX',CAC40:'EURONEXT:PX1',STOXX50:'TVC:SX5E',NIKKEI:'TVC:NI225',HSI:'TVC:HSI',SHCOMP:'SSE:000001',KOSPI:'TVC:KOSPI',SENSEX:'BSE:SENSEX',NIFTY:'NSE:NIFTY',TSX:'TSX:TSX',IBOV:'BMFBOVESPA:IBOV',SMI:'SIX:SMI',AEX:'EURONEXT:AEX',IBEX:'BME:IBC',DXY:'TVC:DXY',WHEAT:'CBOT:ZW1!',CORN:'CBOT:ZC1!',SOYBEAN:'CBOT:ZS1!',COFFEE:'ICEUS:KC1!',SUGAR:'ICEUS:SB1!',COCOA:'ICEUS:CC1!',COTTON:'ICEUS:CT1!'};
+Object.assign(YF.map,{XU030:'XU030.IS',XBANK:'XBANK.IS',IXIC:'^IXIC',RUT:'^RUT',VIX:'^VIX',CAC40:'^FCHI',STOXX50:'^STOXX50E',HSI:'^HSI',SHCOMP:'000001.SS',KOSPI:'^KS11',SENSEX:'^BSESN',NIFTY:'^NSEI',TSX:'^GSPTSE',IBOV:'^BVSP',SMI:'^SSMI',AEX:'^AEX',IBEX:'^IBEX',DXY:'DX-Y.NYB',WHEAT:'ZW=F',CORN:'ZC=F',SOYBEAN:'ZS=F',COFFEE:'KC=F',SUGAR:'SB=F',COCOA:'CC=F',COTTON:'CT=F'});
+FUT.XPDUSD='XPDUSDT';
+// S&P 500 ve Nasdaq 100 artık SPY/QQQ fonunun fiyatıyla değil, gerçek endeks değeriyle gösterilir
+delete FUT.SPX;delete FUT.NDX;
+// TradingView borsa kodu → Yahoo sembolü (uygulamada grafik geçmişi için)
+const TV2Y={BIST:'.IS',NASDAQ:'',NYSE:'',AMEX:'',NYSEARCA:'',CBOE:'',XETR:'.DE',FWB:'.F',LSE:'.L',MIL:'.MI',BME:'.MC',SIX:'.SW',TSE:'.T',HKEX:'.HK',TSX:'.TO',ASX:'.AX',NSE:'.NS',BSE:'.BO',KRX:'.KS',TWSE:'.TW',SSE:'.SS',SZSE:'.SZ',BMFBOVESPA:'.SA',TADAWUL:'.SR',VIE:'.VI',OMXSTO:'.ST',OSL:'.OL',OMXCOP:'.CO',OMXHEX:'.HE',EURONEXT:''};
+function tv2yf(t){const m=/^([A-Z_]+):(.+)$/.exec(t||'');if(!m)return'';const[,ex,s]=m;
+  for(const k in TVM)if(TVM[k]==t&&YF.map[k])return YF.map[k];
+  const fm=/^([A-Z]{1,3})1!$/.exec(s);if(fm&&/^(CBOT|COMEX|NYMEX|ICEUS|CME)$/.test(ex))return fm[1]+'=F';
+  if(!(ex in TV2Y)||ex=='EURONEXT')return'';if(!/^[A-Z0-9.\-]{1,12}$/.test(s))return'';
+  return (ex=='HKEX'?s.padStart(4,'0'):s.replace('.','-'))+TV2Y[ex]}
+function tvItem(k){return TRAY.find(x=>x.k==k&&x.r&&x.r.startsWith('tv:'))}
+function tvOf(k){const it=tvItem(k);if(it)return it.r.slice(3);if(TVM[k])return TVM[k];const it2=CATI.find(x=>x.k==k),c=CAT[k]||(it2&&it2.c);if(c=='BIST'&&/^[A-Z0-9]{2,8}$/.test(k))return'BIST:'+k;return''}
+{const ys0=yfSym;yfSym=function(k){const it=tvItem(k);if(it){const y=tv2yf(it.r.slice(3));if(y)return y}return ys0(k)}}
+function tvLive(k){const r=realSrc0(k);return!!(r&&(r[0]=='bn'||r[0]=='bf'))}
+function tvDelay(u){const m=/delayed_streaming_(\d+)/.exec(u||'');return m?Math.round(+m[1]/60)+' dk gecikmeli':/streaming/.test(u||'')?'anlık':'gecikmeli'}
+async function tvScan(mk,body,ms){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms||9000);
+  try{const r=await fetch('https://scanner.tradingview.com/'+mk+'/scan',{method:'POST',body:JSON.stringify(body),signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||!Array.isArray(j.data))throw new Error('biçim');return j}
+  catch(e){throw new Error(e.name=='AbortError'?'zaman aşımı':e instanceof TypeError?'bağlantı yok':e.message)}finally{clearTimeout(to)}}
+// izleme listesindeki BIST / endeks / dünya hissesi / tarım emtiası fiyatları: tek toplu istek
+async function tvPoll(force){if(TV.busy||document.hidden)return 0;const ks=Object.keys(SYM).filter(k=>!tvLive(k)&&tvOf(k));if(!ks.length)return 0;
+  if(!force&&Date.now()-TV.t<15e3)return 0;TV.busy=1;TV.t=Date.now();let n=0;
+  try{const tk=[...new Set(ks.map(tvOf))],j=await tvScan('global',{symbols:{tickers:tk},columns:['close','change','update_mode','currency']}),M={};j.data.forEach(x=>M[x.s]=x.d);
+    ks.forEach(k=>{const d=M[tvOf(k)];if(d&&d[0]>0&&lpSet(k,+d[0],d[1],'TradingView ('+tvDelay(d[2])+(d[3]?', '+d[3]:'')+')',Date.now()))n++});TV.err='';TV.ok=Date.now();if(n){lpSave();lpTickUI()}}
+  catch(e){TV.err=e.message}finally{TV.busy=0}return n}
+setInterval(()=>tvPoll(),4000);setTimeout(()=>tvPoll(1),900);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tvPoll(1)});
+
+// ---- BIST kataloğu: 624 hisse TradingView'dan (24 saat önbellek); bağlantı yokken doğrulanmış 154 hisselik yedek liste ----
+const BISTL='AEFES|Anadolu Efes~AGHOL|AG Anadolu Grubu Holding~AGROT|Agrotech~AKBNK|Akbank~AKFYE|Akfen Yenilenebilir Enerji~AKSA|Aksa Akrilik~AKSEN|Aksa Enerji~ALARK|Alarko Holding~ALBRK|Albaraka Türk~ALFAS|Alfa Solar Enerji~ALTNY|Altınay Savunma~ANHYT|Anadolu Hayat Emeklilik~ANSGR|Anadolu Sigorta~ARCLK|Arçelik~ARDYZ|ARD Grup Bilişim~ASELS|Aselsan~ASTOR|Astor Enerji~ASUZU|Anadolu Isuzu~AVPGY|Avrupakent GYO~BAGFS|Bagfaş~BALSU|Balsu Gıda~BERA|Bera Holding~BIMAS|BİM Mağazalar~BINHO|1000 Yatırımlar Holding~BIOEN|Biotrend Enerji~BOBET|Boğaziçi Beton~BRISA|Brisa~BRSAN|Borusan Boru~BRYAT|Borusan Yatırım~BSOKE|Batısöke Çimento~BTCIM|Batıçim~CANTE|Çan2 Termik~CCOLA|Coca-Cola İçecek~CEMTS|Çemtaş~CIMSA|Çimsa~CLEBI|Çelebi Hava Servisi~CVKMD|CVK Maden~CWENE|CW Enerji~DEVA|Deva Holding~DOAS|Doğuş Otomotiv~DOHOL|Doğan Holding~DSTKF|Destek Faktoring~ECILC|Eczacıbaşı İlaç~EGEEN|Ege Endüstri~EGPRO|Ege Profil~EKGYO|Emlak Konut GYO~ENERY|Enerya Enerji~ENJSA|Enerjisa~ENKAI|Enka İnşaat~ERBOS|Erbosan~EREGL|Ereğli Demir Çelik~EUPWR|Europower Enerji~FENER|Fenerbahçe~FROTO|Ford Otosan~GARAN|Garanti BBVA~GENIL|Gen İlaç~GESAN|Girişim Elektrik~GLRMK|Gülermak~GOLTS|Göltaş Çimento~GOZDE|Gözde Girişim~GRSEL|Gür-Sel Turizm~GRTHO|Grainturk Holding~GSRAY|Galatasaray~GUBRF|Gübre Fabrikaları~GWIND|Galata Wind~HALKB|Halkbank~HEKTS|Hektaş~HLGYO|Halk GYO~IHLAS|İhlas Holding~INDES|İndeks Bilgisayar~ISCTR|İş Bankası (C)~ISFIN|İş Finansal Kiralama~ISGYO|İş GYO~ISMEN|İş Yatırım~IZENR|İzdemir Enerji~JANTS|Jantsa~KAREL|Karel Elektronik~KARSN|Karsan~KCAER|Kocaer Çelik~KCHOL|Koç Holding~KLSER|Kaleseramik~KMPUR|Kimteks~KONTR|Kontrolmatik~KONYA|Konya Çimento~KORDS|Kordsa~KRDMD|Kardemir (D)~KTLEV|Katılımevim~KUYAS|Kuyaş Yatırım~LOGO|Logo Yazılım~MAGEN|Margün Enerji~MAVI|Mavi Giyim~MGROS|Migros~MIATK|Mia Teknoloji~MPARK|MLP Sağlık~NETAS|Netaş~NTHOL|Net Holding~NUHCM|Nuh Çimento~OBAMS|Oba Makarna~ODAS|Odaş Elektrik~OTKAR|Otokar~OYAKC|Oyak Çimento~OZKGY|Özak GYO~PASEU|Pasifik Eurasia~PATEK|Pasifik Teknoloji~PENTA|Penta Teknoloji~PETKM|Petkim~PGSUS|Pegasus~PRKME|Park Elektrik~QNBTR|QNB Bank~QUAGR|Qua Granite~RALYH|Ral Yatırım Holding~REEDR|Reeder Teknoloji~SAHOL|Sabancı Holding~SARKY|Sarkuysan~SASA|Sasa Polyester~SAYAS|Say Yenilenebilir~SDTTR|SDT Uzay ve Savunma~SELEC|Selçuk Ecza~SISE|Şişecam~SKBNK|Şekerbank~SMRTG|Smart Güneş~SNGYO|Sinpaş GYO~SOKM|Şok Marketler~TABGD|TAB Gıda~TATGD|Tat Gıda~TAVHL|TAV Havalimanları~TCELL|Turkcell~THYAO|Türk Hava Yolları~TKFEN|Tekfen Holding~TKNSA|Teknosa~TMSN|Tümosan~TOASO|Tofaş~TRALT|Türk Altın İşletmeleri~TRCAS|Turcas Holding~TRENJ|TR Doğal Enerji~TRMET|TR Anadolu Metal~TSKB|TSKB~TSPOR|Trabzonspor~TTKOM|Türk Telekom~TTRAK|Türk Traktör~TUKAS|Tukaş~TUPRS|Tüpraş~TUREX|Tureks Turizm~TURSG|Türkiye Sigorta~ULKER|Ülker~VAKBN|Vakıfbank~VERUS|Verusa Holding~VESBE|Vestel Beyaz Eşya~VESTL|Vestel~YATAS|Yataş~YEOTK|YEO Teknoloji~YKBNK|Yapı Kredi~ZOREN|Zorlu Enerji~ZRGYO|Ziraat GYO';
+function bistAdd(code,name,p){if(!/^[A-Z0-9]{2,8}$/.test(code))return;const it=CATI.find(x=>x.k==code);if(it){if(p>0&&!SYM[code])it.p=p;return}
+  CATI.push({k:code,n:name||code,c:'BIST',p:p>0?p:1,r:'',h:nzS(code+' '+(name||'')+' bist borsa istanbul hisse')})}
+BISTL.split('~').forEach(l=>{const[a,b]=l.split('|');bistAdd(a,b,0)});
+const BX={list:null,t:0};
+try{const c=JSON.parse(localStorage.getItem('nc_bist')||'null');if(c&&Array.isArray(c.l)){BX.list=c.l;BX.t=c.t;c.l.forEach(r=>bistAdd(r[0],r[1],r[2]))}}catch(e){}
+async function bistLoad(){if(BX.t&&Date.now()-BX.t<864e5&&BX.list)return;try{const j=await tvScan('turkey',{columns:['name','description','close'],filter:[{left:'type',operation:'equal',right:'stock'}],sort:{sortBy:'market_cap_basic',sortOrder:'desc'},range:[0,900]},15000);
+  const L=j.data.map(x=>[String(x.d[0]),String(x.d[1]||'').replace(/\s+(A\.?\s?S\.?|A\.O\.|T\.A\.S\.|Anonim Sirketi|Class [A-Z])\.?$/i,'').slice(0,40),+x.d[2]||0]).filter(r=>/^[A-Z0-9]{2,8}$/.test(r[0]));BX.list=L;BX.t=Date.now();L.forEach(r=>bistAdd(r[0],r[1],r[2]));try{localStorage.setItem('nc_bist',JSON.stringify({t:BX.t,l:L}))}catch(e){}}catch(e){}}
+setTimeout(bistLoad,3000);
+
+// ---- yeni katalog öğeleri: tüm emtia, gram altın, dünya endeksleri ----
+const V57CAT=`XPDUSD;Paladyum;Emtia;930;;palladium paladyum
+WTI;WTI Ham Petrol;Emtia;78;;petrol oil crude ham
+GRAMALTIN;Gram Altın (TL);Emtia;5900;;gram altin tl
+WHEAT;Buğday;Emtia;548;;wheat bugday tarim
+CORN;Mısır;Emtia;444;;corn misir tarim
+SOYBEAN;Soya Fasulyesi;Emtia;1258;;soybean soya tarim
+COFFEE;Kahve;Emtia;282;;coffee kahve tarim
+SUGAR;Şeker;Emtia;17;;sugar seker tarim
+COCOA;Kakao;Emtia;5499;;cocoa kakao tarim
+COTTON;Pamuk;Emtia;83;;cotton pamuk tarim
+XU030;BIST 30;Endeks;14570;;borsa istanbul xu030
+XBANK;BIST Banka;Endeks;15284;;borsa istanbul banka xbank
+IXIC;Nasdaq Bileşik;Endeks;25000;;nasdaq composite
+RUT;Russell 2000;Endeks;2686;;russell abd
+VIX;VIX Korku Endeksi;Endeks;15.6;;volatilite vix
+CAC40;CAC 40;Endeks;8396;;fransa paris
+STOXX50;Euro Stoxx 50;Endeks;6297;;avrupa euro
+HSI;Hang Seng;Endeks;22496;;hong kong
+SHCOMP;Şanghay Bileşik;Endeks;3562;;cin shanghai
+KOSPI;KOSPI;Endeks;5238;;kore
+SENSEX;BSE Sensex;Endeks;82000;;hindistan bombay
+NIFTY;Nifty 50;Endeks;25275;;hindistan
+TSX;S&P/TSX Bileşik;Endeks;35430;;kanada toronto
+IBOV;Ibovespa;Endeks;168244;;brezilya
+SMI;SMI;Endeks;15107;;isvicre zurih
+AEX;AEX;Endeks;1146;;hollanda amsterdam
+IBEX;IBEX 35;Endeks;19552;;ispanya madrid
+DXY;Dolar Endeksi (DXY);Endeks;106.7;;dolar endeksi dxy`;
+V57CAT.split('\n').forEach(l=>{const f=l.split(';'),k=f[0].trim();if(CATI.some(x=>x.k==k))return;CATI.push({k,n:f[1],c:f[2],p:SNAP[k]?SNAP[k][0]:+f[3],r:(f[4]||'').trim(),h:nzS(f[0]+' '+f[1]+' '+(f[5]||'')+' '+f[2])})});
+// tüm Binance emtiaları ve gram altın temel izleme listesinde
+['XPTUSD','XPDUSD','COPPER','WTI','NGAS','GRAMALTIN'].forEach(k=>{const it=CATI.find(x=>x.k==k);if(it&&!SYM[k])regSym(it)});
+
+// ---- Gram altın (TL): ons altın (Binance vadeli XAUUSDT) × USD/TRY (Binance USDTTRY) ÷ 31,1035 — anlık ----
+const GRAM=31.1034768;
+function gramTick(){if(!SYM.GRAMALTIN)return;const a=LP.map.XAUUSD,u=LP.map.USDTRY;if(!a||!u||!(a.p>0)||!(u.p>0))return;const p=a.p*u.p/GRAM,c=(a.chg!=null&&u.chg!=null)?((1+a.chg/100)*(1+u.chg/100)-1)*100:null,o=LP.map.GRAMALTIN;
+  if(!o||Math.abs(o.p-p)>1e-9||Date.now()-o.t>5000)lpSet('GRAMALTIN',p,c,'Binance (ons altın × USD/TRY ÷ 31,1035)',Math.min(a.t,u.t))}
+setInterval(gramTick,1000);
+function gramHist(){if(!SYM.GRAMALTIN||HIST.GRAMALTIN5)return;let any=0;for(let ti=0;ti<6;ti++){const A=cache['XAUUSD'+ti],U=cache['USDTRY'+ti];if(!HIST['XAUUSD'+ti]||!HIST['USDTRY'+ti]||!A||!U)continue;const M=new Map(U.map(b=>[b.t,b]));const out=[];
+  for(const b of A){const u=M.get(b.t);if(u)out.push({t:b.t,o:b.o*u.o/GRAM,h:b.h*u.h/GRAM,l:b.l*u.l/GRAM,c:b.c*u.c/GRAM,v:b.v})}
+  if(out.length>=20){cache['GRAMALTIN'+ti]=out;HIST['GRAMALTIN'+ti]=1;any=1}}
+  if(any){HIST.GRAMALTIN=Date.now();if(S.sym=='GRAMALTIN'&&S.view=='chart'&&!S.real&&!S.csv&&S.rp==null){S.bars=gen('GRAMALTIN',S.tf);S.v={n:S.v.n,s:S.bars.length-S.v.n+40};calc();draw()}rovUpd()}}
+{const er0=ensureReal;ensureReal=async function(k){if(k=='GRAMALTIN'){await Promise.all([er0('XAUUSD'),er0('USDTRY')]);gramHist();return}return er0(k)}}
+setInterval(gramHist,4000);
+
+// ---- arama: dünya çapında hisse/fon (TradingView), tüm Binance kripto, BIST ----
+function tvKey(s,name,ex){let k=String(name).toUpperCase().replace(/[^A-Z0-9._-]/g,'-').slice(0,14);if(ex=='BIST')return k;if(SYM[k]||CATI.some(x=>x.k==k)||TRAY.some(x=>x.k==k&&x.r!='tv:'+s))k=(k+'.'+String(ex).replace(/[^A-Z0-9]/g,'').slice(0,5)).slice(0,20);return k}
+const TVCAT={stock:'Hisse',fund:'ETF',dr:'Hisse'};
+function tvSearch(t){const qn=nzS(t).trim();if(qn.length<2||TV.srch[qn])return;TV.srch[qn]={L:[],busy:1};
+  tvScan('global',{columns:['name','description','close','change','exchange','type','currency','update_mode'],filter:[{left:'name,description',operation:'match',right:qn},{left:'type',operation:'in_range',right:['stock','fund','dr']},{left:'is_primary',operation:'equal',right:true}],sort:{sortBy:'market_cap_basic',sortOrder:'desc'},range:[0,8]})
+   .then(j=>{TV.srch[qn]={L:j.data.map(x=>({s:x.s,d:x.d}))}}).catch(e=>{TV.srch[qn]={L:[],err:e.message}}).finally(()=>{const box=q('#sq');if(box&&nzS(box.value).trim()==qn)srchRender()})}
+{const sr0=srchRows;srchRows=function(){const R=sr0(),t=q('#sq').value.trim(),qn=nzS(t).trim();if(qn.length<2)return R;
+  clearTimeout(TV.stm);if(!TV.srch[qn])TV.stm=setTimeout(()=>tvSearch(t),300);
+  const c=TV.srch[qn];if(c&&c.L)c.L.forEach(({s,d})=>{const[name,desc,close,chg,ex,ty,cur,um]=d;if(!(close>0))return;const isB=ex=='BIST';if(isB&&R.some(x=>x.it.k==name))return;
+    if(!isB&&R.some(x=>x.it.r=='tv:'+s))return;
+    const k=tvKey(s,name,ex);R.push({it:{k,n:String(desc||name).slice(0,46)+' · '+ex,c:isB?'BIST':(TVCAT[ty]||'Hisse'),p:+close,r:isB?'':'tv:'+s},s:2,tag:'Gerçek: TradingView ('+tvDelay(um)+(cur?', '+cur:'')+')'})});
+  R.forEach(x=>{if(x.it.c=='BIST'&&/Twelve|kaynak yok/.test(x.tag))x.tag='Gerçek: TradingView (15 dk gecikmeli)'+(yfOK()?' · grafik: Yahoo':'');if(TVM[x.it.k]&&/kaynak yok|Twelve/.test(x.tag))x.tag='Gerçek: TradingView'});
+  return R}}
+
+// ---- "gerçek grafik yok" kartı: BIST / endeks / dünya hissesi için doğru açıklama ----
+COVR.BIST='Fiyat TradingView üzerinden 15 dk gecikmeli canlı geliyor. Grafik geçmişi Android uygulamasında Yahoo Finance\'ten kendiliğinden gelir; web\'de ⚙ Veri\'ye kendi Worker sunucunuzu girerseniz açılır.';
+COVR.Endeks='Endeks değeri TradingView üzerinden canlı geliyor (bazıları 10–15 dk gecikmeli). Grafik geçmişi Android uygulamasında Yahoo Finance\'ten gelir.';
+COVR.Emtia='Altın, gümüş, platin, paladyum, bakır, WTI, Brent ve doğalgaz Binance vadeliyle anlık; tarım ürünleri TradingView üzerinden 10 dk gecikmeli. Tarım ürünlerinin grafik geçmişi Android uygulamasında Yahoo\'dan gelir.';
+{const rv0=rovUpd;rovUpd=function(){rv0();const el=q('#rov');if(!el||el.hidden)return;const k=S.sym,t=tvOf(k);if(!t||tvLive(k))return;const r=realSrc(k);if(r&&r[0]=='yf')return;
+  const p=el.querySelector('p');if(p)p.textContent=(COVR[CAT[k]]||'Fiyat TradingView üzerinden canlı geliyor. Grafik geçmişi yalnızca Android uygulamasında (Yahoo) var.');
+  el.querySelectorAll('[data-ro="key"]').forEach(b=>b.remove())}}
+
+// ---- Piyasalar: Borsalar bölümü (TradingView tarayıcı) ----
+const BXM=[['turkey','Borsa İstanbul',['BIST100','XU030','XBANK']],['america','ABD',['SPX','NDX','DJI','RUT','VIX']],['germany','Almanya',['DAX','STOXX50']],['uk','İngiltere',['FTSE']],['france','Fransa',['CAC40']],['netherlands','Hollanda',['AEX']],['spain','İspanya',['IBEX']],['italy','İtalya',[]],['switzerland','İsviçre',['SMI']],['japan','Japonya',['NIKKEI']],['hongkong','Hong Kong',['HSI']],['china','Çin',['SHCOMP']],['india','Hindistan',['SENSEX','NIFTY']],['korea','Kore',['KOSPI']],['taiwan','Tayvan',[]],['canada','Kanada',['TSX']],['brazil','Brezilya',['IBOV']],['australia','Avustralya',[]],['ksa','Suudi Arabistan',[]],['uae','BAE',[]]];
+const BXS={m:(()=>{try{return localStorage.getItem('nc_bxm')||'turkey'}catch(e){return'turkey'}})(),q:'',sort:'market_cap_basic',dir:'desc',n:50,rows:[],tot:0,idx:{},t:0,busy:0,err:'',key:''};
+async function bxLoad(force){if(BXS.busy)return;const key=BXS.m+'|'+BXS.q+'|'+BXS.sort+BXS.dir+'|'+BXS.n;if(!force&&key==BXS.key&&Date.now()-BXS.t<3e4)return;BXS.busy=1;BXS.key=key;
+  try{const F=[{left:'type',operation:'in_range',right:['stock','dr']},{left:'is_primary',operation:'equal',right:true}];const qn=nzS(BXS.q).trim();if(qn)F.push({left:'name,description',operation:'match',right:qn});
+    const m=BXM.find(x=>x[0]==BXS.m)||BXM[0],ix=m[2].map(k=>TVM[k]).filter(Boolean);
+    const [j,ji]=await Promise.all([tvScan(BXS.m,{columns:['name','description','close','change','volume','market_cap_basic','currency','update_mode','exchange'],filter:F,sort:{sortBy:BXS.sort,sortOrder:BXS.dir},range:[0,BXS.n]},12000),ix.length?tvScan('global',{symbols:{tickers:ix},columns:['close','change','update_mode']}).catch(()=>({data:[]})):{data:[]}]);
+    BXS.rows=j.data;BXS.tot=j.totalCount||j.data.length;BXS.idx={};ji.data.forEach(x=>BXS.idx[x.s]=x.d);BXS.err='';BXS.t=Date.now()}
+  catch(e){BXS.err=e.message}finally{BXS.busy=0}rBx()}
+const fmtBig=v=>!(v>0)?'–':v>=1e12?(v/1e12).toFixed(2)+' T':v>=1e9?(v/1e9).toFixed(1)+' Mr':v>=1e6?(v/1e6).toFixed(1)+' Mn':v>=1e3?(v/1e3).toFixed(0)+' B':String(Math.round(v));
+function bxEnsure(){const v=q('#v-markets');if(!v)return null;let el=q('#bx');if(!el){el=document.createElement('div');el.id='bx';el.className='card bx';const tf=q('#tfc');tf?v.insertBefore(el,tf):v.appendChild(el);
+  el.addEventListener('click',e=>{const m=e.target.closest('[data-bm]');if(m){BXS.m=m.dataset.bm;BXS.n=50;BXS.q='';try{localStorage.setItem('nc_bxm',BXS.m)}catch(x){}rBx(1);bxLoad(1);return}
+    const so=e.target.closest('[data-bs]');if(so){const s=so.dataset.bs;if(BXS.sort==s)BXS.dir=BXS.dir=='desc'?'asc':'desc';else{BXS.sort=s;BXS.dir=s=='name'?'asc':'desc'}bxLoad(1);return}
+    if(e.target.closest('#bxmore')){BXS.n+=100;bxLoad(1);return}
+    const ix=e.target.closest('[data-bi]');if(ix){e.stopPropagation();const k=ix.dataset.bi,it=CATI.find(x=>x.k==k);if(it&&!SYM[k]){regSym(it);TRAY.push(Object.assign({},it));svTray();wl()}openSym(k);return}
+    const r=e.target.closest('[data-bt]');if(r){e.stopPropagation();bxAdd(r.dataset.bt,!e.target.closest('[data-ba]'))}},true);
+  el.addEventListener('input',e=>{if(e.target.id=='bxq'){BXS.q=e.target.value;BXS.n=50;clearTimeout(BXS.qt);BXS.qt=setTimeout(()=>bxLoad(1),350)}})}return el}
+function bxAdd(s,open){const row=BXS.rows.find(x=>x.s==s);if(!row)return;const[name,desc,close,,, ,cur,um,ex]=row.d,isB=/^BIST:/.test(s);
+  const k=isB?String(name):(TRAY.find(x=>x.r=='tv:'+s)||{}).k||tvKey(s,name,ex||s.split(':')[0]);
+  if(!SYM[k]){const it={k,n:String(desc||name).slice(0,46)+(isB?'':' · '+(ex||s.split(':')[0])),c:isB?'BIST':'Hisse',p:+close||1,r:isB?'':'tv:'+s};if(isB)bistAdd(k,it.n,it.p);regSym(it);if(!TRAY.some(x=>x.k==k)){TRAY.push(it);svTray()}if(!FAV.includes(k)){FAV.push(k);try{localStorage.setItem('nc_fav',JSON.stringify(FAV))}catch(e){}}
+    lpSet(k,+close,row.d[3],'TradingView ('+tvDelay(um)+(cur?', '+cur:'')+')',Date.now());wl();toast(k+' izleme listesine eklendi')}
+  if(open)openSym(k);else{rBx()}}
+function rBx(reset){const el=bxEnsure();if(!el)return;const m=BXM.find(x=>x[0]==BXS.m)||BXM[0];
+  if(reset||!el.querySelector('#bxb')){el.innerHTML=`<div class="vh"><h3>Borsalar <span class="note">· hisseler, endeksler · TradingView</span></h3><span class="note" id="bxst"></span></div>
+   <div class="bxm">${BXM.map(([c,l])=>`<button data-bm="${c}" class="${c==BXS.m?'on':''}">${l}</button>`).join('')}</div>
+   <div class="bxi" id="bxi"></div><input id="bxq" type="search" placeholder="${esc(m[1])} içinde ara (ör. ${BXS.m=='turkey'?'aselsan, banka, enerji':'apple, bank'})…" value="${esc(BXS.q)}" autocomplete="off"><div id="bxb"></div>`}
+  const st=q('#bxst');if(st)st.textContent=BXS.busy?'yükleniyor…':BXS.err?'bağlantı yok: '+BXS.err:BXS.t?BXS.tot+' hisse · '+new Date(BXS.t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+  const ii=q('#bxi');if(ii)ii.innerHTML=m[2].map(k=>{const d=BXS.idx[TVM[k]],it=CATI.find(x=>x.k==k);return `<button data-bi="${k}" class="bxc"><b>${esc(it?it.n:k)}</b><span>${d?fmt(+d[0]):'–'}</span>${d?`<i class="${d[1]>=0?'u':'d'}">${d[1]>=0?'+':''}${(+d[1]).toFixed(2)}%</i>`:''}</button>`}).join('');
+  const b=q('#bxb');if(!b)return;if(!BXS.rows.length){b.innerHTML=`<p class="note">${BXS.busy||!BXS.t?'Yükleniyor…':BXS.err?'Veri alınamadı ('+esc(BXS.err)+'). İnternet bağlantısını kontrol edin.':'Sonuç yok.'}</p>`;return}
+  const ar=s=>BXS.sort==s?(BXS.dir=='desc'?' ▾':' ▴'):'';
+  b.innerHTML=`<div class="bxw"><table class="tb bxt"><thead><tr><th data-bs="name">Sembol${ar('name')}</th><th data-bs="close">Fiyat${ar('close')}</th><th data-bs="change">Gün${ar('change')}</th><th data-bs="volume" class="bxh">Hacim${ar('volume')}</th><th data-bs="market_cap_basic" class="bxh">Piy. değeri${ar('market_cap_basic')}</th><th></th></tr></thead><tbody>${BXS.rows.map(x=>{const[name,desc,close,chg,vol,mc,cur,um]=x.d,isB=/^BIST:/.test(x.s),k=isB?name:(TRAY.find(t=>t.r=='tv:'+x.s)||{}).k,inW=!!(k&&SYM[k]);
+    return `<tr data-bt="${esc(x.s)}"><td><b>${esc(name)}</b><span class="note">${esc(String(desc||'').slice(0,34))}</span></td><td>${fmt(+close)}<span class="note"> ${esc(cur||'')}</span></td><td class="${chg>=0?'u':'d'}">${chg>=0?'+':''}${(+chg||0).toFixed(2)}%</td><td class="bxh">${fmtBig(vol)}</td><td class="bxh">${fmtBig(mc)}</td><td>${inW?'<span class="note" title="İzleme listesinde">★</span>':'<button data-ba="1" title="İzleme listesine ekle">+</button>'}</td></tr>`}).join('')}</tbody></table></div>
+   ${BXS.rows.length<BXS.tot?`<button id="bxmore">Daha fazla göster (${BXS.rows.length}/${BXS.tot})</button>`:''}
+   <p class="note">Satıra dokununca grafik açılır, + izleme listesine ekler. Fiyatlar TradingView tarayıcı verisidir (resmi olmayan erişim), borsa kuralına göre çoğunlukla 15 dk gecikmeli${yfOK()?'; grafik geçmişi Yahoo Finance\'ten':'; grafik geçmişi Android uygulamasında Yahoo Finance\'ten gelir'}.</p>`}
+// Piyasalar ekranı her saniye yenilenir: üst kısım (#mk0) ve korelasyon (#mk1) yeniden çizilir, Borsalar ve vadeli piyasalar bölümleri yerinde kalır (arama kutusu sıfırlanmaz)
+function mkPart(id){const v=q('#v-markets');let el=q('#'+id);if(!el){el=document.createElement('div');el.id=id;if(id=='mk0')v.prepend(el);else{const m0=q('#mk0');m0?m0.after(el):v.prepend(el)}}return el}
+{const rm0=rMarkets;rMarkets=function(){rm0();if(!q('#bx'))rBx(1);bxLoad()}}
+setInterval(()=>{if(S.view=='markets'&&!document.hidden)bxLoad()},5000);
+
+// ---- Kripto: Binance'teki tüm USDT ve TL çiftleri canlı tablo ----
+const CA={A:{},quote:(()=>{try{return localStorage.getItem('nc_caq')||'USDT'}catch(e){return'USDT'}})(),q:'',sort:'q',dir:-1,n:60,rt:0,loaded:0};
+function caFeed(x){if(!Array.isArray(x))return;for(const t of x){if(!t||!t.s)continue;CA.A[t.s]={c:+t.c,o:+t.o,q:+t.q,h:+t.h,l:+t.l}}if(Date.now()-CA.rt>1000){CA.rt=Date.now();rCa()}}
+async function caInit(){if(CA.loaded)return;CA.loaded=1;try{const j=await(await fetch('https://api.binance.com/api/v3/ticker/24hr?type=MINI')).json();if(Array.isArray(j))caFeed(j.map(t=>({s:t.symbol,c:t.lastPrice,o:t.openPrice,q:t.quoteVolume,h:t.highPrice,l:t.lowPrice})))}catch(e){CA.loaded=0}rCa()}
+function caEnsure(){const v=q('#v-crypto');if(!v)return null;let el=q('#cra');if(!el){el=document.createElement('div');el.id='cra';el.className='card cra';v.appendChild(el);
+  el.innerHTML=`<div class="vh"><h3>Tüm kripto paralar <span class="note">· Binance · canlı</span></h3><span class="note" id="cast"></span></div><div class="row"><span class="seg" id="caqt"><button data-cq="USDT">USDT</button><button data-cq="TRY">TL</button></span><input id="caq" type="search" placeholder="Coin ara (ör. pepe, sol, avax)…" autocomplete="off"></div><div id="cab"></div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-cq]');if(b){CA.quote=b.dataset.cq;CA.n=60;try{localStorage.setItem('nc_caq',CA.quote)}catch(x){}rCa();return}
+    const so=e.target.closest('[data-cs]');if(so){const s=so.dataset.cs;CA.dir=CA.sort==s?-CA.dir:-1;CA.sort=s;rCa();return}
+    if(e.target.closest('#camore')){CA.n+=120;rCa();return}
+    const r=e.target.closest('[data-ck]');if(r){e.stopPropagation();caAdd(r.dataset.ck,!e.target.closest('[data-ca]'))}},true);
+  el.addEventListener('input',e=>{if(e.target.id=='caq'){CA.q=e.target.value.trim().toUpperCase();CA.n=60;rCa()}})}return el}
+function caKey(s){const it=CATI.find(x=>x.r=='bn:'+s);return it?it.k:s}
+function caAdd(s,open){const k=caKey(s);if(!SYM[k]){const a=CA.A[s],qt=s.endsWith('TRY')?'TRY':'USDT',it={k,n:s.slice(0,-qt.length)+' / '+(qt=='TRY'?'TL':'USDT')+' (Binance)',c:'Kripto',p:a&&a.c>0?a.c:1,r:'bn:'+s};regSym(it);if(!TRAY.some(x=>x.k==k)){TRAY.push(it);svTray()}if(!FAV.includes(k)){FAV.push(k);try{localStorage.setItem('nc_fav',JSON.stringify(FAV))}catch(e){}}
+    if(a)lpSet(k,a.c,a.o>0?(a.c/a.o-1)*100:null,'Binance',Date.now());wl();toast(k+' izleme listesine eklendi');lpAll()}
+  if(open)openSym(k);else rCa()}
+function rCa(){const el=caEnsure();if(!el||S.view!='crypto')return;el.querySelectorAll('[data-cq]').forEach(b=>b.classList.toggle('on',b.dataset.cq==CA.quote));
+  const Q=CA.quote,bad=/(UP|DOWN|BULL|BEAR)(USDT|TRY)$/,st=/^(USDC|FDUSD|TUSD|BUSD|USDP|DAI|EUR|USD1|AEUR|PAXG?)$/;
+  let L=Object.entries(CA.A).filter(([s,a])=>s.endsWith(Q)&&!bad.test(s)&&!st.test(s.slice(0,-Q.length))&&a.c>0&&a.q>0);const tot=L.length;
+  if(CA.q)L=L.filter(([s])=>s.slice(0,-Q.length).includes(CA.q));
+  const key={q:a=>a.q,d:a=>a.o>0?a.c/a.o-1:0,p:a=>a.c,s:null}[CA.sort];L.sort((x,y)=>key?(key(x[1])-key(y[1]))*CA.dir:x[0].localeCompare(y[0])*(CA.dir==-1?1:-1));
+  const cs=q('#cast');if(cs)cs.textContent=tot?tot+' çift · '+(CR.ws&&!CR.demo?'● canlı':'○ bağlanıyor'):'yükleniyor…';
+  const ar=s=>CA.sort==s?(CA.dir==-1?' ▾':' ▴'):'';
+  q('#cab').innerHTML=L.length?`<div class="bxw"><table class="tb bxt"><thead><tr><th data-cs="s">Coin${ar('s')}</th><th data-cs="p">Fiyat${ar('p')}</th><th data-cs="d">24s${ar('d')}</th><th data-cs="q" class="bxh">Hacim${ar('q')}</th><th></th></tr></thead><tbody>${L.slice(0,CA.n).map(([s,a])=>{const d=a.o>0?a.c/a.o-1:0,k=caKey(s);
+    return `<tr data-ck="${s}"><td><b>${esc(s.slice(0,-Q.length))}</b><span class="note">/${Q=='TRY'?'TL':Q}</span></td><td>${fmt(a.c)}</td><td class="${d>=0?'u':'d'}">${d>=0?'+':''}${(d*100).toFixed(2)}%</td><td class="bxh">${fmtBig(a.q)}${Q=='TRY'?' ₺':' $'}</td><td>${SYM[k]?'<span class="note">★</span>':'<button data-ca="1" title="İzleme listesine ekle">+</button>'}</td></tr>`}).join('')}</tbody></table></div>${L.length>CA.n?`<button id="camore">Daha fazla (${CA.n}/${L.length})</button>`:''}<p class="note">Satıra dokununca grafik açılır, + izleme listesine ekler. Fiyatlar Binance'ten saniyelik.</p>`:`<p class="note">${CA.q?'Sonuç yok.':'Yükleniyor…'}</p>`}
+{const sc0=startCR;startCR=function(){sc0();caEnsure();caInit();rCa();const ws=CR.ws;if(ws){const om=ws.onmessage;ws.onmessage=m=>{om(m);try{const d=JSON.parse(m.data);if(d.stream&&d.stream.includes('!miniTicker'))caFeed(d.data)}catch(e){}}}}}
 
 if(PR.ind)Object.assign(S.ind,PR.ind);if(PR.type){S.type=PR.type;q('#type').value=PR.type}S.log=PR.log?1:0;if(PR.theme)document.documentElement.dataset.theme=PR.theme;if(PR.MN)MN=PR.MN;if(PR.MT!=null&&TF[PR.MT])MT=PR.MT;MSY=PR.msy?1:0;
 const tf0=PR.tf!=null&&TF[PR.tf]?PR.tf:3;load(SYM[PR.sym]?PR.sym:'BTCUSD',tf0);if(!PR.sym||PR.sym=='BTCUSD')loadReal('BTCUSDT',tf0,true);setView(location.hash.slice(1)||PR.view||'markets');lpAll({});v4Init();

@@ -155,6 +155,17 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v5.7 — Borsalar, tüm BIST, tüm emtia ve kripto
+
+- **Borsa İstanbul'un tamamı:** 624 hisse aranabilir ve eklenebilir; Piyasalar'daki **Borsalar** bölümünde piyasa değeri, günlük değişim ve hacme göre sıralı tablo, BIST 100 / BIST 30 / BIST Banka endeksleri. Fiyatlar web'de de geliyor (önceden yalnızca Android uygulamasında vardı).
+- **20 dünya borsası:** ABD, Almanya, İngiltere, Fransa, Hollanda, İspanya, İtalya, İsviçre, Japonya, Hong Kong, Çin, Hindistan, Kore, Tayvan, Kanada, Brezilya, Avustralya, Suudi Arabistan, BAE — her birinde arama, sıralama, tek dokunuşla ekleme ve ana endeksler.
+- **Dünya çapında arama:** üstteki aramada herhangi bir borsadaki hisse/fon bulunur (ör. "siemens", "toyota").
+- **Emtia:** altın, gümüş, platin, paladyum, bakır, WTI, Brent, doğalgaz Binance vadeliyle saniyelik canlı ve izleme listesinde; **gram altın (TL)** canlı (ons × USD/TRY ÷ 31,1035) ve grafiğiyle; buğday, mısır, soya, kahve, şeker, kakao, pamuk eklendi.
+- **Kripto:** Kripto ekranında Binance'teki tüm USDT (≈540) ve TL (≈300) çiftleri saniyelik canlı tablo; arama ve + ile ekleme.
+- **Düzeltme:** "SPX" kutusu S&P 500 endeksi yerine SPY fonunun fiyatını (yaklaşık 1/10'u) gösteriyordu; artık gerçek endeks değeri.
+- **Düzeltme:** Piyasalar ekranı her saniye tamamen yeniden çiziliyordu, alt bölümlerdeki arama kutuları yazarken sıfırlanıyordu.
+- Kaynaklar: Binance (anlık), TradingView tarayıcı verisi (resmi olmayan erişim; BIST ve çoğu borsa 15 dk gecikmeli), grafik geçmişi Android uygulamasında Yahoo Finance.
+
 ## v5.6.1 — Telefonda kaydırma düzeltmesi
 
 - Telefonda (uygulama ve mobil tarayıcı) sayfalar parmakla yukarı-aşağı kaymıyordu. Nedeni: v5.2'de yana taşmayı önlemek için `html, body`'ye verilen `overflow-x:hidden`, `body`'yi ayrı bir kaydırma kutusuna çeviriyor; `body`'deki `overscroll-behavior:none` de kaydırmanın sayfaya geçmesini kesiyordu. `overflow-x:clip` ve sayfa düzeyinde `overscroll-behavior-y:none` ile düzeltildi.
