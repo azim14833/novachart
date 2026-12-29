@@ -2798,6 +2798,7 @@ function tvSearch(t){const qn=nzS(t).trim();if(qn.length<2||TV.srch[qn])return;T
   const c=TV.srch[qn];if(c&&c.L)c.L.forEach(({s,d})=>{const[name,desc,close,chg,ex,ty,cur,um]=d;if(!(close>0))return;const isB=ex=='BIST';if(isB&&R.some(x=>x.it.k==name))return;
     if(!isB&&R.some(x=>x.it.r=='tv:'+s))return;
     const k=tvKey(s,name,ex);R.push({it:{k,n:String(desc||name).slice(0,46)+' · '+ex,c:isB?'BIST':(TVCAT[ty]||'Hisse'),p:+close,r:isB?'':'tv:'+s},s:2,tag:'Gerçek: TradingView ('+tvDelay(um)+(cur?', '+cur:'')+')'})});
+  if(c&&c.L&&c.L.length)for(let i=R.length-1;i>=0;i--)if(/\(özel\)$/.test(R[i].it.n))R.splice(i,1);
   R.forEach(x=>{if(x.it.c=='BIST'&&/Twelve|kaynak yok/.test(x.tag))x.tag='Gerçek: TradingView (15 dk gecikmeli)'+(yfOK()?' · grafik: Yahoo':'');if(TVM[x.it.k]&&/kaynak yok|Twelve/.test(x.tag))x.tag='Gerçek: TradingView'});
   return R}}
 
@@ -2851,7 +2852,7 @@ setInterval(()=>{if(S.view=='markets'&&!document.hidden)bxLoad()},5000);
 // ---- Kripto: Binance'teki tüm USDT ve TL çiftleri canlı tablo ----
 const CA={A:{},quote:(()=>{try{return localStorage.getItem('nc_caq')||'USDT'}catch(e){return'USDT'}})(),q:'',sort:'q',dir:-1,n:60,rt:0,loaded:0};
 function caFeed(x){if(!Array.isArray(x))return;for(const t of x){if(!t||!t.s)continue;CA.A[t.s]={c:+t.c,o:+t.o,q:+t.q,h:+t.h,l:+t.l}}if(Date.now()-CA.rt>1000){CA.rt=Date.now();rCa()}}
-async function caInit(){if(CA.loaded)return;CA.loaded=1;try{const j=await(await fetch('https://api.binance.com/api/v3/ticker/24hr?type=MINI')).json();if(Array.isArray(j))caFeed(j.map(t=>({s:t.symbol,c:t.lastPrice,o:t.openPrice,q:t.quoteVolume,h:t.highPrice,l:t.lowPrice})))}catch(e){CA.loaded=0}rCa()}
+async function caInit(){if(CA.loaded)return;CA.loaded=1;try{const j=await(await fetch('https://api.binance.com/api/v3/ticker/24hr?type=MINI')).json();if(Array.isArray(j)){const lim=Date.now()-3*36e5;caFeed(j.filter(t=>+t.closeTime>lim).map(t=>({s:t.symbol,c:t.lastPrice,o:t.openPrice,q:t.quoteVolume,h:t.highPrice,l:t.lowPrice})))}}catch(e){CA.loaded=0}rCa()}
 function caEnsure(){const v=q('#v-crypto');if(!v)return null;let el=q('#cra');if(!el){el=document.createElement('div');el.id='cra';el.className='card cra';v.appendChild(el);
   el.innerHTML=`<div class="vh"><h3>Tüm kripto paralar <span class="note">· Binance · canlı</span></h3><span class="note" id="cast"></span></div><div class="row"><span class="seg" id="caqt"><button data-cq="USDT">USDT</button><button data-cq="TRY">TL</button></span><input id="caq" type="search" placeholder="Coin ara (ör. pepe, sol, avax)…" autocomplete="off"></div><div id="cab"></div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('[data-cq]');if(b){CA.quote=b.dataset.cq;CA.n=60;try{localStorage.setItem('nc_caq',CA.quote)}catch(x){}rCa();return}
@@ -2873,6 +2874,8 @@ function rCa(){const el=caEnsure();if(!el||S.view!='crypto')return;el.querySelec
   q('#cab').innerHTML=L.length?`<div class="bxw"><table class="tb bxt"><thead><tr><th data-cs="s">Coin${ar('s')}</th><th data-cs="p">Fiyat${ar('p')}</th><th data-cs="d">24s${ar('d')}</th><th data-cs="q" class="bxh">Hacim${ar('q')}</th><th></th></tr></thead><tbody>${L.slice(0,CA.n).map(([s,a])=>{const d=a.o>0?a.c/a.o-1:0,k=caKey(s);
     return `<tr data-ck="${s}"><td><b>${esc(s.slice(0,-Q.length))}</b><span class="note">/${Q=='TRY'?'TL':Q}</span></td><td>${fmt(a.c)}</td><td class="${d>=0?'u':'d'}">${d>=0?'+':''}${(d*100).toFixed(2)}%</td><td class="bxh">${fmtBig(a.q)}${Q=='TRY'?' ₺':' $'}</td><td>${SYM[k]?'<span class="note">★</span>':'<button data-ca="1" title="İzleme listesine ekle">+</button>'}</td></tr>`}).join('')}</tbody></table></div>${L.length>CA.n?`<button id="camore">Daha fazla (${CA.n}/${L.length})</button>`:''}<p class="note">Satıra dokununca grafik açılır, + izleme listesine ekler. Fiyatlar Binance'ten saniyelik.</p>`:`<p class="note">${CA.q?'Sonuç yok.':'Yükleniyor…'}</p>`}
 {const sc0=startCR;startCR=function(){sc0();caEnsure();caInit();rCa();const ws=CR.ws;if(ws){const om=ws.onmessage;ws.onmessage=m=>{om(m);try{const d=JSON.parse(m.data);if(d.stream&&d.stream.includes('!miniTicker'))caFeed(d.data)}catch(e){}}}}}
+// widget: dünya hisseleri için doğru Yahoo sembolü (ör. SIE → SIE.DE), TradingView'ı olup Yahoo karşılığı olmayanlar araca eklenemez
+{const ws0=wgSrc;wgSrc=function(k,it){const t=tvItem(k);if(t){const y=tv2yf(t.r.slice(3));return y?{app:k,name:String(t.n||k).slice(0,26),src:'y',sym:y,cat:t.c}:null}return ws0(k,it)}}
 
 if(PR.ind)Object.assign(S.ind,PR.ind);if(PR.type){S.type=PR.type;q('#type').value=PR.type}S.log=PR.log?1:0;if(PR.theme)document.documentElement.dataset.theme=PR.theme;if(PR.MN)MN=PR.MN;if(PR.MT!=null&&TF[PR.MT])MT=PR.MT;MSY=PR.msy?1:0;
 const tf0=PR.tf!=null&&TF[PR.tf]?PR.tf:3;load(SYM[PR.sym]?PR.sym:'BTCUSD',tf0);if(!PR.sym||PR.sym=='BTCUSD')loadReal('BTCUSDT',tf0,true);setView(location.hash.slice(1)||PR.view||'markets');lpAll({});v4Init();

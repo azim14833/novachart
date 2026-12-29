@@ -8,7 +8,7 @@ async function mock(c, st) {
     if (/global\/scan/.test(u) && b.filter && b.filter.some(f => f.operation == 'match')) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ totalCount: 2, data: [{ s: 'XETR:SIE', d: ['SIE', 'Siemens AG', 264.5, 0.5, 'XETR', 'stock', 'EUR', 'delayed_streaming_900'] }, { s: 'BIST:ASELS', d: ['ASELS', 'Aselsan', 397.5, 8.9, 'BIST', 'stock', 'TRY', 'delayed_streaming_900'] }] }) });
     if (/turkey\/scan/.test(u) && (b.range || [])[1] >= 900) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ totalCount: 624, data: TVROWS(624).map(x => ({ s: x.s, d: [x.d[0], x.d[1], x.d[2]] })) }) });
     const n = Math.min(((b.range || [0, 50])[1]), 624); return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ totalCount: /turkey/.test(u) ? 624 : 12000, data: TVROWS(n) }) }); });
-  await c.route('https://api.binance.com/api/v3/ticker/24hr?type=MINI', r => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: JSON.stringify([['BTCUSDT', 48000, 47000, 9e9], ['PEPEUSDT', 0.00001, 0.000011, 3e8], ['BTCTRY', 2480000, 2400000, 5e8], ['SOLTRY', 7000, 6900, 1e8], ['ETHUSDT', 1540, 1500, 5e9], ['USDCUSDT', 1, 1, 9e9]].map(([s, c, o, q]) => ({ symbol: s, lastPrice: c, openPrice: o, quoteVolume: q, highPrice: c, lowPrice: o }))) }));
+  await c.route('https://api.binance.com/api/v3/ticker/24hr?type=MINI', r => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: JSON.stringify([['BTCUSDT', 48000, 47000, 9e9], ['PEPEUSDT', 0.00001, 0.000011, 3e8], ['BTCTRY', 2480000, 2400000, 5e8], ['SOLTRY', 7000, 6900, 1e8], ['ETHUSDT', 1540, 1500, 5e9], ['USDCUSDT', 1, 1, 9e9]].map(([s, c, o, q]) => ({ symbol: s, lastPrice: c, openPrice: o, quoteVolume: q, highPrice: c, lowPrice: o, closeTime: Date.now() }))) }));
 }
 (async () => {
   const b = await chromium.launch(); const errs = [];
@@ -28,8 +28,10 @@ async function mock(c, st) {
   await p.evaluate(() => mobSearch && setView('chart')); await p.fill('#sq', 'siemens'); await p.waitForTimeout(900);
   const sr = await p.evaluate(() => SR.L.map(x => [x.it.k, x.it.r, x.tag]));
   ok('dünya çapında hisse araması (TradingView): Siemens · XETR', sr.some(x => x[0] == 'SIE' && x[1] == 'tv:XETR:SIE' && /TradingView/.test(x[2])), JSON.stringify(sr));
+  ok('gerçek sonuç gelince anlamsız "özel" satırları kalkıyor', !sr.some(x => /özel|Twelve Data gerçek veri olarak ekle/.test(x[2] + x[0])));
   await p.evaluate(() => { const i = SR.L.findIndex(x => x.it.r == 'tv:XETR:SIE'); srchPick(i); }); await p.waitForTimeout(400);
   ok('seçilen dünya hissesi izleme listesine ekleniyor ve TradingView ile fiyatlanıyor', await p.evaluate(async () => { await tvPoll(1); return !!SYM.SIE && tvOf('SIE') == 'XETR:SIE' && LP.map.SIE && LP.map.SIE.p > 0; }));
+  ok('widget\'a eklenen dünya hissesi doğru Yahoo sembolüyle (SIE → SIE.DE)', await p.evaluate(() => { const r = wgSrc('SIE'); return r && r.src === 'y' && r.sym === 'SIE.DE'; }));
   ok('Türkçe karakterli arama sadeleştirilerek gönderiliyor (koç → koc)', await p.evaluate(async () => { q('#sq').value = 'Koç'; srchRows(); await new Promise(r => setTimeout(r, 500)); return true; }) && st.tv.some(x => x.b.filter && x.b.filter.some(f => f.right === 'koc')));
   title('Borsalar bölümü');
   await p.evaluate(() => { q('#sq').value = ''; setView('markets'); }); await p.waitForTimeout(1500);
