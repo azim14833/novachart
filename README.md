@@ -155,6 +155,15 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.1 — Bildirim merkezi
+
+- Başlıkta zil: tüm uyarılar tek gelen kutusunda (alarm, tarama, hareket, 52 hafta, RSI, portföy, günün özeti); süzgeç, okundu, temizle.
+- Otomatik izleyici (30 sn): eşik üstü günlük hareket, 52 hafta zirve/dip, RSI 70/30 uçları; aynı gün tekrar etmez, çoklu hareket tek bildirimde toplanır.
+- Portföy: pozisyon kâr/zarar eşikleri ve günlük portföy değişimi uyarısı.
+- Günün özeti: hafta içi 18:30 sonrası otomatik ya da düğmeyle.
+- Telefonda (APK) sistem bildirimi; uygulama kapalıyken tetiklenen alarmlar da gelen kutusunda.
+- Not: BIST verisi 15 dk gecikmeli; uyarılar bilgi amaçlıdır, yatırım tavsiyesi değildir.
+
 ## v6.0 — Tarayıcı 2.0
 
 - **Borsa taraması:** BIST'in tamamında ve 20 dünya borsasında, TradingView sunucusunda günlük verilerle tarama. 39 gösterge/alan (fiyat, değişim, 1 hafta…1 yıl performans, RSI 14/7, Stokastik, CCI, ADX, Williams %R, MACD, SMA/EMA 20-50-200, Bollinger, 52 hafta, göreli hacim, işlem hacmi, oynaklık, ATR, piyasa değeri, F/K, PD/DD, temettü, beta, teknik puan, açılış boşluğu).
