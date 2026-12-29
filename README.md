@@ -155,6 +155,13 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.2 — Karşılaştırma ve çoklu grafik
+
+- Çoklu grafik sekmesinde yeni **Karşılaştırma**: 6 sembole kadar normalize performans (1A, 3A, 6A, YB, 1Y, 3Y, 5Y), göreli güç (ilk sembole göre), fareyle/dokunarak tarih bazlı değer.
+- Tablo: getiri, yıllık getiri, yıllık oynaklık, en büyük düşüş, Sharpe, en iyi/kötü gün, ilk sembole göre beta ve korelasyon; 3+ sembolde korelasyon matrisi.
+- Yalnız gerçek geçmişi olan semboller çizilir; simüle veri karşılaştırmaya katılmaz, eksikler nedeniyle yazılır.
+- Çoklu grafikte 3×2 (6 panel) düzen.
+
 ## v6.1 — Bildirim merkezi
 
 - Başlıkta zil: tüm uyarılar tek gelen kutusunda (alarm, tarama, hareket, 52 hafta, RSI, portföy, günün özeti); süzgeç, okundu, temizle.
