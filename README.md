@@ -155,6 +155,14 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.0 — Tarayıcı 2.0
+
+- **Borsa taraması:** BIST'in tamamında ve 20 dünya borsasında, TradingView sunucusunda günlük verilerle tarama. 39 gösterge/alan (fiyat, değişim, 1 hafta…1 yıl performans, RSI 14/7, Stokastik, CCI, ADX, Williams %R, MACD, SMA/EMA 20-50-200, Bollinger, 52 hafta, göreli hacim, işlem hacmi, oynaklık, ATR, piyasa değeri, F/K, PD/DD, temettü, beta, teknik puan, açılış boşluğu).
+- **Kural kurucu:** >, <, ≥, ≤, arasında, dışında, **yukarı kesti / aşağı kesti**; değerle ya da başka bir göstergeyle karşılaştırma (ör. fiyat > SMA 200, MACD yukarı kesti sinyal). Koşullar VE ile birleşir.
+- **10 hazır tarama:** aşırı satım + uzun trend yukarı, MACD al kesişimi, hacim patlaması, 52 hafta zirvesi, altın kesişim bölgesi, Bollinger alt bandı, ucuz ve temettülü, defter değerinin altında, güçlü teknik + ilgi, güçlü trend.
+- **Kayıtlı taramalar** ve **🔔 yeni eşleşme bildirimi** (uygulama açıkken 5 dk'da bir; yalnızca yeni giren hisseler bildirilir).
+- Sonuçlarda koşulda kullanılan göstergeler ayrı sütun; satıra dokununca grafik, + ile izleme listesi. Eski izleme listesi taraması "İzleme listem" sekmesinde.
+
 ## v5.9 — Portföy 2.0
 
 - **İşlem defteri:** alış, satış ve temettü/faiz işlemleri tarih, adet, fiyat, ücret ve notla; düzenleme, silme, "Sat" kısayolu.

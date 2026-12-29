@@ -196,7 +196,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
   await p11.emulateMedia({ reducedMotion: 'no-preference' });
 
   title('Tur 13: tarayıcı geliştirmeleri');
-  await p11.evaluate(() => setView('scanner')); await p11.waitForTimeout(400);
+  await p11.evaluate(() => { SC2.tab = 'wl'; setView('scanner'); scTabs(); }); await p11.waitForTimeout(400);
   const sc13 = await p11.evaluate(() => { const th = [...document.querySelectorAll('#v-scanner th')].map(t => t.dataset.o); const r1 = document.querySelector('#scb tr'); return { th, cells: r1 ? [...r1.children].map(c => c.textContent.trim()) : [], opts: [...document.querySelectorAll('#scf option')].map(o => o.value) }; });
   ok('tarayıcıda ATR% ve Hacim× sütunları var', sc13.th.includes('atr') && sc13.th.includes('rv'), sc13.th.join(','));
   ok('ilk satırda ATR% sayısal geliyor', /^[0-9.,]+$/.test(sc13.cells[7] || ''), JSON.stringify(sc13.cells));

@@ -13,7 +13,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
   ok('alarm sesi tek AudioContext kullanıyor', await p.evaluate(() => { let n = 0; const O = window.AudioContext; window.AudioContext = class extends O { constructor() { super(); n++; } }; BEEPC = null; AS.snd = 1; beep(); beep(); beep(); window.AudioContext = O; return n === 1; }));
   ok('sekme değişimi setView\'ı bir kez çalıştırıyor (hashchange çiftlemesi yok)', await p.evaluate(async () => { let n = 0; const o = window.rCal; window.rCal = function () { n++; return o.apply(this, arguments); }; setView('calendar'); await new Promise(r => setTimeout(r, 120)); window.rCal = o; setView('markets'); return n === 1; }));
   ok('Sinyaller açıklamasında İngilizce cümle kalmadı', await p.evaluate(() => { setView('signals'); return !/None of this/.test(document.querySelector('#v-signals').textContent); }));
-  ok('tarayıcı NaN değerli sütunda sıralanabiliyor', await p.evaluate(() => { setView('scanner'); SC.sort = 'rv'; SC.dir = -1; rScan(); const v = SC.rows.map(m => m.rv); const f = v.filter(x => x === x); return f.every((x, i) => i == 0 || f[i - 1] >= x); }));
+  ok('tarayıcı NaN değerli sütunda sıralanabiliyor', await p.evaluate(() => { SC2.tab = 'wl'; setView('scanner'); SC.sort = 'rv'; SC.dir = -1; rScan(); const v = SC.rows.map(m => m.rv); const f = v.filter(x => x === x); return f.every((x, i) => i == 0 || f[i - 1] >= x); }));
   ok('açılışta sessiz Binance denemesi uyarı göstermiyor', await p.evaluate(async () => { q('#toast').textContent = ''; await loadReal('BTCUSDT', 3, true); return !/Simüle veri gösteriliyor/.test(q('#toast').textContent); }));
 
   title('Yeni arayüz');
