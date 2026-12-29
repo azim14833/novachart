@@ -155,6 +155,13 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v5.8 — Borsa araçları, hisse özeti, BIST alarmları
+
+- **Borsalar:** hazır listeler (yükselenler, düşenler, işlem hacmi, hacim patlaması, bugün 52 hafta zirvesi, teknik: güçlü al), **sektör performansı** (piyasa değeriyle ağırlıklı günlük değişim; sektöre dokununca liste süzülür), **teknik görünüm** (güçlü al … güçlü sat) ve **F/K** sütunları, Türkçe sektör adları.
+- **Hisse özeti:** BIST, dünya hissesi ya da endeks açıkken yan panelde 1 hafta / 1 ay / 3 ay / 6 ay / yıl başı / 1 yıl performansı, 52 haftalık aralık, teknik görünüm (ortalamalar, osilatörler), RSI, F/K, temettü, piyasa değeri, göreli hacim, sektör. Web'de grafik geçmişi olmayan hissede bu özet "gerçek grafik yok" kartında gösterilir.
+- **Arka plan alarmları (Android):** BIST, dünya hisseleri ve endekslerde de çalışır (TradingView toplu sorgusu); önceden yalnızca Binance sembollerinde çalışıyordu. Yeni APK gerekir.
+- Telefonda Borsalar tablosu en dar ekranda da sığar.
+
 ## v5.7 — Borsalar, tüm BIST, tüm emtia ve kripto
 
 - **Borsa İstanbul'un tamamı:** 624 hisse aranabilir ve eklenebilir; Piyasalar'daki **Borsalar** bölümünde piyasa değeri, günlük değişim ve hacme göre sıralı tablo, BIST 100 / BIST 30 / BIST Banka endeksleri. Fiyatlar web'de de geliyor (önceden yalnızca Android uygulamasında vardı).

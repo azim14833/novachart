@@ -1,0 +1,56 @@
+// NovaChart 5.8: Borsalar hazır listeler / sektörler / teknik, hisse özeti, BIST ve dünya hisselerinde arka plan alarmı
+const { chromium, APP, ok, title, summary, block } = require('./lib');
+const VAL = { close: 336, change: 0.75, update_mode: 'delayed_streaming_900', currency: 'TRY', description: 'Türk Hava Yolları', 'Perf.W': -1.1, 'Perf.1M': 9, 'Perf.3M': 15.2, 'Perf.6M': 1.7, 'Perf.YTD': 24, 'Perf.Y': 25.3, price_52_week_low: 242.2, price_52_week_high: 355.5, RSI: 59.3, 'Recommend.All': 0.31, 'Recommend.MA': 0.6, 'Recommend.Other': 0.02, price_earnings_ttm: 4.1, dividend_yield_recent: null, market_cap_basic: 4.6e11, sector: 'Transportation', relative_volume_10d_calc: 1.18 };
+const SECS = ['Finance', 'Transportation', 'Utilities', 'Electronic Technology'];
+async function mock(c, st) {
+  await c.route('https://scanner.tradingview.com/**', async r => { const u = r.request().url(), b = JSON.parse(r.request().postData() || '{}'); st.push({ u, b }); const H = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
+    if (b.symbols && b.symbols.tickers) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ totalCount: b.symbols.tickers.length, data: b.symbols.tickers.map(t => ({ s: t, d: b.columns.map(cn => cn in VAL ? VAL[cn] : null) })) }) });
+    if (b.columns.join() === 'sector,change,market_cap_basic') return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ totalCount: 40, data: Array.from({ length: 40 }, (_, i) => ({ s: 'BIST:X' + i, d: [SECS[i % 4], [2.1, -1.4, 0.5, 3.2][i % 4], 1e9] })) }) });
+    const n = Math.min(((b.range || [0, 50])[1]), 300), sec = (b.filter || []).find(f => f.left == 'sector');
+    return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ totalCount: 300, data: Array.from({ length: n }, (_, i) => ({ s: 'BIST:H' + i, d: ['H' + i, 'Şirket ' + i, 100 + i, 1.5, 2e8, 1e10, 'TRY', 'delayed_streaming_900', 'BIST', [0.7, 0.2, 0, -0.3, -0.8][i % 5], 8 + i, sec ? sec.right : SECS[i % 4]] })) }) }); });
+}
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); await block(c); const st = []; await mock(c, st);
+  const p = await c.newPage(); p.setDefaultTimeout(9000); p.on('pageerror', e => errs.push(e.message)); await p.goto(APP); await p.waitForTimeout(3000);
+  title('Borsalar: hazır listeler, sektörler, teknik');
+  await p.evaluate(() => setView('markets')); await p.waitForTimeout(1800);
+  ok('7 hazır liste düğmesi (yükselenler, düşenler, işlem hacmi, hacim patlaması, 52 hafta zirvesi, teknik)', await p.evaluate(() => q('#bx .bxp').querySelectorAll('[data-bp]').length === 7));
+  ok('tabloda teknik görünüm ve F/K sütunları, Türkçe etiketler', await p.evaluate(() => { const t = q('#bxb').textContent; return /Teknik/.test(t) && /F\/K/.test(t) && /Güçlü al/.test(t) && /Güçlü sat/.test(t) && /Nötr/.test(t); }));
+  ok('sektör adı Türkçe (Finance → Finans)', await p.evaluate(() => /Finans/.test(q('#bxb').textContent)));
+  await p.click('#bx [data-bp="up"]'); await p.waitForTimeout(500);
+  const up = st.filter(x => x.b.sort && x.b.sort.sortBy === 'change' && x.b.sort.sortOrder === 'desc').pop();
+  ok('"Yükselenler" değişime göre azalan sıralıyor ve sığ hisseleri eliyor (işlem hacmi > 20 Mn ₺)', !!up && up.b.filter.some(f => f.left === 'Value.Traded' && f.right === 2e7));
+  await p.click('#bx [data-bp="hi"]'); await p.waitForTimeout(500);
+  ok('"Bugün 52 hafta zirvesi" alanlar arası süzgeçle', st.some(x => (x.b.filter || []).some(f => f.left === 'high' && f.right === 'price_52_week_high')));
+  ok('sektör performansı: piyasa değeriyle ağırlıklı, en iyiden en kötüye', await p.evaluate(() => { const r = [...document.querySelectorAll('#bxsec .bxsr')].map(x => x.textContent); return r.length === 4 && /Elektronik/.test(r[0]) && /\+3\.20%/.test(r[0]) && /Ulaştırma/.test(r[3]) && /-1\.40%/.test(r[3]); }));
+  await p.evaluate(() => { q('#bxsec details').open = true; }); await p.click('#bxsec [data-sec="Finance"]'); await p.waitForTimeout(500);
+  ok('sektöre dokununca liste o sektöre süzülüyor, kaldırma düğmesi çıkıyor', st.some(x => (x.b.filter || []).some(f => f.left === 'sector' && f.right === 'Finance')) && await p.evaluate(() => !!q('#bxsecx') && BXS.sec === 'Finance'));
+  await p.click('#bxsecx'); await p.waitForTimeout(400);
+  ok('süzgeç kaldırılıyor', await p.evaluate(() => BXS.sec === ''));
+  title('Hisse özeti');
+  await p.evaluate(() => { setView('chart'); load('THYAO', 3); }); await p.waitForTimeout(2500);
+  const ti = await p.evaluate(() => ({ vis: !q('.tipnl').hidden, t: q('#tip').textContent, sum: q('.tipnl summary').textContent }));
+  ok('BIST hissesi açıkken yan panelde "THYAO özeti"', ti.vis && /THYAO özeti/.test(ti.sum), JSON.stringify(ti).slice(0, 200));
+  ok('performans (1 hafta…1 yıl), 52 hafta aralığı, teknik, RSI, F/K, piyasa değeri, sektör', ['1 hafta', '1 ay', '3 ay', '6 ay', 'yıl başı', '1 yıl', '52 hafta', 'Teknik', 'Al', 'RSI', 'F/K', 'Piyasa değeri', 'Ulaştırma', '+25.3%', '-1.1%'].every(s => ti.t.includes(s)), ti.t.slice(0, 300));
+  await p.evaluate(() => { load('BTCUSD', 3); }); await p.waitForTimeout(1800);
+  ok('kriptoda (Binance) özet kartı gizli', await p.evaluate(() => q('.tipnl').hidden));
+  await p.evaluate(() => { RO.on = 1; load('GARAN', 3); }); await p.waitForTimeout(2200);
+  ok('grafik geçmişi olmayan BIST hissesinde "gerçek grafik yok" kartına kısa özet ekleniyor', await p.evaluate(() => !q('#rov').hidden && q('#rov .rovti') && /1 yıl/.test(q('#rov .rovti').textContent) && /Teknik/.test(q('#rov .rovti').textContent)));
+  title('Arka plan alarmları');
+  const rules = await p.evaluate(() => { localStorage.setItem('nc_albg', '1'); AL.push({ s: 'THYAO', t: 'price', op: '>', v: 350, on: 1 }, { s: 'SPX', t: 'pct', op: '<', v: -2, on: 1 }, { s: 'BTCUSD', t: 'price', op: '>', v: 60000, on: 1 }, { s: 'XAUUSD', t: 'price', op: '<', v: 3000, on: 1 }); const ok0 = alarmBgOn(); return { ok0, r: alarmRules() }; });
+  const byApp = Object.fromEntries((rules.r || []).map(x => [x.app, x]));
+  ok('BIST hissesi alarmı arka plana TradingView kaynağıyla gidiyor (src t, BIST:THYAO)', byApp.THYAO && byApp.THYAO.src === 't' && byApp.THYAO.sym === 'BIST:THYAO', JSON.stringify(rules));
+  ok('endeks % alarmı da (SP:SPX); kripto ve altın Binance kaynağıyla kalıyor', byApp.SPX && byApp.SPX.src === 't' && byApp.SPX.sym === 'SP:SPX' && byApp.SPX.t === 'c' && byApp.BTCUSD.src === 's' && byApp.XAUUSD.src === 'f');
+  ok('sayfa hatası yok', errs.length === 0, errs.join(' | '));
+  title('Telefon');
+  const m = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true }); await block(m); await mock(m, []);
+  const mp = await m.newPage(); mp.on('pageerror', e => errs.push(e.message)); await mp.goto(APP); await mp.waitForTimeout(2500); await mp.evaluate(() => setView('markets')); await mp.waitForTimeout(1500);
+  await mp.evaluate(() => { q('#bxsec details').open = true; q('#bx').scrollIntoView(); });
+  ok('telefonda Borsalar ve sektör çubukları yana taşmıyor', await mp.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1));
+  await mp.screenshot({ path: '/tmp/ozet-mobil.png' });
+  await mp.evaluate(() => { setView('chart'); load('THYAO', 3); }); await mp.waitForTimeout(2500); await mp.evaluate(() => q('.tipnl').scrollIntoView());
+  await mp.screenshot({ path: '/tmp/ozet-mobil2.png' });
+  ok('telefonda da sayfa hatası yok', errs.length === 0, errs.join(' | '));
+  await b.close(); summary('26-ozet');
+})().catch(e => { console.log('TEST HATASI', e.message); process.exit(1); });
