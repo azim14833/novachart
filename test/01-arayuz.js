@@ -37,7 +37,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
   for (const t of ['apple', 'solana']) { await p.fill('#sq', t); await p.keyboard.press('Enter'); await p.waitForTimeout(120); }
   ok('iki sembol listeye eklendi', (await p.locator('#stray .sc b').allTextContents()).length === 2);
   const chip = p.locator('#stray .sc', { hasText: 'SOLUSD' });
-  await chip.locator('button[data-a="pf"]').click(); await p.waitForTimeout(150); ok('Portföy düğmesi sembolü seçer', await p.evaluate(() => S.view + ' ' + document.querySelector('#pfs').value) === 'portfolio SOLUSD');
+  await chip.locator('button[data-a="pf"]').click(); await p.waitForTimeout(150); ok('Portföy düğmesi sembolü seçer', await p.evaluate(() => S.view + ' ' + document.querySelector('#pfk').value) === 'portfolio SOLUSD');
   await chip.locator('button[data-a="al"]').click(); await p.waitForTimeout(150); ok('Alarm düğmesi sembolü seçer', await p.evaluate(() => S.view + ' ' + document.querySelector('#as').value) === 'alerts SOLUSD');
   await chip.locator('button[data-a="jr"]').click(); await p.waitForTimeout(150); ok('Günlük düğmesi formu doldurur', await p.evaluate(() => document.querySelector('#js').value) === 'SOLUSD');
   await chip.locator('button[data-a="cmp"]').click(); await p.waitForTimeout(300); ok('Karşılaştır bindirmeyi açar', await p.evaluate(() => S.cmp && S.cmp.name) === 'SOLUSD');

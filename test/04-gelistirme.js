@@ -210,12 +210,12 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
 
   title('Tur 14: portföyde ücret takibi');
   await p11.evaluate(() => setView('portfolio')); await p11.waitForTimeout(300);
-  await p11.evaluate(() => { PF.length = 0; svPF(); });
-  await p11.selectOption('#pfs', 'BTCUSD'); await p11.fill('#pfq', '2'); await p11.fill('#pfc', '60000'); await p11.fill('#pff', '25'); await p11.click('#pfa'); await p11.waitForTimeout(200);
-  const pf14 = await p11.evaluate(() => { rPF(); const R = PF.map(x => x); return { hasF: R[0] && R[0].f === 25, sum: document.querySelector('#pfsum').textContent, fees: /Ödenen ücret/.test(document.querySelector('#pfsum').textContent), neg: (p => p >= 0)(1) }; });
-  ok('ücret pozisyonla kaydediliyor', pf14.hasF, JSON.stringify(pf14));
-  const pl14 = await p11.evaluate(() => { const x = PF[0], B = daily(x.k), p = B[B.length - 1].c; return { raw: (p - x.c) * x.q, withFee: (p - x.c) * x.q - x.f }; });
-  ok('kâr/zarardan ücret düşülüyor', /25/.test(pf14.sum) && pf14.fees, JSON.stringify(pl14));
+  await p11.evaluate(() => { TX.length = 0; svTX(); PFC.ccy = 'USD'; });
+  await p11.fill('#pfk', 'BTCUSD'); await p11.fill('#pfq', '2'); await p11.fill('#pfp', '60000'); await p11.fill('#pff', '25'); await p11.click('#pfa'); await p11.waitForTimeout(200);
+  const pf14 = await p11.evaluate(() => { const P = pfCalc()[0]; return { f: TX[0] && TX[0].f, cost: P.cost, un: P.un, p: P.p }; });
+  ok('ücret işlemle kaydediliyor ve maliyete ekleniyor', pf14.f === 25 && Math.abs(pf14.cost - 120025) < 1e-6, JSON.stringify(pf14));
+  ok('kâr/zarardan ücret düşülüyor', Math.abs(pf14.un - ((pf14.p - 60000) * 2 - 25)) < 1e-6);
+  await p11.evaluate(() => { PFC.ccy = 'TRY'; });
 
   title('Tur 15: günlükte filtre ve etiket');
   await p11.evaluate(() => setView('journal')); await p11.waitForTimeout(300);

@@ -1,0 +1,57 @@
+// Oynatma (maliyet, stop, hedef), günlük raporları ve CSV, portföy para birimi ve risk, Renko / P&F
+const { chromium, APP, ok, title, summary, block, num } = require('./lib');
+const fs = require('fs'), os = require('os'), path = require('path');
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1360, height: 860 }, acceptDownloads: true }); await block(ctx);
+  const p = await ctx.newPage(); p.setDefaultTimeout(8000); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(APP); await p.waitForTimeout(900); await p.click('#nav button[data-v="chart"]'); await p.waitForTimeout(300);
+  title('Oynatma: maliyet ve gizlilik');
+  await p.click('#rp'); await p.fill('#rpf', '0.5'); await p.fill('#rpk', '0.5'); await p.fill('#rpq', '3'); await p.click('#rpb'); await p.click('#rpc');
+  const tr = await p.evaluate(() => ({ pl: S.rpTr[0].pl, q: S.rpTr[0].q }));
+  ok('%0,5 komisyon + %0,5 kayma, giriş ve çıkışta ≈ %-2', Math.abs(tr.pl * 100 + 1.98) < 0.15, (tr.pl * 100).toFixed(2));
+  ok('adet işleme taşınıyor', tr.q === 3);
+  ok('oynatma sırasında tahmin ve skor paneli gizli', await p.evaluate(() => ['#fc', '#pts', '#mtfs', '#bt'].every(s => getComputedStyle(document.querySelector(s)).display === 'none')));
+  title('Stop ve hedef: dolum fiyatları');
+  const cases = await p.evaluate(() => { const base = S.bars.slice(), mk = (o, h, l, c) => ({ t: Date.now(), o, h, l, c, v: 1 }), out = {};
+    const run = (name, side, stop, target, bar) => { S.bars = base.slice(0, 60).concat([mk(100, 101, 99, 100), bar]); S.rp = 60; S.rpM = []; S.rpTr = []; S.rpPos = { side, p: 100, raw: 100, t: 0, q: 1, stop, target }; document.querySelector('#rpf').value = 0; document.querySelector('#rpk').value = 0; const hit = rpCheck(61), t = S.rpTr[0]; out[name] = hit ? S.rpM[0].l + '@' + t.exit : 'yok'; };
+    run('longHedef', 1, 0, 102, mk(101, 103, 100.5, 102.5)); run('longHedefBosluk', 1, 0, 102, mk(104, 105, 103, 104)); run('longStopBosluk', 1, 98, 0, mk(97, 98, 96, 97)); run('ikisiAyniMum', 1, 98, 102, mk(100, 103, 97, 100)); run('shortHedef', -1, 0, 98, mk(99, 99.5, 97, 98)); run('shortStopBosluk', -1, 102, 0, mk(103, 104, 102.5, 103)); run('tetiklenmez', 1, 95, 110, mk(100, 101, 99, 100)); return out; });
+  ok('long hedef seviyesinde dolar', cases.longHedef === 'HEDEF@102'); ok('hedefte yukarı boşluk açılışta dolar', cases.longHedefBosluk === 'HEDEF@104');
+  ok('stopta aşağı boşluk açılışta dolar (daha kötü)', cases.longStopBosluk === 'STOP@97'); ok('aynı mumda ikisi de değerse stop sayılır', cases.ikisiAyniMum === 'STOP@98');
+  ok('short hedef ve stop boşluğu', cases.shortHedef === 'HEDEF@98' && cases.shortStopBosluk === 'STOP@103'); ok('seviyeye değmeyen mumda tetiklenmez', cases.tetiklenmez === 'yok');
+  await p.click('#rpx');
+  title('Günlük: raporlar ve CSV');
+  await p.evaluate(() => { JR = []; const add = (d, s, side, e, x) => JR.push({ id: Math.random(), d, s, side, e, x, q: 1, n: '' }); add('2026-11-02', 'BTCUSD', 'Al', 100, 110); add('2026-11-04', 'BTCUSD', 'Sat', 100, 105); add('2026-11-10', 'ETHUSD', 'Al', 50, 45); add('2026-11-12', 'AAPL', 'Al', 10, 12); add('2026-12-01', 'AAPL', 'Sat', 20, 25); svJR(); });
+  await p.click('#nav button[data-v="journal"]'); await p.waitForTimeout(250);
+  const rep = async g => { await p.click(`#jrs button[data-g="${g}"]`); return p.locator('#jrep tbody tr').evaluateAll(trs => trs.map(tr => [...tr.children].map(td => td.textContent.trim()))); };
+  const w = await rep('w'), m = await rep('m'), s = await rep('s'), y = await rep('y');
+  const row = (T, k) => T.find(r => r[0] === k) || [];   // [grup, işlem, kazanma, toplam, ortalama, en iyi, en kötü]
+  ok('haftalık: 2026-11-30 haftası 1 işlem, toplam -5', row(w, '2026-11-30')[1] === '1' && row(w, '2026-11-30')[3] === '-5');
+  ok('haftalık: 2026-11-09 haftası 2 işlem %50, toplam -3', row(w, '2026-11-09')[1] === '2' && row(w, '2026-11-09')[2] === '50%' && row(w, '2026-11-09')[3] === '-3');
+  ok('haftalık: 2026-11-02 haftası toplam 5', row(w, '2026-11-02')[3] === '5');
+  ok('aylık: Kasım 4 işlem %50 toplam 2, Aralık toplam -5', row(m, '2026-11').slice(1, 4).join() === '4,50%,2' && row(m, '2026-12')[3] === '-5');
+  ok('sembole göre: BTCUSD 5, AAPL -3, ETHUSD -5', row(s, 'BTCUSD')[3] === '5' && row(s, 'AAPL')[3] === '-3' && row(s, 'ETHUSD')[3] === '-5');
+  ok('yöne göre: Al 3 işlem %67 toplam 7, Sat 2 işlem %0 toplam -10', row(y, 'Al').slice(1, 4).join() === '3,67%,7' && row(y, 'Sat').slice(1, 4).join() === '2,0%,-10');
+  const dl = p.waitForEvent('download', { timeout: 4000 }).catch(() => null); await p.click('#jex'); const d = await dl; const txt = d ? fs.readFileSync(await d.path(), 'utf8') : '';
+  ok('CSV dışa aktarma: başlık ve satırlar', txt.includes('tarih;sembol;yon;giris;cikis;adet;not') && txt.split('\n').length === 6);
+  const f = path.join(os.tmpdir(), 'nc_import.csv'); fs.writeFileSync(f, 'tarih;sembol;yon;giris;cikis;adet;not\n2026-01-05;btcusdt;Al;40000;41000;2;"ilk, deneme"\n2026-01-06;ETHUSD;sell;2000,5;1900;3;=HYPERLINK(x)\n2026-01-07;BAD$SYM;Al;1;2;1;gecersiz\n2026-01-08;AAPL;Long;190;;10;acik\n');
+  const n0 = await p.evaluate(() => JR.length); await p.setInputFiles('#jfile', f); await p.waitForTimeout(300);
+  const imp = await p.evaluate(n => JR.slice(n).map(t => [t.s, t.side, t.e, t.x, t.q, t.n].join('|')), n0);
+  ok('CSV içe aktarma: 3 geçerli satır, geçersiz sembol atlandı', imp.length === 3, imp.join(' ; ')); ok('tırnak içindeki virgül, ondalık virgül ve açık pozisyon doğru okunuyor', imp[0] === 'BTCUSDT|Al|40000|41000|2|ilk, deneme' && imp[1].startsWith('ETHUSD|Sat|2000.5|1900|3') && imp[2] === 'AAPL|Al|190||10|acik');
+  const dl2 = p.waitForEvent('download', { timeout: 4000 }).catch(() => null); await p.click('#jex'); const d2 = await dl2; const t2 = d2 ? fs.readFileSync(await d2.path(), 'utf8') : '';
+  ok('formül gibi başlayan not dışa aktarmada etkisizleştiriliyor', t2.includes("\"'=HYPERLINK"));
+  title('Portföy: para birimi ve risk');
+  await p.evaluate(() => { TX.length = 0; svTX(); });
+  await p.click('#nav button[data-v="portfolio"]'); await p.waitForTimeout(150);
+  for (const [k, n, c] of [['AAPL', '5', '150'], ['THYAO', '10', '200']]) { await p.fill('#pfk', k); await p.fill('#pfq', n); await p.fill('#pfp', c); await p.click('#pfa'); await p.waitForTimeout(150); }
+  const px = await p.evaluate(() => ({ a: pfPrice('AAPL'), t: pfPrice('THYAO'), u: usdTry() }));
+  const tot = async () => num(await p.locator('#pfsum div').first().locator('b').textContent());
+  await p.click('#pfccy [data-ccy="USD"]'); await p.waitForTimeout(150); ok('USD toplamı (BIST kurla bölünür)', Math.abs(await tot() - (px.a * 5 + px.t * 10 / px.u)) < 1, JSON.stringify(px));
+  await p.click('#pfccy [data-ccy="TRY"]'); await p.waitForTimeout(150); ok('TRY toplamı (ABD kurla çarpılır)', Math.abs(await tot() - (px.a * 5 * px.u + px.t * 10)) < 2);
+  ok('iki pozisyon ve iki işlem listeleniyor', await p.evaluate(() => document.querySelectorAll('#pfb tr[data-pk]').length === 2 && document.querySelectorAll('#pftx tr').length === 2));
+  const sh = await p.evaluate(() => { const o = cache.AAPL5; cache.AAPL5 = cache.AAPL5.slice(-20); PFC.hk = ''; rPF(); const r = document.querySelector('#pfrisk').textContent; cache.AAPL5 = o; return r; });
+  ok('kısa geçmişte çökmüyor, açık mesaj veriyor', /en az 30 günlük veri|grafik geçmişi olmadığı için/.test(sh), sh.slice(0, 120));
+  title('Renko ve Point & Figure');
+  await p.click('#nav button[data-v="chart"]'); await p.click('#alb'); await p.waitForTimeout(250);
+  ok('Renko tuğla sayısı yazıyor', /tuğla/.test(await p.textContent('#altn'))); await p.selectOption('#altt', 'pf'); await p.waitForTimeout(200); ok('P&F sütun sayısı yazıyor', /sütun/.test(await p.textContent('#altn')));
+  ok('sayfa hatası yok', errs.length === 0, errs.join(' | ')); await b.close(); summary('02-islem');
+})().catch(e => { console.log('TEST HATASI', e.message); process.exit(1); });

@@ -155,6 +155,15 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v5.9 — Portföy 2.0
+
+- **İşlem defteri:** alış, satış ve temettü/faiz işlemleri tarih, adet, fiyat, ücret ve notla; düzenleme, silme, "Sat" kısayolu.
+- **Ortalama maliyet** yöntemiyle **gerçekleşen** ve **gerçekleşmemiş K/Z**, temettü toplamı, **bugünkü K/Z** (canlı günlük değişimden), toplam getiri; kapanmış pozisyonlar ayrı listede.
+- **TL / USD görünüm:** BIST TL, kripto ve emtia USD, dünya hisseleri kendi para biriminde; bugünkü kurla çevrilir (USD/TRY Binance'ten canlı, diğerleri TradingView).
+- **Dağılım grafiği** (sembol / piyasa / para birimi) ve **portföy değeri eğrisi** (işlemlerden ve günlük kapanışlardan geriye doğru, yatırılan sermaye çizgisiyle).
+- Fiyat artık canlı fiyattan geliyor: BIST hisseleri web'de de portföyde görünüyor (önceden grafik geçmişi olmayan semboller listeye hiç girmiyordu).
+- **CSV indir / yükle** (virgüllü ondalık ve Türkçe başlıklar okunur); işlemler yedekleme/eşitlemeye dahil; eski pozisyonlar ilk açılışta alış işlemine çevrilir.
+
 ## v5.8 — Borsa araçları, hisse özeti, BIST alarmları
 
 - **Borsalar:** hazır listeler (yükselenler, düşenler, işlem hacmi, hacim patlaması, bugün 52 hafta zirvesi, teknik: güçlü al), **sektör performansı** (piyasa değeriyle ağırlıklı günlük değişim; sektöre dokununca liste süzülür), **teknik görünüm** (güçlü al … güçlü sat) ve **F/K** sütunları, Türkçe sektör adları.
