@@ -3132,7 +3132,7 @@ const SPRE=[
  ['Defter değerinin altında (PD/DD < 1, kârlı)',[{l:'price_book_ratio',op:'in_range',r:[0,1]},{l:'price_earnings_ttm',op:'greater',r:0}]],
  ['Güçlü teknik + ilgi artışı',[{l:'Recommend.All',op:'greater',r:.5},{l:'relative_volume_10d_calc',op:'greater',r:1.5}]],
  ['Güçlü trend (ADX > 25, fiyat EMA20 üstünde)',[{l:'ADX',op:'greater',r:25},{l:'close',op:'greater',r:'EMA20'},{l:'EMA20',op:'greater',r:'EMA50'}]]];
-const SC2={tab:(()=>{try{return localStorage.getItem('nc_sctab')||'srv'}catch(e){return'srv'}})(),m:'turkey',rules:JSON.parse(JSON.stringify(SPRE[0][1])),sort:'Value.Traded',dir:'desc',n:50,rows:[],tot:0,busy:0,err:'',t:0,pre:0,
+const SC2={tab:(()=>{try{return localStorage.getItem('nc_sctab')||'srv'}catch(e){return'srv'}})(),m:'turkey',rules:JSON.parse(JSON.stringify(SPRE[8][1])),sort:'Value.Traded',dir:'desc',n:50,rows:[],tot:0,busy:0,err:'',t:0,pre:0,
   saved:(()=>{try{const a=JSON.parse(localStorage.getItem('nc_scans')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}})(),seen:(()=>{try{return JSON.parse(localStorage.getItem('nc_scseen')||'{}')||{}}catch(e){return{}}})()};
 const svScans=()=>{try{localStorage.setItem('nc_scans',JSON.stringify(SC2.saved));localStorage.setItem('nc_scseen',JSON.stringify(SC2.seen))}catch(e){}};
 function scRuleOk(r){if(!r||!SFL[r.l]||!SOPL[r.op])return false;if(/range/.test(r.op))return Array.isArray(r.r)&&r.r.length==2&&r.r.every(isFinite);if(typeof r.r=='string')return!!SFL[r.r];return isFinite(r.r)}

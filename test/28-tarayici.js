@@ -14,7 +14,8 @@ async function mock(c, st, rowsFn) {
   await p.evaluate(() => { localStorage.removeItem('nc_sctab'); SC2.tab = 'srv'; setView('scanner'); }); await p.waitForTimeout(1200);
   title('Sunucu taraması');
   const last = () => st.filter(x => x.b.columns && x.b.columns.includes('RSI') && !x.b.symbols).pop();
-  ok('açılışta hazır tarama (aşırı satım + SMA200 üstü) BIST\'te çalışıyor', (() => { const x = last(); return x && /turkey/.test(x.u) && x.b.filter.some(f => f.left === 'RSI' && f.operation === 'less' && f.right === 30) && x.b.filter.some(f => f.left === 'close' && f.operation === 'greater' && f.right === 'SMA200') && x.b.filter.some(f => f.left === 'is_primary'); })(), JSON.stringify(last() && last().b.filter));
+  ok('açılışta hazır tarama (güçlü teknik + ilgi artışı) BIST\'te çalışıyor', (() => { const x = last(); return x && /turkey/.test(x.u) && x.b.filter.some(f => f.left === 'Recommend.All' && f.operation === 'greater' && f.right === 0.5) && x.b.filter.some(f => f.left === 'relative_volume_10d_calc') && x.b.filter.some(f => f.left === 'is_primary'); })(), JSON.stringify(last() && last().b.filter));
+  await p.selectOption('#scp', '0'); await p.waitForTimeout(600);
   ok('sonuç tablosu: 3 eşleşme, RSI, göreli hacim, teknik ve koşuldaki gösterge (SMA 200) sütunu', await p.evaluate(() => { const t = q('#scres').textContent; return document.querySelectorAll('#scres tbody tr').length === 3 && /3 eşleşme/.test(q('#scst').textContent) && /SMA 200/.test(t) && /Güçlü al/.test(t) && /2\.40×/.test(t); }));
   await p.selectOption('#scp', '1'); await p.waitForTimeout(600);
   ok('hazır tarama seçilince kurallar yükleniyor ve tarıyor (MACD yukarı kesti + işlem hacmi)', (() => { const x = last(); return x.b.filter.some(f => f.left === 'MACD.macd' && f.operation === 'crosses_above' && f.right === 'MACD.signal') && x.b.filter.some(f => f.left === 'Value.Traded' && f.right === 1e7); })());
