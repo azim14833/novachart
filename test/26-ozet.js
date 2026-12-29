@@ -32,7 +32,7 @@ async function mock(c, st) {
   await p.evaluate(() => { setView('chart'); load('THYAO', 3); }); await p.waitForTimeout(2500);
   const ti = await p.evaluate(() => ({ vis: !q('.tipnl').hidden, t: q('#tip').textContent, sum: q('.tipnl summary').textContent }));
   ok('BIST hissesi açıkken yan panelde "THYAO özeti"', ti.vis && /THYAO özeti/.test(ti.sum), JSON.stringify(ti).slice(0, 200));
-  ok('performans (1 hafta…1 yıl), 52 hafta aralığı, teknik, RSI, F/K, piyasa değeri, sektör', ['1 hafta', '1 ay', '3 ay', '6 ay', 'yıl başı', '1 yıl', '52 hafta', 'Teknik', 'Al', 'RSI', 'F/K', 'Piyasa değeri', 'Ulaştırma', '+25.3%', '-1.1%'].every(s => ti.t.includes(s)), ti.t.slice(0, 300));
+  ok('performans (1 hafta…1 yıl), 52 hafta aralığı, teknik, RSI, F/K, piyasa değeri, sektör', ['1 hafta', '1 ay', '3 ay', '6 ay', 'yıl başı', '1 yıl', '52 hafta', 'Teknik', 'Al', 'RSI', 'F/K', 'Piyasa değeri', '≈ $460.0 Mr', 'Ulaştırma', '+25.3%', '-1.1%'].every(s => ti.t.includes(s)), ti.t.slice(0, 300));
   await p.evaluate(() => { load('BTCUSD', 3); }); await p.waitForTimeout(1800);
   ok('kriptoda (Binance) özet kartı gizli', await p.evaluate(() => q('.tipnl').hidden));
   await p.evaluate(() => { RO.on = 1; load('GARAN', 3); }); await p.waitForTimeout(2200);

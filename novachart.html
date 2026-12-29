@@ -2944,7 +2944,7 @@ function tiHtml(k,d,compact){if(!d)return'<p class="note">Özet yükleniyor…</
   ${rsi!=null?`<span>RSI (14)</span><b>${(+rsi).toFixed(0)} <small class="note">${rsiT}</small></b>`:''}
   ${d.price_earnings_ttm>0?`<span>F/K</span><b>${(+d.price_earnings_ttm).toFixed(1)}</b>`:''}
   ${d.dividend_yield_recent>0?`<span>Temettü verimi</span><b>%${(+d.dividend_yield_recent).toFixed(2)}</b>`:''}
-  ${!compact&&d.market_cap_basic>0?`<span>Piyasa değeri</span><b>${fmtBig(d.market_cap_basic)} ${esc(d.currency||'')}</b>`:''}
+  ${!compact&&d.market_cap_basic>0?`<span>Piyasa değeri</span><b>≈ $${fmtBig(d.market_cap_basic)}</b>`:''}
   ${!compact&&d.relative_volume_10d_calc>0?`<span>Göreli hacim</span><b>${(+d.relative_volume_10d_calc).toFixed(2)}×</b>`:''}
   ${!compact&&d.sector?`<span>Sektör</span><b>${esc(secTr(d.sector))}</b>`:''}</div>
   <p class="note">TradingView özeti${d.update_mode?' · '+tvDelay(d.update_mode):''}. Yatırım tavsiyesi değildir.</p>`}
