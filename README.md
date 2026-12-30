@@ -155,6 +155,15 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.6 — Profesyonel düzen ve hata düzeltmeleri
+
+- Kripto, takvim, haberler, alarmlar, günlük ve çoklu grafik sayfalarına başlık ve açıklama.
+- Alarm sayfası yeniden düzenlendi (anahtar görünümlü seçenekler, bölümler).
+- Kenar çubuğunda "Yenilikler ve hakkında": sürüm geçmişi, veri kaynakları, yasal uyarı, APK bağlantısı.
+- Düzeltmeler: çizim listesi başka sayfalarda açık kalıyordu; BIST "gerçek grafik yok" kartında performans kutuları ve 52 hafta işareti taşıyordu; piyasa özet kartları dar ekranda tek başına alt satıra düşüyordu; telefonda sembol seçici kesiliyordu; günlükte işlem yokken "−0" görünüyordu; kripto ısı haritasında sabit paralar (USDC vb.) vardı; takvim yüklenemeyince açıklama tekrarlanıyordu.
+- Takvim, depoda `takvim` dalı varsa oradan da okunabilir (web'de ForexFactory doğrudan okunamıyor).
+- Paylaşım önizlemesi (Open Graph) ve sekme simgesi.
+
 ## v6.5 — Isı haritası ve sanal işlem hesabı
 
 - **Piyasa ısı haritası** (Piyasalar › Borsalar › Isı haritası): BIST ve 20 dünya borsasının en büyük şirketleri sektörlere göre gruplu; kutu büyüklüğü piyasa değeri, renk gün/hafta/ay/yılbaşı değişimi. Sektör başlığı süzer, kutu grafiği açar.

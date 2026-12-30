@@ -9,7 +9,7 @@ const FILES = {
 (async () => {
   const b = await chromium.launch(); const errs = [];
   const ctx = async (opt = {}) => { const c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...opt }); await block(c); const hits = [];
-    await c.route('https://raw.githubusercontent.com/**', r => { const f = decodeURIComponent(r.request().url().split('/veri/')[1].split('?')[0]); hits.push(f); const d = FILES[f]; return d ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(d) }) : r.fulfill({ status: 404, body: '404' }) }); return { c, hits } };
+    await c.route('https://raw.githubusercontent.com/**', r => { const u = r.request().url(); if (!u.includes('/veri/')) return r.fulfill({ status: 404, body: '404' }); const f = decodeURIComponent(u.split('/veri/')[1].split('?')[0]); hits.push(f); const d = FILES[f]; return d ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(d) }) : r.fulfill({ status: 404, body: '404' }) }); return { c, hits } };
   const { c, hits } = await ctx(); const p = await c.newPage(); p.setDefaultTimeout(9000); p.on('pageerror', e => errs.push(e.message)); await p.goto(APP); await p.waitForTimeout(3500);
   title('Veri deposu');
   ok('açılışta index.json okunuyor, sembol listesi kuruluyor', hits.includes('index.json') && await p.evaluate(() => GH.set && GH.set.has('THYAO.IS') && GH.set.size === 2), hits.join());
