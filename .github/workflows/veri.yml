@@ -1,0 +1,27 @@
+name: Veri (BIST ve endeks geçmişi)
+on:
+  schedule:
+    - cron: '40 9 * * 1-5'   # 12:40 İstanbul
+    - cron: '25 15 * * 1-5'  # 18:25 İstanbul, kapanış sonrası
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/veri.py', '.github/workflows/veri.yml']
+permissions:
+  contents: write
+concurrency: { group: veri, cancel-in-progress: true }
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: İndir
+        run: python3 tools/veri.py out
+      - name: veri dalına yükle
+        run: |
+          cd out
+          git init -q -b veri
+          git add -A
+          git -c user.name=novachart-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "veri $(date -u +%FT%H:%MZ)"
+          git push -fq "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" veri
