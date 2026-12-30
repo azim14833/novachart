@@ -155,6 +155,12 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.3 — Web sürümünde BIST ve endeks geçmişi
+
+- GitHub Actions iş günlerinde 12:40 ve 18:25'te (İstanbul) tüm BIST hisseleri ve dünya endekslerinin Yahoo Finance günlük (5 yıl) ve saatlik (3 ay) mumlarını indirip depodaki `veri` dalına yazar (`tools/veri.py`, `.github/workflows/veri.yml`).
+- Web sürümü BIST ve endeks grafiklerini, karşılaştırmayı ve göstergeleri bu gerçek geçmişle çizer. Canlı fiyat TradingView'den (15 dk gecikmeli) gelmeye devam eder; dakikalık zaman dilimleri yalnız telefon uygulamasında.
+- Telefon uygulaması yerel Yahoo bağlantısını kullanmaya devam eder.
+
 ## v6.2 — Karşılaştırma ve çoklu grafik
 
 - Çoklu grafik sekmesinde yeni **Karşılaştırma**: 6 sembole kadar normalize performans (1A, 3A, 6A, YB, 1Y, 3Y, 5Y), göreli güç (ilk sembole göre), fareyle/dokunarak tarih bazlı değer.
