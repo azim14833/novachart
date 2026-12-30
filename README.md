@@ -155,6 +155,11 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.5 — Isı haritası ve sanal işlem hesabı
+
+- **Piyasa ısı haritası** (Piyasalar › Borsalar › Isı haritası): BIST ve 20 dünya borsasının en büyük şirketleri sektörlere göre gruplu; kutu büyüklüğü piyasa değeri, renk gün/hafta/ay/yılbaşı değişimi. Sektör başlığı süzer, kutu grafiği açar.
+- **Sanal hesap** (Portföy › Sanal hesap): TL bazlı deneme hesabı; piyasa, limit ve stop emirleri, yabancı semboller anlık kurla, %0,1 komisyon, pozisyonlar, açık/gerçekleşen K/Z, hesap eğrisi, işlem geçmişi, sıfırlama. Gerçekleşen emirler gelen kutusuna düşer. Emirler yalnız uygulama açıkken denetlenir; kayma ve seans dışı dikkate alınmaz.
+
 ## v6.3 — Web sürümünde BIST ve endeks geçmişi (hazır, veri bekliyor)
 
 - Web sürümü, depodaki `veri` dalında BIST/endeks mum dosyaları varsa grafik, karşılaştırma ve göstergeleri bu gerçek geçmişle çizer; yoksa eski davranış sürer.
