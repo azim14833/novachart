@@ -1,0 +1,26 @@
+name: Ekonomik takvim
+on:
+  schedule:
+    - cron: '7 */6 * * *'   # 6 saatte bir
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/takvim.py', '.github/workflows/takvim.yml']
+permissions:
+  contents: write
+concurrency: { group: takvim, cancel-in-progress: true }
+jobs:
+  takvim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: İndir
+        run: python3 tools/takvim.py out
+      - name: takvim dalına yükle
+        run: |
+          cd out
+          git init -q -b takvim
+          git add -A
+          git -c user.name=novachart-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "takvim $(date -u +%FT%H:%MZ)"
+          git push -fq "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" takvim
