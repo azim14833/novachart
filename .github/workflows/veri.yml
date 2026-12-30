@@ -1,12 +1,8 @@
 name: Veri (BIST ve endeks geçmişi)
+# Zamanlama kapalı: Yahoo Finance GitHub sunucularından gelen istekleri reddediyor (HTTP 429).
+# Yalnız elle çalıştırılabilir (Actions > Veri > Run workflow).
 on:
-  schedule:
-    - cron: '40 9 * * 1-5'   # 12:40 İstanbul
-    - cron: '25 15 * * 1-5'  # 18:25 İstanbul, kapanış sonrası
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/veri.py', '.github/workflows/veri.yml']
 permissions:
   contents: write
 concurrency: { group: veri, cancel-in-progress: true }
