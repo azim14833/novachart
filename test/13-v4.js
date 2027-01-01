@@ -18,7 +18,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
 
   title('Yeni arayüz');
   await p.evaluate(() => setView('chart')); await p.waitForTimeout(400);
-  ok('yan menüde 13 giriş (12 sekme + Kod) ikonlu', await p.evaluate(() => [...document.querySelectorAll('.sidenav #nav button')].filter(b => getComputedStyle(b).display !== 'none').length === 13));
+  ok('yan menüde 14 giriş (13 sekme + Kod) ikonlu', await p.evaluate(() => [...document.querySelectorAll('.sidenav #nav button')].filter(b => getComputedStyle(b).display !== 'none').length === 14));
   ok('kayan fiyat şeridi tüm sembolleri iki kez içeriyor', await p.evaluate(() => document.querySelectorAll('#tapet .tp').length === Object.keys(SYM).length * 2));
   await p.click('#tapet .tp[data-s="ETHUSD"] >> nth=0', { force: true }); await p.waitForTimeout(300);
   ok('şeritten tıklama grafiği açıyor', await p.evaluate(() => S.view === 'chart' && S.sym === 'ETHUSD'));

@@ -155,6 +155,13 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v7.0 — Tahmin defteri
+
+- Yeni **Tahminler** sayfası: grafiğini açtığınız, izleme listenizdeki ve portföyünüzdeki her sembol otomatik izlenir. Her gün 7 günlük tahmin (AL/SAT/Nötr, skor, hedef, stop) kaydedilir; 7 gün sonra gerçek fiyatla doğru/yanlış ölçülür.
+- Güven yüzdesi yalnız bu cihazda ölçülen sonuçlardan (tahmin gücü aralığı ve piyasaya göre, en az 15 sonuç); yoksa "ölçülüyor". Sembol bazında isabet, sonucu ölçülen tahminler listesi.
+- Her gün gelen kutusuna inceleme özeti; etken ağırlıkları v6.9'daki korumalı öğrenmeyle güncellenir.
+- Gerçek geçmişi olmayan sembollerde simüle veriyle tahmin verilmez. Tahminler model çıktısıdır, yatırım tavsiyesi değildir.
+
 ## v6.9 — Otomatik öğrenme ve web'de BIST geçmişi
 
 - **Otomatik öğrenme** (Sinyaller sayfası): her gün gerçek verisi olan sembollerin sinyal skoru ve etken değerleri kaydedilir; 7 takvim günü sonra gerçek fiyatla sonuç ölçülür. 40 sonuç birikince etken ağırlıkları, ayrılmış doğrulama verisinde isabeti en az 1 puan artırıyorsa güncellenir (günde bir kez, adım %30 ile sınırlı); artırmıyorsa eskisi kalır. Genel/BIST/kripto isabeti, ağırlıklar ve güncelleme geçmişi kartta; kayıtlar CSV indirilebilir. Bu cihazda, uygulama açıkken çalışır.
