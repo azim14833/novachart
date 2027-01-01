@@ -23,7 +23,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
   ok('takvim yüklenemezse açıklayıcı kart ve kaynağa bağlantı', await p.evaluate(() => !!q('#cal .calx a[href*="forexfactory.com"]') && (q('#cal').innerText.match(/izin vermiyor/g) || []).length === 1));
   title('Yenilikler ve hakkında');
   await p.click('#abtn'); await p.waitForTimeout(200);
-  ok('kenar çubuğundan açılıyor: sürüm, yenilikler, veri kaynakları, yasal uyarı', await p.evaluate(() => { const d = q('#about'); return d.open && /NovaChart 6\.7/.test(d.textContent) && d.querySelectorAll('.abl li').length >= 8 && /Yasal uyarı/.test(d.textContent) && /yatırım tavsiyesi değildir/i.test(d.textContent) }));
+  ok('kenar çubuğundan açılıyor: sürüm, yenilikler, veri kaynakları, yasal uyarı', await p.evaluate(() => { const d = q('#about'); return d.open && /NovaChart 6\.8/.test(d.textContent) && d.querySelectorAll('.abl li').length >= 8 && /Yasal uyarı/.test(d.textContent) && /yatırım tavsiyesi değildir/i.test(d.textContent) }));
   await p.click('#about [data-abx]'); ok('kapatılıyor', await p.evaluate(() => !q('#about').open));
   ok('paylaşım önizlemesi ve sekme simgesi bilgileri', await p.evaluate(() => !!document.querySelector('link[rel=icon]') && !!document.querySelector('meta[property="og:title"]') && !!document.querySelector('meta[property="og:image"]')));
   title('Takvim veri deposu');

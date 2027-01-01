@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovaChart – Kripto, Borsa İstanbul ve dünya piyasaları için grafik terminali</title>
+<meta name="description" content="NovaChart: kripto, Borsa İstanbul ve dünya borsaları için ücretsiz grafik, sinyal, tarama, portföy ve alarm terminali. Web'de ve Android'de.">
+<meta name="theme-color" content="#0b1119">
+<meta property="og:title" content="NovaChart – Grafik terminali">
+<meta property="og:description" content="Kripto, Borsa İstanbul ve dünya borsaları için grafik, sinyal, tarama, portföy ve alarm terminali.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://azim14833.github.io/novachart/screenshot-masaustu.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+// Kısayoldan (#grafik gibi) ya da kurulu uygulamadan gelenleri doğrudan terminale gönder
+(function(){try{var q=location.search,h=location.hash,st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(!/tanitim/.test(q)&&(h.length>1||st))location.replace('app.html'+h)}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1119;--pn:#101823;--p2:#151f2c;--ln:#1d2838;--ln2:#2a384c;--tx:#e6ebf2;--mu:#8793a5;--mu2:#aeb8c7;--ac:#e9a83a;--acTx:#15110a;--up:#1fb57f;--dn:#e5484d;--lk:#6fa0ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Geist",-apple-system,"Segoe UI",system-ui,sans-serif;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--lk);outline-offset:2px;border-radius:4px}
+/* üst çubuk */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.brand i{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-style:normal;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mu2)}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--tx)}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;border:1px solid var(--ln2);background:var(--p2);font:600 14px/1 inherit;text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--tx)}
+.btn:hover{border-color:var(--mu)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acTx)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.lg{height:48px;padding:0 22px;font-size:15px}
+/* giriş */
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--ln)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+h1{font-size:clamp(38px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:650;margin:0 0 22px;max-width:14ch}
+.lead{font-size:18px;color:var(--mu2);max-width:46ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fine{font-size:13px;color:var(--mu);margin-top:16px}
+/* canlı tahta: sayfanın tek gösterişli öğesi */
+.board{background:var(--pn);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.board header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mu)}
+.board header b{color:var(--tx);font-weight:600;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 60%,transparent);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 88px;align-items:baseline;gap:12px;padding:15px 18px;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:600;font-size:15px}.row .n small{display:block;color:var(--mu);font-weight:400;font-size:12.5px;margin-top:1px}
+.row .p{text-align:right;font-size:24px;font-weight:600;letter-spacing:-.02em;transition:color .6s}
+.row .c{text-align:right;font-size:14px;font-weight:600}
+.u{color:var(--up)}.d{color:var(--dn)}
+.row .p.fu{color:var(--up);transition:none}.row .p.fd{color:var(--dn);transition:none}
+.board footer{padding:10px 18px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln);background:var(--bg)}
+/* ekran görüntüsü */
+.shot{padding:64px 0 24px}
+.shot figure{margin:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--pn)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--mu);padding:12px 16px;border-top:1px solid var(--ln)}
+/* bölümler */
+section.s{padding:72px 0;border-bottom:1px solid var(--ln)}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.025em;line-height:1.15;margin:0 0 14px;font-weight:650;max-width:22ch}
+.sub{color:var(--mu2);max-width:60ch;margin:0 0 40px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+.feat div{padding:26px 24px 28px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.feat h3{font-size:17px;margin:0 0 8px;letter-spacing:-.01em;font-weight:600}
+.feat p{margin:0;color:var(--mu2);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:500;font-size:13px}
+td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--p2);border:1px solid var(--ln2)}
+.tag.ok{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,var(--ln2))}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
+.app ul{margin:0 0 28px;padding-left:20px;color:var(--mu2)}
+.app ul li{margin:6px 0}
+.phone{border:1px solid var(--ln);border-radius:22px;overflow:hidden;max-width:300px;justify-self:end;background:var(--pn)}
+.phone img{display:block;width:100%;height:auto}
+footer.f{padding:40px 0 56px;color:var(--mu);font-size:14px}
+footer.f .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px}
+footer.f p{margin:0 0 8px;max-width:70ch}
+footer.f nav{display:flex;gap:18px;align-items:flex-start}
+@media(max-width:900px){.hero .wrap,.app{grid-template-columns:1fr}.phone{justify-self:start}.feat{grid-template-columns:1fr 1fr}.nav ul{display:none}}
+@media(max-width:600px){.wrap{padding:0 18px}.hero{padding:44px 0 40px}.feat{grid-template-columns:1fr}.row .p{font-size:20px}.row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 74px;padding:13px 14px}footer.f .wrap{grid-template-columns:1fr}.nav .btn:not(.pri){display:none}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="./?tanitim" aria-label="NovaChart ana sayfa"><i aria-hidden="true">✦</i>NovaChart</a>
+ <ul><li><a href="#ozellikler">Özellikler</a></li><li><a href="#veri">Veri kaynakları</a></li><li><a href="#android">Android</a></li></ul>
+ <span class="sp"></span>
+ <a class="btn" href="NovaChart.apk">APK indir</a>
+ <a class="btn pri" href="app.html">Terminali aç</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Kripto, Borsa İstanbul ve dünya piyasaları tek terminalde.</h1>
+  <p class="lead">Grafik ve göstergeler, sinyaller, hisse tarayıcı, portföy ve alarmlar. Tarayıcıda kurulum gerektirmeden çalışır; Android uygulaması kapalıyken de alarm gönderir.</p>
+  <div class="cta"><a class="btn pri lg" href="app.html">Terminali aç</a><a class="btn lg" href="NovaChart.apk">Android uygulamasını indir</a></div>
+  <p class="fine">Ücretsiz. Hesap açmanız gerekmez; verileriniz cihazınızda kalır.</p>
+ </div>
+ <div class="board" aria-live="off">
+  <header><b>Şu an piyasalar</b><span class="live" id="lv"><i></i>bağlanıyor</span></header>
+  <div id="rows"></div>
+  <footer id="bf">Kripto Binance'ten anlık; BIST ve endeksler TradingView verisinden, çoğunlukla 15 dk gecikmeli.</footer>
+ </div>
+</div></section>
+
+<div class="shot"><div class="wrap">
+ <figure><img src="screenshot-masaustu.png" width="1280" height="800" alt="NovaChart terminali: piyasa özeti, izleme kartları ve en çok yükselen/düşen listesi"><figcaption>Piyasalar sayfası. Görüntüdeki fiyatlar örnektir.</figcaption></figure>
+</div></div>
+
+<section class="s" id="ozellikler"><div class="wrap">
+ <h2>İşlem öncesi bakacağınız her şey aynı yerde</h2>
+ <p class="sub">Bir sembolü aratın; grafiği, sinyali, şirket özeti ve haberi tek ekranda görün. Beğendiğinizi alarma, portföye ya da sanal hesaba ekleyin.</p>
+ <div class="feat">
+  <div><h3>Grafik ve göstergeler</h3><p>Mum, çizgi ve Heikin Ashi; SMA, EMA, Bollinger, VWAP, Supertrend, Ichimoku ve daha fazlası. Çizim araçları, çoklu grafik ve NovaScript ile kendi göstergeniz.</p></div>
+  <div><h3>Sinyaller ve tahmin</h3><p>Her sembol için teknik skor, giriş, stop ve hedef. Olasılık konisi geçmişteki isabetiyle birlikte gösterilir; kesin tahmin iddiası yoktur.</p></div>
+  <div><h3>Hisse tarayıcı</h3><p>BIST ve 20 dünya borsasında kural tabanlı tarama: RSI, MACD, hacim patlaması, 52 hafta zirvesi, sektör ve piyasa değeri.</p></div>
+  <div><h3>Portföy ve sanal hesap</h3><p>Alış-satış defteri, ortalama maliyet, gerçekleşen ve açık kâr/zarar. Gerçek para kullanmadan piyasa, limit ve stop emirleriyle deneme.</p></div>
+  <div><h3>Alarmlar ve bildirimler</h3><p>Fiyat, RSI, yüzde değişim ve sinyal alarmları; büyük hareket ve 52 hafta uyarıları tek gelen kutusunda. Android'de uygulama kapalıyken de bildirim.</p></div>
+  <div><h3>Isı haritası ve karşılaştırma</h3><p>Sektöre göre gruplu piyasa haritası; altı sembolü yüzde değişim, oynaklık, düşüş ve korelasyonla yan yana karşılaştırma.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="veri"><div class="wrap">
+ <h2>Verinin nereden geldiğini her zaman bilirsiniz</h2>
+ <p class="sub">NovaChart gecikmeli veriyi canlı gibi göstermez. Her fiyatın yanında kaynağı ve gecikmesi yazar.</p>
+ <table>
+  <thead><tr><th>Piyasa</th><th>Kaynak</th><th>Gecikme</th></tr></thead>
+  <tbody>
+   <tr><td>Kripto</td><td>Binance spot ve vadeli</td><td><span class="tag ok">Anlık</span></td></tr>
+   <tr><td>Borsa İstanbul</td><td>TradingView tarayıcı verisi; grafik geçmişi Android uygulamasında</td><td><span class="tag">15 dk</span></td></tr>
+   <tr><td>ABD ve dünya borsaları</td><td>TradingView tarayıcı verisi; ABD hisseleri için Binance vadeli</td><td><span class="tag">Borsaya göre</span></td></tr>
+   <tr><td>Altın, gümüş, petrol</td><td>Binance vadeli sözleşmeleri (dayanak varlığa çok yakın); gram altın kurla hesaplanır</td><td><span class="tag ok">Anlık</span></td></tr>
+   <tr><td>Ekonomik takvim</td><td>ForexFactory haftalık akışı</td><td><span class="tag">6 saatte bir</span></td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section class="s" id="android"><div class="wrap app">
+ <div>
+  <h2>Android uygulaması</h2>
+  <p class="sub" style="margin-bottom:20px">Web sürümündeki her şeye ek olarak:</p>
+  <ul><li>Uygulama kapalıyken fiyat ve yüzde değişim alarmları</li><li>Ana ekran aracı: seçtiğiniz sembollerin fiyatı</li><li>Borsa İstanbul için grafik geçmişi</li><li>Bildirimler sistem bildirimi olarak</li></ul>
+  <a class="btn pri lg" href="NovaChart.apk">APK indir</a>
+  <p class="fine">Android 8.0 ve üzeri. Play Store dışından kurulum için telefonda bilinmeyen kaynaklara izin vermeniz gerekir.</p>
+ </div>
+ <div class="phone"><img src="screenshot-telefon.png" width="390" height="844" alt="NovaChart Android uygulamasında grafik ekranı" loading="lazy"></div>
+</div></section>
+</main>
+
+<footer class="f"><div class="wrap">
+ <div><p><b style="color:var(--tx)">NovaChart</b> bir bilgi ve analiz aracıdır; yatırım tavsiyesi değildir. Sinyaller ve tahminler geçmiş veriye dayanır ve geleceği garanti etmez. Veriler gecikmeli, eksik ya da hatalı olabilir.</p><p id="ver"></p></div>
+ <nav><a href="app.html">Terminal</a><a href="NovaChart.apk">APK</a><a href="https://github.com/azim14833/novachart" rel="noopener">GitHub</a></nav>
+</div></footer>
+
+<script>
+// Canlı tahta: kripto Binance WebSocket, diğerleri TradingView tarayıcı (20 sn)
+const SY=[{k:'BTCUSDT',n:'Bitcoin',s:'BTC/USDT',src:'bn'},{k:'ETHUSDT',n:'Ethereum',s:'ETH/USDT',src:'bn'},{k:'BIST:XU100',n:'BIST 100',s:'Borsa İstanbul',src:'tv',dp:2},{k:'BIST:THYAO',n:'Türk Hava Yolları',s:'THYAO',src:'tv',dp:2},{k:'OANDA:XAUUSD',n:'Altın',s:'XAU/USD',src:'tv',dp:2},{k:'SP:SPX',n:'S&P 500',s:'ABD',src:'tv',dp:2}];
+const $=s=>document.querySelector(s),nf=(v,dp)=>v==null?'—':v.toLocaleString('tr-TR',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+$('#rows').innerHTML=SY.map((o,i)=>`<div class="row" id="r${i}"><div class="n">${o.n}<small>${o.s}</small></div><div class="p">—</div><div class="c">—</div></div>`).join('');
+const last={};
+function put(i,p,c){const o=SY[i],r=$('#r'+i);if(!r||!(p>0))return;const dp=o.dp!=null?o.dp:(p>=1000?1:p>=1?2:4),pe=r.querySelector('.p'),ce=r.querySelector('.c');
+ if(last[i]!=null&&p!==last[i]){pe.classList.remove('fu','fd');void pe.offsetWidth;pe.classList.add(p>last[i]?'fu':'fd');setTimeout(()=>pe.classList.remove('fu','fd'),50)}last[i]=p;
+ pe.textContent=nf(p,dp);ce.textContent=(c>=0?'+':'')+nf(c,2)+'%';ce.className='c '+(c>=0?'u':'d')}
+let okBn=0,okTv=0;function st(){const l=$('#lv');l.lastChild.textContent=okBn||okTv?'canlı':'bağlanıyor';if(!okBn&&!okTv)return}
+function ws(){try{const w=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@miniTicker/ethusdt@miniTicker');
+ w.onmessage=e=>{const d=JSON.parse(e.data).data;const i=SY.findIndex(o=>o.k==d.s);if(i<0)return;const c=+d.c,o=+d.o;put(i,c,(c/o-1)*100);okBn=1;st()};w.onclose=()=>setTimeout(ws,5000)}catch(e){}}
+async function tv(){try{const r=await fetch('https://scanner.tradingview.com/global/scan',{method:'POST',body:JSON.stringify({symbols:{tickers:SY.filter(o=>o.src=='tv').map(o=>o.k)},columns:['close','change']})});
+ const j=await r.json();(j.data||[]).forEach(x=>{const i=SY.findIndex(o=>o.k==x.s);if(i>=0)put(i,+x.d[0],+x.d[1])});okTv=1;st()}catch(e){}}
+ws();tv();setInterval(()=>{if(!document.hidden)tv()},20000);
+$('#ver').textContent='Sürüm 6.8, Ocak 2027';
+</script>
+</body>
+</html>

@@ -4,27 +4,27 @@
   "description": "Grafikler, göstergeler, portföy, alarmlar ve canlı piyasa verisi: tek dosyalık trading terminali.",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": ".",
+  "start_url": "app.html",
   "scope": ".",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "categories": ["finance", "business", "productivity"],
-  "background_color": "#0a0d13",
-  "theme_color": "#0a0d13",
+  "background_color": "#0b1119",
+  "theme_color": "#0b1119",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "screenshot-telefon.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Grafik terminali — mumlar, göstergeler, altın tema" },
-    { "src": "screenshot-masaustu.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Piyasalar görünümü ve izleme listesi" }
+    { "src": "screenshot-telefon.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Grafik ekranı: mumlar, göstergeler, olasılık konisi" },
+    { "src": "screenshot-masaustu.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Piyasalar sayfası: özet, izleme kartları, en çok yükselen ve düşenler" }
   ],
   "shortcuts": [
-    { "name": "Grafik", "short_name": "Grafik", "url": ".#chart", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Portföy", "short_name": "Portföy", "url": ".#portfolio", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Alarmlar", "short_name": "Alarmlar", "url": ".#alerts", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Tarayıcı", "short_name": "Tara", "url": ".#scanner", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    { "name": "Grafik", "short_name": "Grafik", "url": "app.html#chart", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Portföy", "short_name": "Portföy", "url": "app.html#portfolio", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Alarmlar", "short_name": "Alarmlar", "url": "app.html#alerts", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tarayıcı", "short_name": "Tara", "url": "app.html#scanner", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -155,6 +155,12 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.8 — Tanıtım sayfası
+
+- Site adresi artık tanıtım sayfası: ne olduğu, canlı piyasa tahtası (Binance anlık, BIST/endeksler TradingView), özellikler, veri kaynakları ve gecikmeleri, Android bölümü, yasal uyarı.
+- Terminal: **https://azim14833.github.io/novachart/app.html** (eski `novachart.html` de çalışır). `#chart` gibi kısayollu eski bağlantılar ve kurulu uygulama doğrudan terminale gider.
+- Yeni ekran görüntüleri; terminaldeki "Yenilikler ve hakkında" penceresinden tanıtım sayfasına bağlantı.
+
 ## v6.7 — Yeni görsel dil
 
 - Yazı: Geist (arayüz ve rakamlar, eşit genişlikli rakamlar); grafik ekseni ve kod için Geist Mono.
