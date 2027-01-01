@@ -79,10 +79,7 @@ def _f(x):
 
 def isy(code):
     rows, end = {}, date.today()
-    for k in range(YEARS):
-        e = end - timedelta(days=365 * k); st = e - timedelta(days=364)
-        j = http(ISY.format(code, st.strftime('%d-%m-%Y'), e.strftime('%d-%m-%Y')))
-        V = (j or {}).get('value') or []
+    def take(V):
         for r in V:
             K = {kk.upper(): vv for kk, vv in r.items()}
             t = K.get('HGDG_TARIH') or next((v for kk, v in K.items() if 'TARIH' in kk), None)
@@ -90,10 +87,17 @@ def isy(code):
             if not t or not c or c <= 0: continue
             try: dd = date(int(t[6:10]), int(t[3:5]), int(t[0:2]))
             except Exception: continue
-            ts = int(time.mktime(dd.timetuple())) + 7 * 3600
-            rows[ts] = [c, lo or c, hi or c, vol]
-        if k == 0 and not V: break
-        time.sleep(0.15)
+            rows[int(time.mktime(dd.timetuple())) + 7 * 3600] = [c, lo or c, hi or c, vol]
+    # önce tek istekle tüm aralık; kısa gelirse yıllık parçalara böl
+    st = end - timedelta(days=365 * YEARS)
+    take((http(ISY.format(code, st.strftime('%d-%m-%Y'), end.strftime('%d-%m-%Y'))) or {}).get('value') or [])
+    if len(rows) < 200 * YEARS:
+        for k in range(YEARS):
+            e = end - timedelta(days=365 * k); s0 = e - timedelta(days=364)
+            V = (http(ISY.format(code, s0.strftime('%d-%m-%Y'), e.strftime('%d-%m-%Y'))) or {}).get('value') or []
+            take(V)
+            if k == 0 and not V: break
+            time.sleep(0.2)
     out, prev = [], None
     for ts in sorted(rows):
         c, lo, hi, vol = rows[ts]; o = prev if prev else c
@@ -122,17 +126,22 @@ def one(y):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    syms = bist_list() + ['XU100.IS', 'XU030.IS', 'XBANK.IS']
+    syms = ['XU100.IS', 'XU030.IS', 'XBANK.IS'] + bist_list()  # piyasa değerine göre büyükten küçüğe
     print('sembol', len(syms), flush=True)
     t = [one_isy(y) for y in ('THYAO.IS', 'GARAN.IS')]
     print('deneme', t, STAT, flush=True)
     if not any(x[1] for x in t): sys.exit('İş Yatırım erişimi yok: ' + json.dumps(STAT))
-    idx, fail = {}, []
-    with ThreadPoolExecutor(4) as ex:
-        for n, (y, r) in enumerate(ex.map(one_isy, syms)):
-            if r: idx[y] = r
+    idx, fail, t0 = {}, [], time.time()
+    BUDGET = 80 * 60  # 80 dk sonra eldekini yayımla; kalanlar bir sonraki çalıştırmada
+    def job(y):
+        if time.time() - t0 > BUDGET: return y, 'atla'
+        return one_isy(y)
+    with ThreadPoolExecutor(3) as ex:
+        for n, (y, r) in enumerate(ex.map(job, syms)):
+            if r == 'atla': fail.append(y)
+            elif r: idx[y] = r
             else: fail.append(y)
-            if n % 50 == 0: print(n, len(syms), len(idx), STAT, flush=True)
+            if n % 50 == 0: print(n, len(syms), len(idx), STAT, int(time.time() - t0), 'sn', flush=True)
     if '--yahoo' in sys.argv:
         prime()
         for y, r in map(one, EXTRA):
