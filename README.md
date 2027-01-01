@@ -155,6 +155,14 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.7 — Yeni görsel dil
+
+- Yazı: Geist (arayüz ve rakamlar, eşit genişlikli rakamlar); grafik ekseni ve kod için Geist Mono.
+- Terminal düzeni: ince çizgiler, yarıçap hiyerarşisi (denetim 4px, panel 6px, pencere 10px), renk yıkamasız piyasa kartları.
+- Renk yalnız anlam taşır: yeşil/kırmızı fiyat yönü, kehribar marka ve birincil eylemler (Tara, Ekle, Alarm ekle…); seçili durumlar sade dolgu.
+- Büyük harfli etiketler cümle düzenine çevrildi; klavye odak çizgisi; hareket azaltma tercihine uyum; açık tema aynı sistemle.
+- Portföyde sıfır değerler artık yeşil görünmüyor.
+
 ## v6.6 — Profesyonel düzen ve hata düzeltmeleri
 
 - Kripto, takvim, haberler, alarmlar, günlük ve çoklu grafik sayfalarına başlık ve açıklama.

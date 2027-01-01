@@ -31,7 +31,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
   await p.click('#cpper [data-p="3A"]'); await p.waitForTimeout(200);
   ok('dönem değişince (3A) gün sayısı ~91', await p.evaluate(() => CP.D.days.length >= 88 && CP.D.days.length <= 93 && JSON.parse(localStorage.getItem('nc_cmp')).per === '3A'));
   await p.click('#cpper [data-p="YB"]'); await p.waitForTimeout(200);
-  ok('yılbaşından bu yana (YB) yıl başından başlıyor', await p.evaluate(() => { const d = new Date(CP.D.days[0] * 864e5); return d.getUTCFullYear() === new Date().getUTCFullYear() && d.getUTCMonth() === 0 && d.getUTCDate() <= 4 }));
+  ok('yılbaşından bu yana (YB) yıl başından başlıyor (yılın ilk günlerinde veri yoksa seri çizilmez)', await p.evaluate(() => { if (!CP.D.days.length) return new Date().getUTCMonth() === 0 && new Date().getUTCDate() <= 7 && !!q('.cpmiss'); const d = new Date(CP.D.days[0] * 864e5); return d.getUTCFullYear() === new Date().getUTCFullYear() && d.getUTCMonth() === 0 && d.getUTCDate() <= 4 }));
   await p.click('#cpper [data-p="1Y"]'); await p.click('#cpmode [data-md="ratio"]'); await p.waitForTimeout(200);
   ok('göreli güç modu: ilk sembol düz %0, düğme adında ilk sembol', await p.evaluate(() => CP.D.S[0].r.every(x => Math.abs(x) < 1e-9) && q('#cpmode [data-md="ratio"]').textContent.includes('XAUUSD')));
   await p.click('#cpmode [data-md="pct"]');

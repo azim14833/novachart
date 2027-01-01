@@ -41,7 +41,7 @@ const { chromium, APP, ok, title, summary, block } = require('./lib');
   ok('yan panel bölüm durumu hatırlanıyor', await p.evaluate(() => !document.querySelector('.pnl[data-p="bt"]').open && document.querySelector('.pnl[data-p="wl"]').open));
   await p.evaluate(() => { document.querySelector('.pnl[data-p="bt"]').open = true; });
   ok('Piyasalar: nabız kartları ve mini grafikli kutular', await p.evaluate(() => { setView('markets'); return document.querySelectorAll('.pulse>div').length === 6 && document.querySelectorAll('#v-markets .tile svg.spk').length >= 10; }));
-  ok('varsayılan tema koyu', await p.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(10, 13, 19)'));
+  ok('varsayılan tema koyu', await p.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(11, 17, 25)'));
   await p.click('#th'); ok('tema düğmesi açığa geçiyor', await p.evaluate(() => document.documentElement.dataset.theme === 'light')); await p.click('#th');
   ok('1100 px altında menü yalnız ikon', await (async () => { await p.setViewportSize({ width: 1000, height: 800 }); await p.waitForTimeout(200); return p.evaluate(() => document.querySelector('.sidenav').getBoundingClientRect().width <= 70 && document.documentElement.scrollWidth <= innerWidth + 1); })());
 
