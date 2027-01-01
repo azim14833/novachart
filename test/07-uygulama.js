@@ -64,7 +64,7 @@ const ROOT = path.resolve(__dirname, '..');
   ok('capacitor yapılandırması geçerli', cap.appId === 'com.novachart.terminal' && cap.webDir === 'www' && cap.appName === 'NovaChart');
   ok('rehber dosyası var', fs.existsSync(path.join(ROOT, 'TELEFON-UYGULAMASI.md')));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  ok('service worker v8 ve tüm varlıkları önbelleğliyor', sw.includes('novachart-v30') && sw.includes('screenshot-telefon.png') && sw.includes('index.html'));
+  ok('service worker v8 ve tüm varlıkları önbelleğliyor', sw.includes('novachart-v31') && sw.includes('screenshot-telefon.png') && sw.includes('index.html'));
 
   ok('telefon uygulaması denetiminde sayfa hatası yok', errs.length === 0, errs.join(' | '));
   await b.close(); summary('07-uygulama');
