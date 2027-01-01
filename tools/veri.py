@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""NovaChart web veri deposu: BIST hisseleri ve dünya endeksleri için Yahoo Finance
-günlük (5 yıl) ve saatlik (3 ay) mumlarını indirir, out/<SEMBOL>.json olarak yazar.
+"""NovaChart web veri deposu: BIST hisseleri ve endeksleri için günlük mumları indirir, out/<SEMBOL>.json yazar.
+Kaynak: İş Yatırım günlük hisse verisi (kapanış, en düşük, en yüksek, hacim; açılış yok: bir önceki kapanış kullanılır).
+Yahoo Finance GitHub sunucularına 429 verdiği için yalnız --yahoo ile denenir.
 GitHub Actions'ta çalışır; sonuç 'veri' dalına yüklenir ve web sürümü buradan okur.
 Yalnız standart kütüphane kullanır."""
 import json, os, re, sys, time, http.cookiejar, urllib.request, urllib.error, urllib.parse
@@ -68,6 +69,47 @@ def pack(R):
         o.append([ts] + [float(f'{x:.6g}') for x in v] + [int(vol)])
     return o
 
+from datetime import date, timedelta
+ISY = 'https://www.isyatirim.com.tr/_layouts/15/Isyatirim.Website/Common/Data.aspx/HisseTekil?hisse={}&startdate={}&enddate={}'
+YEARS = 3
+
+def _f(x):
+    try: return float(str(x).replace(',', '.'))
+    except Exception: return None
+
+def isy(code):
+    rows, end = {}, date.today()
+    for k in range(YEARS):
+        e = end - timedelta(days=365 * k); st = e - timedelta(days=364)
+        j = http(ISY.format(code, st.strftime('%d-%m-%Y'), e.strftime('%d-%m-%Y')))
+        V = (j or {}).get('value') or []
+        for r in V:
+            K = {kk.upper(): vv for kk, vv in r.items()}
+            t = K.get('HGDG_TARIH') or next((v for kk, v in K.items() if 'TARIH' in kk), None)
+            c = _f(K.get('HGDG_KAPANIS')); lo = _f(K.get('HGDG_MIN')); hi = _f(K.get('HGDG_MAX')); vol = _f(K.get('HGDG_HACIM')) or 0
+            if not t or not c or c <= 0: continue
+            try: dd = date(int(t[6:10]), int(t[3:5]), int(t[0:2]))
+            except Exception: continue
+            ts = int(time.mktime(dd.timetuple())) + 7 * 3600
+            rows[ts] = [c, lo or c, hi or c, vol]
+        if k == 0 and not V: break
+        time.sleep(0.15)
+    out, prev = [], None
+    for ts in sorted(rows):
+        c, lo, hi, vol = rows[ts]; o = prev if prev else c
+        hi = max(hi, o, c); lo = min(lo, o, c)
+        out.append([ts, float(f'{o:.6g}'), float(f'{hi:.6g}'), float(f'{lo:.6g}'), float(f'{c:.6g}'), int(vol)])
+        prev = c
+    return out
+
+def one_isy(y):
+    code = y[:-3] if y.endswith('.IS') else y
+    d = isy(code)
+    if len(d) < 30: return y, None
+    rec = {'s': y, 'cur': 'TRY', 'tz': 'Europe/Istanbul', 'u': int(time.time()), 'src': 'İş Yatırım günlük (açılış = önceki kapanış)', 'd': d, 'h': []}
+    with open(os.path.join(OUT, fname(y)), 'w') as f: json.dump(rec, f, separators=(',', ':'))
+    return y, [len(d), 0, d[-1][0]]
+
 def one(y):
     d = chart(y, '5y', '1d')
     if not d: return y, None
@@ -80,18 +122,22 @@ def one(y):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    prime()
-    syms = bist_list() + EXTRA
+    syms = bist_list() + ['XU100.IS', 'XU030.IS', 'XBANK.IS']
     print('sembol', len(syms), flush=True)
-    t = [one(y) for y in ('THYAO.IS', '^GSPC')]
+    t = [one_isy(y) for y in ('THYAO.IS', 'GARAN.IS')]
     print('deneme', t, STAT, flush=True)
-    if not any(x[1] for x in t): sys.exit('Yahoo erişimi yok: ' + json.dumps(STAT))
+    if not any(x[1] for x in t): sys.exit('İş Yatırım erişimi yok: ' + json.dumps(STAT))
     idx, fail = {}, []
     with ThreadPoolExecutor(4) as ex:
-        for n, (y, r) in enumerate(ex.map(one, syms)):
+        for n, (y, r) in enumerate(ex.map(one_isy, syms)):
             if r: idx[y] = r
             else: fail.append(y)
             if n % 50 == 0: print(n, len(syms), len(idx), STAT, flush=True)
+    if '--yahoo' in sys.argv:
+        prime()
+        for y, r in map(one, EXTRA):
+            if r: idx[y] = r
+            else: fail.append(y)
     with open(os.path.join(OUT, 'index.json'), 'w') as f:
         json.dump({'u': int(time.time()), 'n': len(idx), 's': idx, 'fail': fail}, f, separators=(',', ':'))
     print('tamam', len(idx), 'başarısız', len(fail))
