@@ -155,6 +155,11 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v6.9 — Otomatik öğrenme ve web'de BIST geçmişi
+
+- **Otomatik öğrenme** (Sinyaller sayfası): her gün gerçek verisi olan sembollerin sinyal skoru ve etken değerleri kaydedilir; 7 takvim günü sonra gerçek fiyatla sonuç ölçülür. 40 sonuç birikince etken ağırlıkları, ayrılmış doğrulama verisinde isabeti en az 1 puan artırıyorsa güncellenir (günde bir kez, adım %30 ile sınırlı); artırmıyorsa eskisi kalır. Genel/BIST/kripto isabeti, ağırlıklar ve güncelleme geçmişi kartta; kayıtlar CSV indirilebilir. Bu cihazda, uygulama açıkken çalışır.
+- **Web'de BIST günlük geçmişi**: GitHub Actions hafta içi 18:40'ta İş Yatırım'dan 3 yıllık günlük veriyi `veri` dalına yazar (açılış verilmediği için açılış = önceki kapanış). Her çalıştırma 80 dakikalık bütçeyle piyasa değeri büyükten küçüğe ilerler.
+
 ## v6.8 — Tanıtım sayfası
 
 - Site adresi artık tanıtım sayfası: ne olduğu, canlı piyasa tahtası (Binance anlık, BIST/endeksler TradingView), özellikler, veri kaynakları ve gecikmeleri, Android bölümü, yasal uyarı.
