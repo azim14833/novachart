@@ -9,7 +9,7 @@ const DB = { global: [['BIST:THYAO', ['THYAO', 'Turk Hava Yollari', 343, 0.3, 'B
   const b = await chromium.launch(); const errs = [], bodies = [];
   const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); await block(c);
   await c.route('https://scanner.tradingview.com/**', async r => { const mk = r.request().url().split('.com/')[1].split('/')[0]; let j = {}; try { j = JSON.parse(r.request().postData() || '{}') } catch (e) { } bodies.push({ mk, j });
-    let data = []; if (j.symbols) data = []; else if (DB[mk]) { const f = (j.filter || []).find(x => x.operation == 'match'); const re = f ? new RegExp(f.right.split(' ')[0], 'i') : /./; data = DB[mk].filter(([s, d]) => re.test(d[0] + ' ' + d[1]) || !f).map(([s, d]) => ({ s, d })) }
+    let data = []; if (j.symbols) data = DB.bond.filter(([s]) => j.symbols.tickers.includes(s)).map(([s, d]) => ({ s, d })); else if (DB[mk]) { const f = (j.filter || []).find(x => x.operation == 'match'); const re = f ? new RegExp(f.right.split(' ')[0], 'i') : /./; data = DB[mk].filter(([s, d]) => re.test(d[0] + ' ' + d[1]) || !f).map(([s, d]) => ({ s, d })) }
     return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ totalCount: data.length, data }) }) });
   const p = await c.newPage(); p.setDefaultTimeout(9000); p.on('pageerror', e => errs.push(e.message)); await p.goto(APP); await p.waitForTimeout(1500);
   const ara = async t => { await p.fill('#sq', t); await p.waitForTimeout(900); return p.evaluate(() => srchRows().map(x => x.it.k + '|' + x.it.c + '|' + x.it.n)) };
@@ -17,11 +17,12 @@ const DB = { global: [['BIST:THYAO', ['THYAO', 'Turk Hava Yollari', 343, 0.3, 'B
   ok('Türkçe sözcükler çevriliyor (dolar→USD, altın→GOLD, tahvil→10Y, petrol→OIL)', await p.evaluate(() => trQ('dolar') === 'USD' && trQ('altin') === 'GOLD' && trQ('tahvil') === '10Y' && trQ('petrol') === 'OIL'));
   const r1 = await ara('dolar');
   ok('"dolar": döviz çifti (USDTRY) sonuçlarda, kategori Forex', r1.some(x => /\|Forex\|/.test(x) && /USDTRY|U\.S\. DOLLAR/.test(x)), JSON.stringify(r1.slice(0, 8)));
-  ok('5 piyasada birden aranıyor (hisse/fon, döviz, vadeli, CFD, tahvil)', ['global', 'forex', 'futures', 'cfd', 'bond'].every(m => bodies.some(x => x.mk == m)));
+  ok('4 piyasada birden aranıyor (hisse/fon, döviz, vadeli, CFD); tahvil sözcüğünde devlet tahvili faizleri', ['global', 'forex', 'futures', 'cfd'].every(m => bodies.some(x => x.mk == m)));
   const r2 = await ara('viop');
   ok('"viop": BIST vadeli, yalnız sürekli kontrat (XU0301!), tarihli kontrat yok', r2.some(x => /^XU030\.VIOP\|Vadeli\|/.test(x)) && !r2.some(x => /XU030G2027/.test(x)), JSON.stringify(r2.slice(0, 6)));
   const r3 = await ara('tahvil');
   ok('"tahvil": Türkiye 10 yıllık faizi, kategori Tahvil', r3.some(x => /TR10Y/.test(x) && /\|Tahvil\|/.test(x)), JSON.stringify(r3.slice(0, 6)));
+  ok('alakasız sonuç elenir (çeyrek aramasında tahvil/döviz yok)', (await ara('ceyrek')).every(x => !/\|(Tahvil|Forex|Vadeli)\|/.test(x)));
   const r4 = await ara('qqq');
   ok('ETF/fon sonuçları (QQQ)', r4.some(x => /QQQ/.test(x) && /\|ETF\|/.test(x)), JSON.stringify(r4.slice(0, 6)));
   title('Altın ürünleri');

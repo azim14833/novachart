@@ -3866,16 +3866,18 @@ const TRQ=[[/dolar/,'USD'],[/euro|avro/,'EUR'],[/sterlin|pound/,'GBP'],[/yen/,'J
  [/tahvil|faiz|bono/,'10Y'],[/nasdaq/,'NASDAQ'],[/dow/,'DOW'],[/dax|almanya/,'DAX'],[/nikkei|japonya/,'NIKKEI'],[/volatilite|korku/,'VIX']];
 function trQ(qn){let x=qn;TRQ.forEach(([re,en])=>{x=x.replace(re,en)});return x.replace(/\s+/g,' ').trim()}
 const SCOL=['name','description','close','change','exchange','type','currency','update_mode'];
-function tvSearch(t){const qn=nzS(t).trim();if(qn.length<2||TV.srch[qn])return;TV.srch[qn]={L:[],busy:1};const qe=trQ(qn),viop=/viop|vob|vadeli/.test(qn);
+const BONDS=['TVC:TR10Y','TVC:TR02Y','TVC:TR05Y','TVC:US10Y','TVC:US02Y','TVC:US30Y','TVC:DE10Y','TVC:GB10Y','TVC:JP10Y','TVC:FR10Y','TVC:IT10Y','TVC:CN10Y'];
+function tvSearch(t){const qn=nzS(t).trim();if(qn.length<2||TV.srch[qn])return;TV.srch[qn]={L:[],busy:1};const qe=trQ(qn),viop=/viop|vob|vadeli/.test(qn),TOK=[...new Set((qn+' '+qe).split(' ').map(w=>nzS(w)).filter(w=>w.length>=2))];
  const m=(right)=>({left:'name,description',operation:'match',right});
  const J=[
   tvScan('global',{columns:SCOL,filter:[m(qn),{left:'type',operation:'in_range',right:['stock','fund','dr','structured']},{left:'is_primary',operation:'equal',right:true}],sort:{sortBy:'market_cap_basic',sortOrder:'desc'},range:[0,8]}),
   tvScan('forex',{columns:SCOL,filter:[m(qe)],range:[0,6]}),
   tvScan('futures',{columns:SCOL,filter:viop?[{left:'exchange',operation:'equal',right:'BIST'}]:[m(qe)],sort:{sortBy:'volume',sortOrder:'desc'},range:[0,viop?60:30]}),
   tvScan('cfd',{columns:SCOL,filter:[m(qe)],range:[0,6]}),
-  tvScan('bond',{columns:SCOL,filter:[m(qe),{left:'exchange',operation:'equal',right:'TVC'}],range:[0,6]})];
+  /tahvil|faiz|bono|bond|yield|10y|2y|5y|30y/i.test(qn+' '+qe)?tvScan('global',{columns:SCOL,symbols:{tickers:BONDS}}):Promise.resolve({data:[]})];
  Promise.allSettled(J).then(R=>{const L=[],seen=new Set();R.forEach((r,i)=>{if(r.status!='fulfilled')return;(r.value.data||[]).forEach(x=>{if(seen.has(x.s))return;
    if(i==2&&!/1!$/.test(x.d[0]))return;// vadeli: yalnız sürekli (en yakın) kontrat
+   if(i>0&&i<4&&!(viop&&i==2)){const hay=nzS(x.d[0]+' '+x.d[1]);if(!TOK.some(w=>hay.includes(w)))return}// alakasız sonuçları ele
    seen.add(x.s);L.push({s:x.s,d:x.d})})});
   TV.srch[qn]={L:L.slice(0,26)}}).finally(()=>{const box=q('#sq');if(box&&nzS(box.value).trim()==qn)srchRender()})}
 // altın ürünleri: gram altından teorik has değeri (işçilik ve kuyumcu farkı hariç)
