@@ -155,6 +155,12 @@ Testler dış ağa bağlanmaz; Binance/Finnhub/Twelve Data yanıtları sahte (mo
 
 Veriler bilgilendirme amaçlıdır; yatırım tavsiyesi değildir. Kendi verilerinizi "CSV aç" ile yükleyebilirsiniz.
 
+## v7.1 — Arama tüm yatırım araçlarında
+
+- Tek arama kutusu: dünya hisseleri, ETF ve fonlar, döviz çiftleri (6.000+), vadeli sözleşmeler (VİOP dahil, en yakın kontrat), endeksler, emtialar, devlet tahvili faizleri (TradingView), tüm Binance kriptoları.
+- Türkçe arama: dolar, euro, sterlin, altın, gümüş, petrol, doğalgaz, tahvil/faiz, viop…
+- Altın ürünleri: çeyrek, yarım, tam, cumhuriyet, 22/18/14 ayar (gram altından teorik has değeri, işçilik hariç) ve gram gümüş; geçmişleri gram altın/gümüş geçmişinden türetilir.
+
 ## v7.0 — Tahmin defteri
 
 - Yeni **Tahminler** sayfası: grafiğini açtığınız, izleme listenizdeki ve portföyünüzdeki her sembol otomatik izlenir. Her gün 7 günlük tahmin (AL/SAT/Nötr, skor, hedef, stop) kaydedilir; 7 gün sonra gerçek fiyatla doğru/yanlış ölçülür.
