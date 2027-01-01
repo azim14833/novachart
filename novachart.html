@@ -3757,7 +3757,7 @@ const LRN={H:7,MAXD:11,MIN:40,log:[],hist:[],on:true};
 try{LRN.log=JSON.parse(localStorage.getItem('nc_plog')||'[]')||[];LRN.hist=JSON.parse(localStorage.getItem('nc_lhist')||'[]')||[];LRN.on=localStorage.getItem('nc_lrn')!=='0'}catch(e){}
 function lrnSave(){try{localStorage.setItem('nc_plog',JSON.stringify(LRN.log.slice(-3000)));localStorage.setItem('nc_lhist',JSON.stringify(LRN.hist.slice(-120)))}catch(e){}}
 function lrnDay(t){return new Date((t||Date.now())+3*36e5).toISOString().slice(0,10)}// İstanbul günü
-function lrnMkt(k){const c=CAT[k]||'';return c=='BIST'||/\.IS$|^BIST|^XU/.test(k)?'BIST':c=='Kripto'||/USDT?$/.test(k)&&!/^(XAU|XAG|EUR|GBP|USD)/.test(k)?'Kripto':'Diğer'}
+function lrnMkt(k){const c=CAT[k]||'';return c=='BIST'||/\.IS$|^BIST|^XU/.test(k)?'BIST':c=='Kripto'||(!c&&/USDT$/.test(k))?'Kripto':'Diğer'}
 function lrnReal(k){const l=LP.map[k];return !!(SYM[k]&&hasReal(k)&&l&&l.p>0&&!/simüle|test/i.test(l.src||''))}
 // 1) günlük kayıt
 function lrnKeys(){return Object.keys(SYM)}
